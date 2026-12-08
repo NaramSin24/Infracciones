@@ -37,6 +37,24 @@ const NORMAS = {
     detalle: "Seguro obligatorio también para los VMP. Los VMP de más de 25 kg y más de 14 km/h cuentan como vehículo a motor. Registro de VMP en la DGT operativo desde enero de 2026.",
     url: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911"
   },
+  OMACU: {
+    nombre: "Ordenanza municipal de protección contra la contaminación acústica de València",
+    ambito: "MUN",
+    detalle: "Aprobada 28/02/2023 (BOP 16/05/2023). Modificada en 2025 (art. 42, actuaciones musicales en Fallas, y art. 44, fan zones). Las infracciones se sancionan según la Ley 7/2002 GV y la Ley 37/2003 del Ruido.",
+    url: "https://sede.valencia.es/sede/ordenanzas/detalle/MTI4.AvOvTok?lang=1"
+  },
+  LCA7: {
+    nombre: "Ley 7/2002 de protección contra la contaminación acústica (Generalitat Valenciana)",
+    ambito: "AUT",
+    detalle: "Tipifica las infracciones (art. 55) y fija las cuantías (art. 58): leves 60-600 €, graves 601-6.000 €, muy graves 6.001-60.000 €.",
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-613"
+  },
+  LRUIDO: {
+    nombre: "Ley 37/2003 del Ruido (estatal)",
+    ambito: "EST",
+    detalle: "Norma básica estatal a la que también remite la ordenanza (art. 28, infracciones).",
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-20976"
+  },
   RGV: {
     nombre: "Reglamento General de Vehículos (RD 2822/1998)",
     ambito: "EST",
@@ -77,9 +95,9 @@ const FUENTES = {
 const MODULOS = {
   MOV: { nombre: "Movilidad (Ordenanza)", listo: true },
   TRA: { nombre: "Tráfico (codificado DGT)", listo: true },
+  ACU: { nombre: "Contaminación acústica", listo: true },
   CON: { nombre: "Convivencia", listo: false },
   LIM: { nombre: "Limpieza y residuos", listo: false },
-  RUI: { nombre: "Ruido", listo: false },
   ANI: { nombre: "Animales", listo: false },
   TER: { nombre: "Terrazas y ocupación", listo: false },
   PLA: { nombre: "Playas", listo: false },
@@ -889,3 +907,225 @@ const GLOSARIO = [
     });
   }
 })();
+
+// =====================================================================
+//  MÓDULO CONTAMINACIÓN ACÚSTICA
+//  OM de protección contra la contaminación acústica (BOP 16/05/2023) y Ley 7/2002 GV.
+//  Cuantías: art. 58 Ley 7/2002 (leves 60-600 €, graves 601-6.000 €, muy graves 6.001-60.000 €).
+// =====================================================================
+(function () {
+  const L = "60 a 600 € (art. 58 Ley 7/2002)";
+  const G = "601 a 6.000 € (art. 58 Ley 7/2002)";
+  const MG = "6.001 a 60.000 € (art. 58 Ley 7/2002) y posible retirada definitiva de licencias";
+  const P = "Ley 7/2002 GV y Ley 39/2015. Graduación del art. 74 OM: la nocturnidad es agravante.";
+  const base = { mod:"ACU", ambito:"MUN", norma:"OMACU", proc:P };
+  const add = o => INFRACCIONES.push(Object.assign({}, base, o));
+
+  // ---------- Vehículos ----------
+  add({ id:"ACU-71G", grupo:"Vehículos", tit:"Vehículo con silenciador inadecuado o deteriorado",
+    hechos:"Circular con el vehículo reseñado con el silenciador inadecuado o deteriorado.",
+    infr:"Art. 37.1 OM Contaminación Acústica", sanc:"Art. 71 g) OM · art. 55 Ley 7/2002", grav:"LEVE", importe:L, prot:"RUIDO_VEH",
+    claves:"moto tubo escape ruido silenciador roto coche",
+    medidas:"Denuncia e inmovilización del vehículo por silenciador deficiente (art. 38.2 OM).",
+    nota:"Si la manipulación es deliberada o lleva escape libre, es grave: art. 72 j)." });
+  add({ id:"ACU-72J", grupo:"Vehículos", tit:"Escape libre o silenciador manipulado",
+    hechos:"Circular con el vehículo reseñado con el silenciador manipulado deliberadamente superando el nivel sonoro permitido, o con escape libre.",
+    infr:"Art. 37.2 a) OM Contaminación Acústica", sanc:"Art. 72 j) OM · art. 55 Ley 7/2002", grav:"GRAVE", importe:G, prot:"RUIDO_VEH",
+    claves:"moto escape libre trucado tubo petardeo ruido",
+    medidas:"Inmovilización del vehículo (art. 38 OM). Si supera el límite en más de 6 dBA, inmovilización (art. 38.5)." });
+  add({ id:"ACU-71H1", grupo:"Vehículos", tit:"Aceleraciones injustificadas que generan ruido",
+    hechos:"Conducir el vehículo reseñado generando ruidos innecesarios mediante aceleraciones injustificadas en el casco urbano.",
+    infr:"Art. 37.2 b) OM Contaminación Acústica", sanc:"Art. 71 h) OM", grav:"LEVE", importe:L, prot:"RUIDO_VEH",
+    claves:"acelerones acelerar moto coche ruido quemar rueda" });
+  add({ id:"ACU-71H2", grupo:"Vehículos", tit:"Uso injustificado del claxon",
+    hechos:"Utilizar injustificadamente la bocina u otras señales acústicas del vehículo en el casco urbano.",
+    infr:"Art. 37.2 c) OM Contaminación Acústica", sanc:"Art. 71 h) OM", grav:"LEVE", importe:L, prot:"RUIDO_VEH",
+    claves:"claxon bocina pitar pitidos coche" });
+  add({ id:"ACU-71I", grupo:"Vehículos", tit:"Vehículo parado con el motor en marcha de noche",
+    hechos:"Mantener el vehículo reseñado parado con el motor en marcha durante más de dos minutos entre las 22:00 y las 08:00 horas, sin tratarse de una salida inmediata.",
+    infr:"Art. 37.2 d) OM Contaminación Acústica", sanc:"Art. 71 i) OM", grav:"LEVE", importe:L, prot:"RUIDO_VEH",
+    claves:"motor encendido parado noche ralenti furgoneta camion" });
+  add({ id:"ACU-71J", grupo:"Vehículos", tit:"Música en vehículo estacionado con puertas o ventanillas abiertas",
+    hechos:"Utilizar el equipo de música del vehículo reseñado, estacionado en la vía pública, con las puertas o ventanillas abiertas.",
+    infr:"Art. 41.2 OM Contaminación Acústica", sanc:"Art. 71 j) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"musica coche aparcado altavoz puertas abiertas botellon" });
+  add({ id:"ACU-71F1", grupo:"Vehículos", tit:"Alarma de vehículo con funcionamiento anormal",
+    hechos:"Mantener el vehículo reseñado con el sistema de alarma con funcionamiento anormal o sin el debido mantenimiento.",
+    infr:"Arts. 24 y 39 OM Contaminación Acústica", sanc:"Art. 71 f) OM", grav:"LEVE", importe:L, prot:"RUIDO_VEH",
+    claves:"alarma coche sonando pitando",
+    medidas:"Si la alarma sigue sonando más de 5 minutos tras constatarlo los agentes, puede retirarse el vehículo a costa del titular (art. 39 OM)." });
+
+  // ---------- Vía pública ----------
+  add({ id:"ACU-71B", grupo:"Vía pública", tit:"Música, altavoces o instrumentos en la vía pública sin autorización",
+    hechos:"Utilizar en la vía pública, sin la preceptiva autorización, aparatos reproductores de voz, amplificadores, radios, televisores, instrumentos musicales o actuaciones vocales.",
+    infr:"Art. 41.2 OM Contaminación Acústica", sanc:"Art. 71 b) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"musica altavoz bafle radio guitarra cantar calle botellon" });
+  add({ id:"ACU-71M2", grupo:"Vía pública", tit:"Gritos y voces en la vía pública",
+    hechos:"Gritar, vociferar o producir ruidos en la vía pública que superan los límites tolerables de la convivencia, en horario nocturno.",
+    infr:"Art. 41.1 OM Contaminación Acústica", sanc:"Art. 71 m) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"gritos voces jaleo gente calle noche borrachos botellon",
+    nota:"Horario especialmente protegido: domingo a viernes de 22:00 a 08:00; sábados y vísperas de festivo de 22:00 a 09:30." });
+  add({ id:"ACU-71C", grupo:"Vía pública", tit:"Pirotecnia fuera de horas, lugares o actos autorizados",
+    hechos:"Disparar productos pirotécnicos fuera de las horas, lugares o actos autorizados.",
+    infr:"Art. 41.3 OM Contaminación Acústica", sanc:"Art. 71 c) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"petardos cohetes pirotecnia tracas fuegos",
+    nota:"Quedan fuera las amparadas por el Decreto 19/2011. En Fallas rige lo que fije el Bando." });
+  add({ id:"ACU-71E", grupo:"Vía pública", tit:"Megafonía o avisos sonoros publicitarios sin autorización",
+    hechos:"Utilizar dispositivos sonoros con fines de propaganda, publicidad o reclamo en espacios públicos sin autorización.",
+    infr:"Art. 40 OM Contaminación Acústica", sanc:"Art. 71 e) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"megafonia altavoz furgoneta publicidad chatarrero anuncio" });
+  add({ id:"ACU-72I", grupo:"Vía pública", tit:"Actuación musical sin autorización",
+    hechos:"Realizar una actuación musical u otro acto con sonoridad sin la correspondiente autorización.",
+    infr:"Art. 42 OM Contaminación Acústica", sanc:"Art. 72 i) OM", grav:"GRAVE", importe:G, prot:"RUIDO",
+    claves:"concierto verbena dj musica en directo fiesta calle escenario" });
+  add({ id:"ACU-OBR", grupo:"Vía pública", tit:"Obras o trabajos en la vía pública fuera de horario",
+    hechos:"Realizar obras o trabajos en la vía pública fuera del horario permitido sin autorización.",
+    infr:"Art. 31.1 OM Contaminación Acústica", sanc:"Art. 71 n) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"obras martillo radial noche domingo calle trabajos",
+    nota:"Horario: lunes a sábado de 08:00 a 22:00; domingos y festivos de 09:30 a 22:00. Las excepciones las autoriza el servicio municipal (art. 31.3)." });
+  add({ id:"ACU-MAQ", grupo:"Vía pública", tit:"Maquinaria de obra de más de 90 dBA sin autorización",
+    hechos:"Utilizar maquinaria de obra que supera los 90 dBA (LAmax medido a 5 m del perímetro) sin la autorización excepcional.",
+    infr:"Art. 32 OM Contaminación Acústica", sanc:"Art. 71 n) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"maquinaria obra compresor martillo neumatico",
+    nota:"Con autorización previa, solo de 10:00 a 18:00 (art. 32.2)." });
+  add({ id:"ACU-CYD", grupo:"Vía pública", tit:"Carga y descarga ruidosa fuera de horario",
+    hechos:"Realizar operaciones de carga y descarga fuera del horario permitido produciendo molestias por ruido.",
+    infr:"Art. 31.2 y 31.6 OM Contaminación Acústica", sanc:"Art. 71 n) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"carga descarga camion noche ruido persianas",
+    nota:"Se rige por el horario de trabajos del art. 31.1. En calles peatonales, lunes a sábado no festivos de 08:00 a 11:00." });
+
+  // ---------- Viviendas ----------
+  add({ id:"ACU-71M1", grupo:"Viviendas", tit:"Ruidos vecinales no tolerables (gritos, música, TV)",
+    hechos:"Producir en el interior de la vivienda ruidos que superan los límites tolerables de la convivencia vecinal (gritos, música, televisión o aparatos a volumen excesivo).",
+    infr:"Art. 29 OM Contaminación Acústica", sanc:"Art. 71 m) OM", grav:"LEVE", importe:L, prot:"VECINAL",
+    claves:"vecino fiesta musica alta tele gritos piso casa noche",
+    nota:"Especialmente graves entre las 22:00 y las 08:00 (art. 29.3). La primera actuación ante denuncias por instrumentos es la mediación policial (art. 29.4)." });
+  add({ id:"ACU-71D", grupo:"Viviendas", tit:"Trabajos domésticos ruidosos en horario nocturno",
+    hechos:"Realizar en horario nocturno trabajos, reparaciones, traslado de muebles u otras actividades domésticas que producen ruidos o vibraciones molestas.",
+    infr:"Art. 30 OM Contaminación Acústica", sanc:"Art. 71 d) OM", grav:"LEVE", importe:L, prot:"VECINAL",
+    claves:"taladro obras casa muebles arrastrar martillo noche vecino",
+    nota:"Prohibido de domingo a jueves de 22:00 a 08:00, y viernes, sábados y vísperas de festivo de 22:00 a 09:30, salvo urgencia justificada." });
+  add({ id:"ACU-ANI", grupo:"Viviendas", tit:"Animales que molestan a los vecinos por sus ruidos",
+    hechos:"Mantener animales en la vivienda o sus dependencias sin adoptar las medidas necesarias para evitar molestias al vecindario por sus ruidos.",
+    infr:"Art. 29.2 d) OM Contaminación Acústica", sanc:"Art. 71 m) OM", grav:"LEVE", importe:L, prot:"VECINAL",
+    claves:"perro ladra ladridos terraza gallo animales vecino" });
+  add({ id:"ACU-71F2", grupo:"Viviendas", tit:"Alarma de inmueble con funcionamiento anormal",
+    hechos:"Mantener el sistema de alarma del inmueble con funcionamiento anormal o sin el debido mantenimiento, sonando más tiempo del permitido.",
+    infr:"Arts. 24 y 25.3 OM Contaminación Acústica", sanc:"Art. 71 f) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"alarma casa local comercio sonando",
+    medidas:"Las fuerzas de seguridad pueden interrumpir la emisión de alarmas con funcionamiento anormal (art. 26.2).",
+    nota:"Duración máxima 10 minutos. Pruebas solo de 10:00 a 18:00 y de 5 minutos (art. 27)." });
+  add({ id:"ACU-72G", grupo:"Viviendas", tit:"Aire acondicionado instalado en patio de luces",
+    hechos:"Ubicar máquinas condensadoras o refrigeradoras contraviniendo la ordenanza (en patio interior de luces o ventilación).",
+    infr:"Art. 23 OM Contaminación Acústica", sanc:"Art. 72 g) OM", grav:"GRAVE", importe:G, prot:"VECINAL",
+    claves:"aire acondicionado maquina condensadora patio luces vecino" });
+
+  // ---------- Locales y actividades ----------
+  add({ id:"ACU-72H", grupo:"Locales y actividades", tit:"Manipular el limitador o emitir sonido no autorizado",
+    hechos:"Incumplir las condiciones de emisión sonora del título habilitante, manipulando el limitador-registrador o potenciómetro o utilizando equipos de reproducción sonora no amparados.",
+    infr:"Art. 72 h) OM Contaminación Acústica", sanc:"Art. 72 h) OM", grav:"GRAVE", importe:G, prot:"RUIDO",
+    claves:"bar pub discoteca limitador musica alta local" });
+  add({ id:"ACU-72A", grupo:"Locales y actividades", tit:"Incumplir las condiciones acústicas de la licencia",
+    hechos:"Incumplir las condiciones acústicas establecidas en el título habilitante de la actividad.",
+    infr:"Art. 72 a) OM Contaminación Acústica", sanc:"Art. 72 a) OM", grav:"GRAVE", importe:G, prot:"RUIDO",
+    claves:"bar local licencia puertas abiertas ventanas musica" });
+  add({ id:"ACU-72D", grupo:"Locales y actividades", tit:"No adoptar las medidas correctoras requeridas",
+    hechos:"No adoptar las medidas correctoras, cautelares o definitivas, requeridas por el Ayuntamiento por incumplimiento de los límites de la ordenanza.",
+    infr:"Art. 72 d) OM Contaminación Acústica", sanc:"Art. 72 d) OM", grav:"GRAVE", importe:G, prot:"RUIDO",
+    claves:"requerimiento medidas correctoras local" });
+  add({ id:"ACU-71K", grupo:"Locales y actividades", tit:"Sin auditoría acústica quinquenal",
+    hechos:"Incumplir la obligación de disponer de la auditoría acústica preceptiva cada 5 años.",
+    infr:"Art. 71 k) OM Contaminación Acústica", sanc:"Art. 71 k) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"auditoria acustica local actividad" });
+  add({ id:"ACU-71A", grupo:"Locales y actividades", tit:"No comunicar en plazo los datos requeridos",
+    hechos:"No comunicar al Ayuntamiento, dentro del plazo establecido, los datos requeridos.",
+    infr:"Art. 71 a) OM Contaminación Acústica", sanc:"Art. 71 a) OM", grav:"LEVE", importe:L, prot:"RUIDO",
+    claves:"datos requerimiento comunicar" });
+  add({ id:"ACU-72B", grupo:"Locales y actividades", tit:"Ocultar o alterar datos de contaminación acústica",
+    hechos:"Ocultar o alterar maliciosamente datos relativos a la contaminación acústica, o los de certificados de verificación de ensayos acústicos.",
+    infr:"Art. 72 b) y f) OM Contaminación Acústica", sanc:"Art. 72 b) / f) OM", grav:"GRAVE", importe:G, prot:"RUIDO",
+    claves:"falsear datos certificado ensayo" });
+  add({ id:"ACU-72C", grupo:"Locales y actividades", tit:"Obstruir la inspección o el control",
+    hechos:"Impedir, retrasar u obstruir la actividad inspectora o de control de la Administración.",
+    infr:"Art. 72 c) OM · art. 55 Ley 7/2002", sanc:"Art. 72 c) OM", grav:"GRAVE", importe:G, prot:"RUIDO",
+    claves:"no dejar entrar inspeccion medir obstruir policia" });
+
+  // ---------- Superación de niveles (Ley 7/2002, autonómica) ----------
+  const N = { ambito:"AUT", norma:"LCA7", grupo:"Superación de niveles" };
+  add(Object.assign({}, N, { id:"ACU-L55-L", tit:"Superar los límites sonoros en menos de 6 dBA",
+    hechos:"Superar los límites sonoros establecidos en menos de 6 dB(A).",
+    infr:"Art. 55 Ley 7/2002 GV · art. 71 l) OM", sanc:"Art. 55 Ley 7/2002 (leve)", grav:"LEVE", importe:L, prot:"MEDICION",
+    claves:"medicion sonometro decibelios nivel superar limite" }));
+  add(Object.assign({}, N, { id:"ACU-L55-G", tit:"Superar los límites sonoros entre 6 y 15 dBA",
+    hechos:"Superar los límites sonoros establecidos entre 6 y 15 dB(A).",
+    infr:"Art. 55 Ley 7/2002 GV · art. 72 e) OM", sanc:"Art. 55 Ley 7/2002 (grave)", grav:"GRAVE", importe:G, prot:"MEDICION",
+    claves:"medicion sonometro decibelios nivel superar limite" }));
+  add(Object.assign({}, N, { id:"ACU-L55-GV", tit:"Vehículo a motor que supera en más de 6 dBA el nivel permitido",
+    hechos:"Superar el vehículo a motor reseñado en más de 6 dB(A) los niveles sonoros permitidos.",
+    infr:"Art. 55 Ley 7/2002 GV · Anexo V OM", sanc:"Art. 55 Ley 7/2002 (grave)", grav:"GRAVE", importe:G, prot:"RUIDO_VEH",
+    claves:"moto coche ruido medicion sonometro escape decibelios",
+    medidas:"Inmovilización del vehículo (art. 38.5 OM)." }));
+  add(Object.assign({}, N, { id:"ACU-L55-MG", tit:"Superar los límites sonoros en más de 15 dBA",
+    hechos:"Superar los límites sonoros establecidos en más de 15 dB(A).",
+    infr:"Art. 55 Ley 7/2002 GV · art. 73 OM", sanc:"Art. 55 Ley 7/2002 (muy grave)", grav:"MUY GRAVE", importe:MG, prot:"MEDICION",
+    claves:"medicion sonometro decibelios nivel superar limite" }));
+  add(Object.assign({}, N, { id:"ACU-L55-REI", tit:"Reincidencia o no corregir tras una infracción",
+    hechos:"Reincidir en la comisión de una infracción, o no realizar en plazo, o hacerlo de forma insuficiente, las medidas correctoras impuestas por una infracción anterior.",
+    infr:"Art. 55 Ley 7/2002 GV", sanc:"Art. 55 Ley 7/2002", grav:"GRAVE / MUY GRAVE", importe:"Grave si la anterior era leve (601 a 6.000 €); muy grave si era grave (6.001 a 60.000 €)", prot:"RUIDO",
+    claves:"reincidencia reincidente otra vez" }));
+})();
+
+PROTOCOLOS.RUIDO = [
+  "Identificar la fuente del ruido y a la persona responsable (titular de la actividad, del vehículo o del inmueble).",
+  "Requerir el cese inmediato de la actividad molesta.",
+  "Si procede, medir con sonómetro homologado y verificado (Anexo III OM).",
+  "En la denuncia: lugar exacto desde el que se genera el ruido y descripción precisa de los hechos constatados.",
+  "Anotar si es horario nocturno: es circunstancia agravante (art. 74 OM)."
+];
+PROTOCOLOS.RUIDO_VEH = [
+  "Detener el vehículo e identificar a conductor y titular.",
+  "Comprobar silenciador y escape (homologación, manipulación, escape libre).",
+  "Si procede, medición en parado según el Anexo V OM.",
+  "Silenciador deficiente o más de 6 dBA por encima del límite: inmovilización (art. 38 OM).",
+  "Alarmas: si suena más de 5 minutos tras constatarlo, posible retirada (art. 39 OM)."
+];
+PROTOCOLOS.VECINAL = [
+  "Contactar con el denunciante y comprobar las molestias desde su vivienda.",
+  "Identificar la vivienda de origen y a sus ocupantes.",
+  "Mediación policial como primera actuación (art. 29.4 OM) y requerimiento de cese.",
+  "Si persiste, denuncia describiendo el tipo de ruido, la hora y las molestias constatadas.",
+  "El titular del inmueble responde solidariamente por sus ocupantes (art. 69 OM)."
+];
+PROTOCOLOS.MEDICION = [
+  "Medir con sonómetro homologado y verificado, siguiendo el Anexo III OM.",
+  "Medir en el recinto afectado, con ventanas cerradas (interior) o en el punto indicado (exterior).",
+  "Restar el ruido de fondo y anotar el valor resultante.",
+  "Determinar la superación respecto al límite aplicable para calificar: menos de 6, de 6 a 15 o más de 15 dBA."
+];
+
+HORARIOS.push(
+  { tema:"Ruido en viviendas (OM Contaminación Acústica)", items:[
+    ["Descanso vecinal", "Conductas no tolerables especialmente graves de 22:00 a 08:00 (art. 29.3)."],
+    ["Trabajos y mudanzas domésticas", "Prohibidos domingo a jueves de 22:00 a 08:00, y viernes, sábados y vísperas de festivo de 22:00 a 09:30 (art. 30)."],
+    ["Alarmas", "Máximo 10 minutos (art. 25.3). Pruebas solo de 10:00 a 18:00 y de 5 minutos (art. 27)."]
+  ]},
+  { tema:"Ruido en la vía pública (OM Contaminación Acústica)", items:[
+    ["Gritos y voces", "Domingo a viernes de 22:00 a 08:00; sábados y vísperas de festivo de 22:00 a 09:30 (art. 41.1)."],
+    ["Obras y trabajos", "Lunes a sábado de 08:00 a 22:00; domingos y festivos de 09:30 a 22:00 (art. 31.1)."],
+    ["Maquinaria de más de 90 dBA", "Solo con autorización y de 10:00 a 18:00 (art. 32.2)."],
+    ["Recogida de vidrio", "En zonas residenciales, solo laborables y nunca de 23:00 a 08:00 (art. 33.1)."],
+    ["Motor en marcha parado", "Prohibido más de 2 minutos de 22:00 a 08:00, salvo salida inmediata (art. 37.2 d)."],
+    ["Alarma de vehículo", "Si suena más de 5 minutos tras constatarlo, posible retirada (art. 39)."],
+    ["Actuaciones musicales", "Hasta las 02:00; hasta las 03:00 en San Juan, Nochevieja vecinal, Orgullo y otros casos del art. 42. Fallas: según el art. 42 (modificado en 2025) y el Bando."],
+    ["Pistas deportivas y patios escolares al aire libre", "Lunes a viernes de 08:00 a 22:00; sábados de 09:30 a 22:00; domingos y festivos de 11:00 a 22:00 (art. 41.4)."],
+    ["Sirenas de urgencia", "De 22:00 a 08:00, solo señal luminosa si la sirena no es necesaria (art. 35)."]
+  ]}
+);
+
+GLOSARIO.push(
+  ["dBA / dB(A)", "Decibelios con ponderación A, la escala que se usa para medir el ruido percibido por el oído."],
+  ["LAeq / LAmax", "LAeq: nivel sonoro continuo equivalente durante la medición. LAmax: nivel máximo registrado."],
+  ["Limitador-registrador", "Aparato obligatorio en locales con música que limita el volumen y guarda un registro de los niveles (Anexo VII OM)."],
+  ["Zona acústicamente saturada (ZAS)", "Zona declarada por el Ayuntamiento por exceso de ruido de ocio, con medidas especiales (horarios, terrazas, licencias)."],
+  ["Escape libre", "Circular sin silenciador o con uno manipulado para hacer más ruido. Infracción grave (art. 72 j) OM)."]
+);
