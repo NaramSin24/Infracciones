@@ -37,6 +37,24 @@ const NORMAS = {
     detalle: "Seguro obligatorio también para los VMP. Los VMP de más de 25 kg y más de 14 km/h cuentan como vehículo a motor. Registro de VMP en la DGT operativo desde enero de 2026.",
     url: "https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911"
   },
+  RGV: {
+    nombre: "Reglamento General de Vehículos (RD 2822/1998)",
+    ambito: "EST",
+    detalle: "Requisitos técnicos, documentación e ITV de los vehículos, incluidos los VMP (certificado, inscripción y etiqueta).",
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
+  },
+  RGCOND: {
+    nombre: "Reglamento General de Conductores (RD 818/2009)",
+    ambito: "EST",
+    detalle: "Permisos y licencias de conducción.",
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481"
+  },
+  ARCI: {
+    nombre: "Relación codificada de infracciones de la DGT",
+    ambito: "EST",
+    detalle: "Fichero ARCI oficial: hecho denunciado, código, calificación, importe y puntos de cada infracción de la LSV, el RGC, el RGV, el RGCond y la ley del seguro.",
+    url: "https://sede.dgt.gob.es/es/multas/"
+  },
   DGTVMP: {
     nombre: "Manual de características de los VMP (Resolución DGT 12/01/2022)",
     ambito: "EST",
@@ -52,11 +70,13 @@ const FUENTES = {
   DGT:   "Relación codificada de infracciones de tráfico (DGT, actualizada 2023)",
   TABLA: "Tabla de infracciones del RGC actualizada a 01/10/2026",
   RGC26: "Redacción adaptada a la reforma del RGC de 2026 (aún sin codificado oficial)",
-  PROPIA:"Redacción propia en estilo codificado: no figura en los codificados consultados"
+  PROPIA:"Redacción propia en estilo codificado: no figura en los codificados consultados",
+  ARCI:  "Relación codificada de infracciones de la DGT (fichero ARCI oficial)"
 };
 
 const MODULOS = {
-  MOV: { nombre: "Movilidad", listo: true },
+  MOV: { nombre: "Movilidad (Ordenanza)", listo: true },
+  TRA: { nombre: "Tráfico (codificado DGT)", listo: true },
   CON: { nombre: "Convivencia", listo: false },
   LIM: { nombre: "Limpieza y residuos", listo: false },
   RUI: { nombre: "Ruido", listo: false },
@@ -85,24 +105,6 @@ const INFRACCIONES = [
   //  PEATONES
   //  Textos del codificado DGT (RGC). Los municipales, redacción propia.
   // ------------------------------------------------------------------
-  { id:"EST-PEA-121", mod:"MOV", grupo:"Peatones", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Peatón por la calzada existiendo zona peatonal",
-    hechos:"Transitar un peatón por la calzada, existiendo zona peatonal practicable.",
-    infr:"Art. 121.1 RGC (opc. 5B)", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"80 € (40 € con pronto pago)", proc:T_TRAF, prot:"PEATON",
-    claves:"andar caminar calzada carretera peaton" },
-  { id:"EST-PEA-124", mod:"MOV", grupo:"Peatones", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Peatón cruzando fuera del paso de peatones",
-    hechos:"Atravesar la calzada fuera del paso de peatones existente.",
-    infr:"Art. 124.1 RGC (opc. 5A)", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"80 € (40 € con pronto pago)", proc:T_TRAF, prot:"PEATON",
-    claves:"cruzar mitad calle paso cebra peaton" },
-  { id:"EST-PEA-145", mod:"MOV", grupo:"Peatones", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Peatón que no respeta el semáforo en rojo",
-    hechos:"No respetar el peatón la luz roja de un semáforo.",
-    infr:"Art. 145 RGC (opc. 5A)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"PEATON",
-    claves:"semaforo rojo cruzar peaton saltarse" },
   { id:"MOV-PEA-01", mod:"MOV", grupo:"Peatones", ambito:"MUN", norma:"OMMOV",
     tit:"Peatón circulando u ocupando el carril bici",
     hechos:"Transitar un peatón por el carril bici u ocuparlo, existiendo acera o zona peatonal.",
@@ -288,45 +290,12 @@ const INFRACCIONES = [
     importe:"1.000 €", proc:T_TRAF, prot:"ALCOHOL",
     claves:"negativa prueba drogas saliva bici",
     medidas:"Inmovilización (art. 126 OM)." },
-  { id:"EST-BIC-CAS", mod:"MOV", grupo:"Bicicletas", ambito:"EST", norma:"RGC", fuente:"TABLA",
-    tit:"Ciclista menor de 16 años sin casco",
-    hechos:"Conducir una bicicleta un menor de 16 años sin casco de protección.",
-    infr:"Art. 118.2 RGC · Art. 47 LSV", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"MENOR",
-    claves:"niño nino menor casco bici ciclista" },
-  { id:"EST-BIC-PAS", mod:"MOV", grupo:"Bicicletas", ambito:"EST", norma:"RGC", fuente:"TABLA",
-    tit:"Pasajero menor de 16 años sin casco en bicicleta",
-    hechos:"Circular en bicicleta con un pasajero menor de 16 años que no hace uso del casco de protección.",
-    infr:"Art. 118.2 RGC · Art. 47 LSV", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"MENOR",
-    claves:"niño nino hijo silla sillita remolque casco pasajero bici" },
-  { id:"EST-BIC-DOS", mod:"MOV", grupo:"Bicicletas", ambito:"EST", norma:"RGC", fuente:"TABLA",
-    tit:"Más de una persona en bicicleta de una plaza",
-    hechos:"Circular más de una persona en un ciclo cuando haya sido construido para una sola.",
-    infr:"Art. 12.1 RGC", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"Hasta 100 €", proc:T_TRAF, prot:"BICI",
-    claves:"dos personas pasajero paquete bici acompañante",
-    nota:"Permitido llevar a un menor de hasta 7 años en asiento adicional homologado si conduce un mayor de edad." },
   { id:"EST-BIC-TRA", mod:"MOV", grupo:"Bicicletas", ambito:"EST", norma:"RGC", fuente:"PLV",
     tit:"Ciclo de transporte profesional con más de tres pasajeros",
     hechos:"Circular en ciclo de más de dos ruedas dedicado al transporte profesional de personas con más de tres pasajeros.",
     infr:"Art. 9.1 RGC", sanc:"LSV", grav:"LEVE / GRAVE",
     importe:"100 € o 200 € según el exceso de ocupantes", proc:T_TRAF, prot:"BICI",
     claves:"bicitaxi trixi turistas pasajeros ciclo" },
-  { id:"EST-SEM-01", mod:"MOV", grupo:"Bicicletas", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Bici o VMP saltándose un semáforo en rojo",
-    hechos:"No respetar el conductor de un vehículo la luz roja no intermitente de un semáforo.",
-    infr:"Art. 146 RGC (opc. 5A)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"BICI",
-    claves:"semaforo rojo saltarse bici patinete",
-    nota:"En las circunstancias puede añadirse «.- Circulando en bicicleta» o «en VMP»." },
-  { id:"EST-RID-01", mod:"MOV", grupo:"Bicicletas", ambito:"EST", norma:"RGC", fuente:"RGC26",
-    tit:"Repartidor (rider) sin casco o sin chaleco",
-    hechos:"Circular en bicicleta o VMP ejerciendo actividad profesional sin casco de protección o sin chaleco reflectante.",
-    infr:"Art. 118.4 RGC (reforma 2026)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"BICI",
-    claves:"rider repartidor glovo uber reparto chaleco casco",
-    desde:"2026-10-01" },
 
   // ------------------------------------------------------------------
   //  VMP — codificado PLV (Ordenanza de Movilidad)
@@ -355,7 +324,7 @@ const INFRACCIONES = [
     infr:"Art. 44.2 OM Movilidad", sanc:"Art. 117 OM Movilidad", grav:"GRAVE",
     importe:"101 €", proc:T_TRAF, prot:"MENOR",
     claves:"niño nino menor chaval crio patinete vmp edad",
-    nota:"El RGC fija desde el 01/10/2026 una edad mínima estatal de 15 años (ver ficha estatal). La ordenanza sigue exigiendo 16." },
+    nota:"El RGC fija desde el 01/10/2026 una edad mínima estatal de 15 años (ver módulo Tráfico DGT). La ordenanza sigue exigiendo 16." },
   { id:"MOV-VMP-05", mod:"MOV", grupo:"VMP (patinetes)", ambito:"MUN", norma:"OMMOV", fuente:"PLV",
     tit:"VMP tipo B sin casco",
     hechos:"Circular en vehículo de movilidad personal (VMP) del tipo B sin casco.",
@@ -363,7 +332,7 @@ const INFRACCIONES = [
     importe:"60 €", proc:T_TRAF, prot:"VMP",
     claves:"sin casco patinete vmp",
     medidas:"Inmovilización hasta subsanar (art. 126 OM).",
-    nota:"Desde el 01/10/2026 el casco es obligatorio en todo VMP por el RGC (200 €): ver ficha estatal." },
+    nota:"Desde el 01/10/2026 el casco es obligatorio en todo VMP por el RGC (200 €): ver módulo Tráfico DGT." },
   { id:"MOV-VMP-06", mod:"MOV", grupo:"VMP (patinetes)", ambito:"MUN", norma:"OMMOV", fuente:"PLV",
     tit:"VMP sin freno",
     hechos:"Circular en vehículo de movilidad personal (VMP) sin disponer de freno.",
@@ -432,12 +401,6 @@ const INFRACCIONES = [
     infr:"Art. 13.3 LSV · Art. 18 RGC", sanc:"LSV (grave)", grav:"GRAVE",
     importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"VMP",
     claves:"cascos musica auriculares patinete vmp" },
-  { id:"EST-VMP-MOV", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"RGC", fuente:"TABLA",
-    tit:"VMP usando el móvil",
-    hechos:"Conducir un vehículo de movilidad personal (VMP) haciendo uso manual de teléfono móvil o de cualquier otro sistema de comunicación.",
-    infr:"Art. 18.2 RGC", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"VMP",
-    claves:"movil telefono whatsapp mano patinete vmp" },
   { id:"EST-VMP-VEL", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"LSV", fuente:"PLV",
     tit:"VMP superando la velocidad máxima",
     hechos:"Circular en vehículo de movilidad personal (VMP) superando la velocidad máxima permitida (Reglam. art. 50).",
@@ -479,53 +442,6 @@ const INFRACCIONES = [
     importe:"1.000 €", proc:T_TRAF, prot:"ALCOHOL",
     claves:"negativa prueba drogas saliva patinete vmp",
     medidas:"Inmovilización (art. 126 OM)." },
-  { id:"EST-VMP-CAS", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"RGC", fuente:"TABLA",
-    tit:"VMP sin casco (todos los VMP)",
-    hechos:"Conducir un vehículo de movilidad personal (VMP) sin usar el casco obligatorio.",
-    infr:"Art. 118.3 RGC (reforma 2026)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"VMP",
-    claves:"sin casco patinete vmp",
-    desde:"2026-10-01",
-    medidas:"Inmovilización hasta subsanar (art. 126 OM)." },
-  { id:"EST-VMP-CHA", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"RGC", fuente:"RGC26",
-    tit:"VMP sin chaleco reflectante de noche",
-    hechos:"Conducir un vehículo de movilidad personal (VMP) sin chaleco reflectante de noche o en condiciones de baja visibilidad.",
-    infr:"Art. 118.3 RGC (reforma 2026)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"VMP",
-    claves:"chaleco reflectante noche oscuro patinete vmp",
-    desde:"2026-10-01" },
-  { id:"EST-VMP-EDA", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"RGC", fuente:"RGC26",
-    tit:"Menor de 15 años conduciendo un VMP (RGC)",
-    hechos:"Conducir un vehículo de movilidad personal (VMP) sin tener la edad mínima de 15 años.",
-    infr:"Art. 155.3 RGC (reforma 2026)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:"Legislación de tráfico. Responden solidariamente padres o tutores (art. 82 LSV).", prot:"MENOR",
-    claves:"niño nino menor crio patinete vmp edad 15",
-    desde:"2026-10-01",
-    nota:"En València la ordenanza exige 16 años (art. 44.2): ver ficha municipal." },
-  { id:"EST-VMP-LUZ", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"RGC", fuente:"TABLA",
-    tit:"VMP circulando sin las luces encendidas",
-    hechos:"Conducir un vehículo de movilidad personal (VMP) sin llevar encendidas las luces.",
-    infr:"Art. 155.5 RGC (reforma 2026)", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"Hasta 100 €", proc:T_TRAF, prot:"VMP",
-    claves:"luces apagadas patinete vmp",
-    desde:"2027-10-01" },
-  { id:"EST-SEG-01", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"LRCSCVM",
-    tit:"VMP sin seguro obligatorio",
-    hechos:"Circular con el vehículo de movilidad personal (VMP) reseñado sin que conste que su propietario tenga suscrito y en vigor el seguro obligatorio de responsabilidad civil.",
-    infr:"Art. 2 RDL 8/2004 y disp. adic. 1.ª Ley 5/2025", sanc:"Art. 3 RDL 8/2004", grav:"Según RDL 8/2004",
-    importe:"Entre 250 € (vehículo personal ligero) y 800 € (si es vehículo a motor: más de 25 kg y más de 14 km/h). Carecer del seguro sin circular: entre 202 y 610 €.",
-    proc:"Según RDL 8/2004.", prot:"VMP",
-    claves:"seguro sin seguro registro etiqueta matricula patinete vmp",
-    medidas:"Inmovilización por falta de seguro (art. 126 OM).",
-    nota:"Desde enero de 2026 el VMP debe inscribirse en el Registro de la DGT y llevar la etiqueta antes de asegurarse." },
-  { id:"EST-CER-01", mod:"MOV", grupo:"VMP (patinetes)", ambito:"EST", norma:"DGTVMP",
-    tit:"VMP sin certificado de circulación",
-    hechos:"Circular con vehículo de movilidad personal (VMP) que carece del certificado de circulación.",
-    infr:"Reglamento General de Vehículos y Manual de características VMP", sanc:"LSV", grav:"Según LSV",
-    importe:"Según LSV", proc:T_TRAF, prot:"VMP",
-    claves:"certificado homologado patinete antiguo vmp",
-    desde:"2027-01-22",
-    nota:"Hasta el 22/01/2027 pueden circular sin certificado los VMP vendidos antes del 22/01/2024." },
 
   // ------------------------------------------------------------------
   //  PATINES Y MONOPATINES (art. 118 OM)
@@ -786,91 +702,6 @@ const INFRACCIONES = [
     claves:"camion pesado trailer 12 toneladas centro",
     nota:"De 7 a 22 h, prohibido en el ámbito del Anexo II. De 22 a 7 h, solo con origen o destino en la zona (con albarán)." },
 
-  // ------------------------------------------------------------------
-  //  ESTACIONAMIENTO Y CARGA — codificado DGT (RGC)
-  // ------------------------------------------------------------------
-  { id:"EST-EST-DF1", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Doble fila sin conductor",
-    hechos:"Estacionar un vehículo en doble fila sin conductor.",
-    infr:"Art. 91.2 RGC (opc. 5H)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"doble fila coche aparcado", medidas:"Retirada (art. 130.2.a OM)." },
-  { id:"EST-EST-DF2", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar en doble fila",
-    hechos:"Estacionar en doble fila.",
-    infr:"Art. 94.2 g) RGC (opc. 5Z)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"doble fila coche aparcado", medidas:"Retirada (art. 130.2.a OM).",
-    nota:"El codificado indica que solo procede como grave si es lugar peligroso u obstaculiza gravemente." },
-  { id:"EST-EST-BUS", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar en parada de transporte público",
-    hechos:"Estacionar un vehículo en una parada de transporte público, señalizada y delimitada.",
-    infr:"Art. 91.2 RGC (opc. 5I)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"parada autobus emt bus aparcado", medidas:"Retirada si está a menos de 2 m de la parada (art. 130.2.h OM)." },
-  { id:"EST-EST-CBU", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar en carril bus",
-    hechos:"Estacionar en un carril destinado al uso exclusivo del transporte público urbano.",
-    infr:"Art. 94.2 a) RGC (opc. 5Ñ)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"carril bus taxi aparcado coche" },
-  { id:"EST-EST-PEA", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar en paso de peatones",
-    hechos:"Estacionar en zona señalizada como paso para peatones.",
-    infr:"Art. 94.2 a) RGC (opc. 5R)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"paso cebra peatones aparcado coche", medidas:"Retirada (art. 130.2.q OM).",
-    nota:"Grave solo en supuestos de peligro u obstaculización grave, según el codificado." },
-  { id:"EST-EST-ACE", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar sobre la acera",
-    hechos:"Estacionar sobre la acera, paseo y demás zonas destinadas al paso de peatones.",
-    infr:"Art. 94.2 e) RGC (opc. 5X)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"acera aparcado coche encima",
-    nota:"Grave solo en supuestos de peligro u obstaculización grave, según el codificado. Motos en acera: ver art. 80 OM." },
-  { id:"EST-EST-VAD", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar delante de un vado",
-    hechos:"Estacionar delante de un vado señalizado correctamente.",
-    infr:"Art. 94.2 f) RGC (opc. 5A grave · 5Y leve)", sanc:"LSV", grav:"LEVE / GRAVE",
-    importe:"Grave 200 € (100 € con pronto pago) si hay peligro u obstaculización grave · Leve 80 € (40 €) si no se constata",
-    proc:T_TRAF, prot:"ESTAC",
-    claves:"vado cochera garaje aparcado coche tapando", medidas:"Retirada (art. 130.2.b OM)." },
-  { id:"EST-EST-CYD", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar en carga y descarga en horario de uso",
-    hechos:"Estacionar un vehículo en zona reservada a carga y descarga durante las horas de utilización.",
-    infr:"Art. 91.2 RGC (opc. 5G)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"carga descarga aparcado coche reserva", medidas:"Retirada (art. 130.2.b OM)." },
-  { id:"EST-EST-PMR", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Estacionar en plaza para personas con discapacidad",
-    hechos:"Estacionar en zona señalizada para uso exclusivo de personas con discapacidad.",
-    infr:"Art. 94.2 a) RGC (opc. 5Q)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"minusvalido discapacitado pmr plaza reservada aparcado", medidas:"Retirada (art. 130.2.b OM)." },
-  { id:"EST-EST-PPM", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Obstaculizar pasos para personas con movilidad reducida",
-    hechos:"Estacionar un vehículo obstaculizando la utilización normal de los pasos para personas con movilidad reducida.",
-    infr:"Art. 91.2 RGC (opc. 5E)", sanc:"LSV (grave)", grav:"GRAVE",
-    importe:"200 € (100 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"rebaje rampa silla ruedas pmr aparcado" },
-  { id:"EST-CYD-01", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Carga y descarga en la vía pudiendo hacerlo fuera",
-    hechos:"Realizar operaciones de carga y descarga en la vía, pudiendo hacerlo fuera de la misma.",
-    infr:"Art. 16 RGC (opc. 5A)", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"80 € (40 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"carga descarga furgoneta camion calle" },
-  { id:"EST-CYD-02", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Carga y descarga causando peligro o perturbación grave",
-    hechos:"Realizar en la vía operaciones de carga y descarga ocasionando peligro o perturbaciones graves al tránsito de otros usuarios.",
-    infr:"Art. 16 RGC (opc. 5B)", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"80 € (40 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"carga descarga peligro atasco furgoneta" },
-  { id:"EST-CYD-03", mod:"MOV", grupo:"Estacionamiento (RGC)", ambito:"EST", norma:"RGC", fuente:"DGT",
-    tit:"Carga y descarga dejando mercancía en calzada o acera",
-    hechos:"Realizar en la vía operaciones de carga y descarga depositando la mercancía en la calzada, arcén o zona peatonal.",
-    infr:"Art. 16 RGC (opc. 5C)", sanc:"LSV (leve)", grav:"LEVE",
-    importe:"80 € (40 € con pronto pago)", proc:T_TRAF, prot:"ESTAC",
-    claves:"carga descarga mercancia cajas acera calzada" },
 ];
 
 // ---------------------------------------------------------------------
@@ -1006,3 +837,55 @@ const GLOSARIO = [
   ["Certificado VMP", "Documento de la DGT que acredita que el modelo cumple el Manual de características. Obligatorio para circular desde el 22/01/2027."],
   ["Ámbito de la norma", "Municipal (ordenanzas de València), autonómica (leyes de la Comunitat Valenciana) o estatal (leyes y reglamentos del Estado)."]
 ];
+
+// =====================================================================
+//  MÓDULO TRÁFICO: se construye a partir del codificado oficial de la DGT (dgt.js)
+// =====================================================================
+(function () {
+  if (typeof DGT_ROWS === "undefined") return;
+  const NORMA = { CIR:["RGC","RGC"], VEH:["RGV","RGV"], CON:["RGCond","RGCOND"], LSV:["LSV","LSV"], SOA:["RDL 8/2004","LRCSCVM"], SDA:["Ley 5/2025","LRCSCVM"] };
+  const CLAVES = {
+    "SEMÁFOROS":"semaforo rojo ambar saltarse", "CINTURON - SIST. R.":"cinturon sin cinturon silla niño sri retencion",
+    "CASCO PROTECTOR":"casco moto sin casco", "USO DE DISPOSITIVOS":"movil telefono auriculares cascos whatsapp pantalla",
+    "ALCOHOL":"borracho alcoholemia bebido soplar alcohol", "DROGAS":"drogas porro positivo saliva",
+    "VELOCIDAD":"velocidad rapido exceso radar", "ESTACIONAMIENTO":"aparcado aparcar mal estacionado coche",
+    "PARADA":"parado parar coche", "STOP":"stop", "CEDA EL PASO":"ceda paso preferencia",
+    "PEATONES - ZONA PEATONAL":"peaton", "DOCUMENTACIÓN":"papeles documentacion permiso circulacion",
+    "CARENCIA PERMISO CONDUCIR":"carnet sin carnet permiso conducir", "PERMISO INVALIDO":"carnet permiso retirado suspendido",
+    "SEGURO":"seguro sin seguro", "ADELANTAMIENTO":"adelantar", "SENTIDO CONTRARIO":"contradireccion direccion prohibida sentido contrario",
+    "MARCAS VIALES":"linea continua", "CAMBIO DE SENTIDO":"cambio sentido media vuelta", "ALUMBRADO":"luces faros",
+    "V.M.P.":"patinete vmp", "VEHÍCULOS PRIORITARIOS":"ambulancia policia bomberos sirena",
+    "CHALECO REFLECTANTE":"chaleco", "CARGA Y DESCARGA":"carga descarga furgoneta", "MARCHA ATRÁS":"marcha atras",
+    "EMISIONES":"humo ruido escape", "ITV":"itv inspeccion", "UTILIZACIÓN CARRILES":"carril bus bici"
+  };
+  const miles = n => n ? Number(n).toLocaleString("es-ES") : "";
+  const frase = t => {
+    let s = t.toLowerCase();
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    s = s.replace(/\b(vmp|itv|sri|vao|adr|dgt|lsv|rgc|abs|gps|mma)\b/g, m => m.toUpperCase())
+         .replace(/\b([srptv])-(\d+)/g, (m, a, b) => a.toUpperCase() + "-" + b)
+         .replace(/\bbus-vao\b/g, "BUS-VAO");
+    return s;
+  };
+  const grupoDe = m => { const s = m.toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const GRAV = { "Leve":"LEVE", "Grave":"GRAVE", "Muy grave":"MUY GRAVE" };
+  for (const r of DGT_ROWS) {
+    const [norma, art, apt, inc, opc, grav, cArt, cApt, cInc, hecho, obs, multa, red, ptos, resp, com, materia, abrev] = r;
+    const nm = NORMA[norma] || [norma, "ARCI"];
+    const ref = norma === "SDA" ? `Disp. adic. 1.ª Ley 5/2025, ap. ${apt}` :
+      `Art. ${art}${apt ? "." + apt : ""}${inc ? "." + inc : ""} ${nm[0]}`;
+    const sanc = cArt ? `Art. ${cArt}${cApt ? "." + cApt : ""}${cInc ? "." + cInc : ""} ${["SOA","SDA"].includes(norma) ? "RDL 8/2004" : "LSV"}` : "—";
+    let importe = multa ? `${miles(multa)} €` : "Según el exceso de velocidad (tabla del Anexo IV de la LSV)";
+    if (multa) importe += abrev === "Sí" && red ? ` (${miles(red)} € con pronto pago)` : abrev === "No" ? " (sin reducción por pronto pago)" : "";
+    const notas = [obs && `Observaciones del codificado: ${obs}`, com && `Comentario DGT: ${com}`].filter(Boolean).join("\n");
+    INFRACCIONES.push({
+      id: `DGT-${norma}-${art || "DA"}-${apt}${inc ? "-" + inc : ""}-${opc}`,
+      mod: "TRA", grupo: grupoDe(materia), ambito: "EST", norma: nm[1], fuente: "ARCI",
+      tit: frase(hecho), hechos: hecho,
+      infr: `${ref} · opc. ${opc}`, sanc, grav: GRAV[grav] || grav.toUpperCase(),
+      importe, puntos: Number(ptos) || 0, resp, proc: "Legislación de tráfico (RDL 6/2015).",
+      prot: "", claves: (CLAVES[materia] || "") + " " + materia.toLowerCase(),
+      nota: notas
+    });
+  }
+})();

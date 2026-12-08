@@ -54,6 +54,10 @@ header{background:var(--bg);
   border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.off{opacity:.45}
+.sel{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;-webkit-appearance:none;appearance:none}
+.sel option{color:#13233a}
+.card .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pre{white-space:pre-line}
 h2{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:20px 2px 8px}
 .list{display:flex;flex-direction:column;gap:8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
@@ -191,6 +195,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="dgt.js"></script>
 <script src="datos.js"></script>
 <script>
 "use strict";
@@ -243,9 +248,12 @@ const SINONIMOS = {
   gorrilla:["gorrilla","aparcacoches"], aparcacoches:["gorrilla","aparcacoches"],
   caravana:["caravana","autocaravana"], camper:["autocaravana"],
   ora:["ora","zona azul"], azul:["zona azul","ora"], parquimetro:["ora","ticket"],
-  rojo:["semaforo","rojo"], semaforo:["semaforo"], calle:["calle"], peatonal:["peatonal"],
+  rojo:["rojo"], semaforo:["semaforo"], calle:["calle"], peatonal:["peatonal"],
   dos:["dos personas","pasajero"], pasajero:["pasajero","dos personas"],
-  moto:["moto","ciclomotor"], camion:["camion"], furgo:["furgoneta"], furgoneta:["furgoneta"],
+  moto:["moto","motocicleta","ciclomotor"], camion:["camion"], furgo:["furgoneta"], furgoneta:["furgoneta"],
+  coche:["coche","vehiculo","automovil","turismo"], carro:["vehiculo"], conduciendo:["conducir"], conduce:["conducir"],
+  carnet:["carnet","permiso de conduc","autorizacion administrativa"], itv:["itv","inspeccion tecnica"], cinturon:["cinturon"],
+  aparcado:["aparcado","estacionar"], aparcar:["estacionar"], mal:[],
   sin:[], por:[], la:[], el:[], los:[], las:[], de:[], del:[], en:[], un:[], una:[], con:[], que:[], y:[], o:[], a:[], al:[], se:[], esta:[], va:[], hay:[], lleva:[], circulando:[], circula:[], yendo:[]
 };
 const indice = INFRACCIONES.map(i => ({
@@ -271,7 +279,8 @@ function buscar(q) {
     for (const g of grupos) {
       let best = 0;
       for (const w of g) {
-        const raiz = w.length > 5 ? w.slice(0, w.length - 1) : w; // tolera plurales
+        const raiz = w.length > 4 && !/\d/.test(w) ? w.replace(/(es|s|a|o|e)$/, "") : w; // tolera plurales y género
+        if (new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(x.tit + " " + x.claves)) best = Math.max(best, 3.5);
         if (x.tit.includes(raiz) || (/\d/.test(raiz) && x.arts.includes(raiz))) best = Math.max(best, 3);
         else if (x.claves.includes(raiz)) best = Math.max(best, 2.5);
         else if (x.resto.includes(raiz)) best = Math.max(best, 1);
@@ -289,8 +298,10 @@ function pintaChips() {
   $("#f-mod").innerHTML = Object.entries(MODULOS).map(([k, m]) =>
     `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("");
   const grupos = [...new Set(INFRACCIONES.filter(i => i.mod === fMod).map(i => i.grupo))];
-  $("#f-grupo").innerHTML = `<button class="chip ${!fGrupo ? "on" : ""}" data-grupo="">Todo</button>` +
-    grupos.map(g => `<button class="chip ${fGrupo === g ? "on" : ""}" data-grupo="${esc(g)}">${esc(g)}</button>`).join("");
+  grupos.sort((a, b) => a.localeCompare(b, "es"));
+  $("#f-grupo").innerHTML = `<select id="sel-grupo" class="sel"><option value="">Todos los temas (${INFRACCIONES.filter(i => i.mod === fMod).length})</option>` +
+    grupos.map(g => `<option value="${esc(g)}" ${fGrupo === g ? "selected" : ""}>${esc(g)}</option>`).join("") + `</select>`;
+  $("#sel-grupo").onchange = e => { fGrupo = e.target.value; pintaLista(); };
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"]];
   $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
 }
@@ -328,7 +339,7 @@ function badges(i) {
 function tarjeta(i) {
   const fav = favs.includes(i.id);
   return `<div class="card" data-id="${i.id}">
-    <div class="body">${badges(i)}<div class="t">${esc(i.tit)}</div><div class="s">${esc(i.sanc)} · ${esc(i.importe.split(/\. |\(/)[0].trim())}</div></div>
+    <div class="body">${badges(i)}<div class="t">${esc(i.tit)}</div><div class="s">${esc(i.mod === "TRA" ? i.infr : i.sanc)} · ${esc(i.importe.split(/\. |\(/)[0].trim())}${i.puntos ? ` · ${i.puntos} puntos` : ""}</div></div>
     <button class="star ${fav ? "on" : ""}" data-fav="${i.id}" aria-label="Favorito">${fav ? "★" : "☆"}</button>
   </div>`;
 }
@@ -374,7 +385,7 @@ function textoFicha(i) {
     `Precepto infringido: ${i.infr}`,
     `Precepto sancionador: ${i.sanc}`,
     `Calificación: ${i.grav}`,
-    `Sanción: ${i.importe}`,
+    `Sanción: ${i.importe}` + (i.puntos ? ` · ${i.puntos} puntos` : ""),
     i.medidas ? `Medidas: ${i.medidas}` : "",
     i.nota ? `Nota: ${i.nota}` : ""
   ].filter(Boolean).join("\n");
@@ -396,9 +407,9 @@ function abrir(id, sinRecientes) {
         <div class="box"><div class="lbl">Precepto infringido</div>${esc(i.infr)}</div>
         <div class="box"><div class="lbl">Precepto sancionador</div>${esc(i.sanc)}</div>
       </div>
-      <div class="box"><div class="lbl">Sanción</div><b>${esc(i.importe)}</b></div>
+      <div class="box"><div class="lbl">Sanción</div><b>${esc(i.importe)}</b>${i.puntos ? `<div style="margin-top:4px">Detracción de <b>${i.puntos} puntos</b></div>` : ""}${i.resp ? `<div style="color:var(--muted);font-size:14px;margin-top:4px">Responsable: ${esc(i.resp)}</div>` : ""}</div>
       ${i.medidas ? `<div class="box"><div class="lbl">Medidas provisionales</div>${esc(i.medidas)}</div>` : ""}
-      ${i.nota ? `<div class="box"><div class="lbl">A tener en cuenta</div>${esc(i.nota)}</div>` : ""}
+      ${i.nota ? `<div class="box"><div class="lbl">A tener en cuenta</div><div class="pre">${esc(i.nota)}</div></div>` : ""}
       ${prot.length ? `<div class="box"><div class="lbl">Protocolo de actuación (orientativo)</div><ol class="steps">${prot.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>` : ""}
       <div class="box"><div class="lbl">Norma · ${AMB[n.ambito]}</div>${esc(n.nombre)}<div class="s" style="color:var(--muted);font-size:14px;margin-top:4px">${esc(n.detalle)}</div>
         <div style="margin-top:6px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver texto oficial ↗</a></div>
@@ -440,7 +451,7 @@ function generador(id) {
       <div class="actions"><button class="btn pri full" id="g-copia">Copiar texto</button></div>
       <label class="f">Circunstancias (opcional)</label>
       <textarea class="f-in" id="g-d" placeholder="Se añaden tras el hecho, separadas por «.-». Ej.: «Velocidad aproximada 25 km/h en calle peatonal»"></textarea>
-      <p class="hint">Precepto, calificación e importe van en sus casillas del boletín: ${esc(i.infr)} · ${esc(i.grav)} · ${esc(i.importe)}</p>
+      <p class="hint">Precepto, calificación e importe van en sus casillas del boletín: ${esc(i.infr)} · ${esc(i.grav)} · ${esc(i.importe)}${i.puntos ? ` · ${i.puntos} puntos` : ""}</p>
       <p class="hint">Nada de lo que escribas se guarda en el móvil.</p>
     </div>`;
   const out = () => {
