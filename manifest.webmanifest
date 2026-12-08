@@ -1,11 +1,11 @@
 {
-  "name": "Infracciones València",
-  "short_name": "Infracciones",
+  "name": "PLV 21024 · Infracciones",
+  "short_name": "PLV 21024",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1720",
-  "theme_color": "#0f1720",
+  "background_color": "#0a4a94",
+  "theme_color": "#0a4a94",
   "lang": "es",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

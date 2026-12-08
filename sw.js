@@ -1,5 +1,5 @@
 // Cambia VERSION cada vez que se actualicen los datos para que los móviles descarguen la nueva versión.
-const VERSION = "infvlc-2026-12-08";
+const VERSION = "infvlc-2026-12-08b";
 const ARCHIVOS = ["./", "index.html", "datos.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
