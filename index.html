@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PLV 21024">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="plv-icon-180.png?v=2">
+<link rel="icon" href="plv-icon-192.png?v=2">
 <title>PLV 21024</title>
 <style>
 :root{
@@ -370,7 +370,7 @@ function textoFicha(i) {
   return [
     i.tit.toUpperCase(),
     `Ámbito: ${AMB[i.ambito]} · ${NORMAS[i.norma].nombre}`,
-    `Hechos: ${i.hechos}`,
+    `Hecho denunciado: ${i.hechos}`,
     `Precepto infringido: ${i.infr}`,
     `Precepto sancionador: ${i.sanc}`,
     `Calificación: ${i.grav}`,
@@ -391,7 +391,7 @@ function abrir(id, sinRecientes) {
       ${badges(i)}
       <h3>${esc(i.tit)}</h3>
       ${v === "pendiente" ? `<div class="box note" style="border-color:var(--grave)"><b>Aún no en vigor.</b> Aplicable desde el ${fmtFecha(i.desde)}. La app la mostrará como vigente automáticamente a partir de esa fecha.</div>` : ""}
-      <div class="box hechos"><div class="lbl">Hechos</div>${esc(i.hechos)}</div>
+      <div class="box hechos"><div class="lbl">Hecho denunciado</div>${esc(i.hechos)}<div style="color:var(--muted);font-size:12.5px;margin-top:8px">Texto: ${esc(FUENTES[i.fuente || "PROPIA"])}</div></div>
       <div class="grid2">
         <div class="box"><div class="lbl">Precepto infringido</div>${esc(i.infr)}</div>
         <div class="box"><div class="lbl">Precepto sancionador</div>${esc(i.sanc)}</div>
@@ -404,7 +404,7 @@ function abrir(id, sinRecientes) {
         <div style="margin-top:6px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver texto oficial ↗</a></div>
         <div style="color:var(--muted);font-size:13px;margin-top:6px">Tramitación: ${esc(i.proc)}</div></div>
       <div class="actions">
-        <button class="btn pri full" data-gen="${i.id}">Generar texto de denuncia</button>
+        <button class="btn pri full" data-gen="${i.id}">Texto para la denuncia</button>
         <button class="btn" data-copia="${i.id}">Copiar ficha</button>
         <button class="btn" data-comparte="${i.id}">Compartir</button>
       </div>
@@ -429,42 +429,26 @@ document.addEventListener("click", e => {
   if (g) generador(g.dataset.gen);
 });
 
-// ---------- generador de denuncia (no guarda nada) ----------
+// ---------- texto para la denuncia (no guarda nada) ----------
 function generador(id) {
   const i = INFRACCIONES.find(x => x.id === id);
-  const ahora = new Date();
-  const f = ahora.toISOString().slice(0, 10);
-  const h = ahora.toTimeString().slice(0, 5);
   $("#sheet-in").innerHTML = `
     <div class="sheet-top"><button class="back" data-volver="${id}">← Ficha</button><span class="sp"></span></div>
     <div class="det">
       ${badges(i)}<h3>${esc(i.tit)}</h3>
-      <p class="note">Rellena lo que necesites. Nada de lo que escribas se guarda en el móvil: al salir de esta pantalla se borra.</p>
-      <div class="grid2">
-        <div><label class="f">Fecha</label><input class="f-in" id="g-f" type="date" value="${f}"></div>
-        <div><label class="f">Hora</label><input class="f-in" id="g-h" type="time" value="${h}"></div>
-      </div>
-      <label class="f">Lugar</label><input class="f-in" id="g-l" placeholder="Calle, número o cruce">
-      <label class="f">Vehículo o elemento (opcional)</label><input class="f-in" id="g-v" placeholder="Matrícula, tipo de VMP, color…">
-      <label class="f">Detalles observados (opcional)</label><textarea class="f-in" id="g-d" placeholder="Circunstancias concretas, testigos, advertencias…"></textarea>
-      <pre class="out" id="g-out"></pre>
+      <div class="box"><div class="lbl">Hecho denunciado</div><div id="g-out" style="font-size:18px"></div></div>
       <div class="actions"><button class="btn pri full" id="g-copia">Copiar texto</button></div>
+      <label class="f">Circunstancias (opcional)</label>
+      <textarea class="f-in" id="g-d" placeholder="Se añaden tras el hecho, separadas por «.-». Ej.: «Velocidad aproximada 25 km/h en calle peatonal»"></textarea>
+      <p class="hint">Precepto, calificación e importe van en sus casillas del boletín: ${esc(i.infr)} · ${esc(i.grav)} · ${esc(i.importe)}</p>
+      <p class="hint">Nada de lo que escribas se guarda en el móvil.</p>
     </div>`;
   const out = () => {
-    const fecha = $("#g-f").value ? fmtFecha($("#g-f").value) : "___";
-    const lugar = $("#g-l").value.trim() || "___";
-    const veh = $("#g-v").value.trim(), det = $("#g-d").value.trim();
-    return [
-      `Siendo las ${$("#g-h").value || "___"} horas del día ${fecha}, en ${lugar}, se observa: ${i.hechos}` + (veh ? ` Vehículo/elemento: ${veh}.` : ""),
-      det ? `Circunstancias: ${det}` : "",
-      `Precepto infringido: ${i.infr}.`,
-      `Precepto sancionador: ${i.sanc}.`,
-      `Calificación: ${i.grav}. Sanción: ${i.importe}`,
-      i.medidas ? `Medidas adoptadas: ${i.medidas}` : ""
-    ].filter(Boolean).join("\n");
+    const det = $("#g-d").value.trim();
+    return det ? i.hechos.replace(/\.\s*$/, "") + ".- " + det.replace(/\.?\s*$/, ".") : i.hechos;
   };
   const upd = () => { $("#g-out").textContent = out(); };
-  ["#g-f","#g-h","#g-l","#g-v","#g-d"].forEach(s => $(s).addEventListener("input", upd));
+  $("#g-d").addEventListener("input", upd);
   $("#g-copia").onclick = () => copiar(out());
   upd(); $("#sheet").scrollTop = 0;
 }
