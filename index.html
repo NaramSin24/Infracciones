@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Infracciones">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Infracciones València</title>
+<style>
+:root{
+  --bg:#0f1720; --panel:#16212d; --panel2:#1d2a38; --line:#2a3a4b;
+  --txt:#e8eef4; --muted:#93a4b5; --acc:#5fb3ff;
+  --leve:#4cc38a; --grave:#f0a83a; --mgrave:#f0605a;
+  --mun:#5fb3ff; --aut:#c792ea; --est:#f6d365;
+  --r:14px;
+}
+[data-tema="claro"]{
+  --bg:#f3f5f8; --panel:#ffffff; --panel2:#eef2f6; --line:#d6dde5;
+  --txt:#14202c; --muted:#5b6b7b; --acc:#0b6bcb;
+  --leve:#1f8a57; --grave:#b86e00; --mgrave:#c4322c;
+  --mun:#0b6bcb; --aut:#7b3fb0; --est:#8a6d00;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);
+  font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+a{color:var(--acc)}
+.app{max-width:760px;margin:0 auto;padding:0 14px calc(88px + env(safe-area-inset-bottom))}
+header{background:var(--bg);
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{font-size:20px;margin:0;flex:1;letter-spacing:.2px}
+.top h1 small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  width:42px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:18px}
+.search{display:flex;gap:8px}
+.search input{flex:1;font-size:17px;padding:13px 14px;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--panel);color:var(--txt);outline:none}
+.search input:focus{border-color:var(--acc)}
+.hint{color:var(--muted);font-size:13px;margin:6px 2px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);
+  border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.off{opacity:.45}
+h2{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:20px 2px 8px}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.card:active{background:var(--panel2)}
+.card .body{flex:1;min-width:0}
+.card .t{font-weight:600}
+.card .s{color:var(--muted);font-size:14px;margin-top:3px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.b{font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:3px 8px;border-radius:6px;
+  border:1px solid currentColor;text-transform:uppercase}
+.b.LEVE{color:var(--leve)} .b.GRAVE{color:var(--grave)} .b.MUY{color:var(--mgrave)}
+.b.MUN{color:var(--mun)} .b.AUT{color:var(--aut)} .b.EST{color:var(--est)}
+.b.N{color:var(--muted)} .b.PEND{color:var(--grave);border-style:dashed}
+.star{font-size:22px;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 2px}
+.star.on{color:#f6c744}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.note{background:var(--panel2);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:14px}
+/* Detalle */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;
+  padding:calc(10px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom))}
+.sheet.open{display:block}
+.sheet .in{max-width:760px;margin:0 auto;padding:0 14px}
+.sheet-top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding:6px 0 10px;z-index:2}
+.sheet-top .sp{flex:1}
+.back{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer}
+.det h3{font-size:22px;line-height:1.25;margin:6px 0 14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.box .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.hechos{font-size:17px;border-left:4px solid var(--acc)}
+ol.steps{margin:4px 0 0;padding-left:20px} ol.steps li{margin:4px 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:13px;
+  font-weight:600;cursor:pointer;text-align:center}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.full{grid-column:1/-1}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.f-in{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel);color:var(--txt)}
+textarea.f-in{min-height:70px;resize:vertical}
+pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--panel2);
+  border-radius:12px;padding:12px;margin:12px 0 0}
+/* Horarios / glosario */
+.ht{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.ht h4{margin:0;padding:11px 14px;background:var(--panel2);font-size:16px}
+.row{padding:10px 14px;border-top:1px solid var(--line)}
+.row b{display:block}
+.row span{color:var(--muted);font-size:15px}
+/* Navegación inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);
+  border-top:1px solid var(--line);display:flex;justify-content:space-around;
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{background:none;border:0;flex:1;padding:6px 2px;font-size:12px;color:var(--muted);cursor:pointer}
+nav.tabs button .i{display:block;font-size:21px;line-height:1.2}
+nav.tabs button.on{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--txt);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;
+  opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top">
+      <h1>Infracciones València<small id="sub">Ordenanzas · normativa autonómica · normativa estatal</small></h1>
+      <button class="icon-btn" id="tema" aria-label="Cambiar tema">◐</button>
+    </div>
+    <div id="search-wrap">
+      <div class="search">
+        <input id="q" type="search" placeholder="Describe lo que ves: «patinete por la acera»" autocomplete="off" enterkeyhint="search">
+      </div>
+      <p class="hint">Busca por situación, artículo o palabra. Admite dictado por voz del teclado.</p>
+      <div class="chips" id="f-mod"></div>
+      <div class="chips" id="f-grupo"></div>
+      <div class="chips" id="f-extra"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="v-buscar">
+      <div id="quick"></div>
+      <h2 id="res-title">Infracciones</h2>
+      <div class="list" id="res"></div>
+    </section>
+
+    <section id="v-horarios" class="hidden">
+      <h2>Chuleta de horarios</h2>
+      <div id="horarios"></div>
+      <p class="note">Por ahora incluye la Ordenanza de Movilidad y las fechas de la normativa estatal de VMP. Los horarios de ruido, residuos, terrazas y obras se añadirán con sus módulos.</p>
+    </section>
+
+    <section id="v-glosario" class="hidden">
+      <h2>Glosario</h2>
+      <div class="search" style="margin-bottom:10px"><input id="gq" type="search" placeholder="Buscar término"></div>
+      <div id="glosario"></div>
+    </section>
+
+    <section id="v-normas" class="hidden">
+      <h2>Normas incluidas</h2>
+      <div id="normas"></div>
+      <h2>Módulos</h2>
+      <div id="modulos"></div>
+      <h2>Sobre la app</h2>
+      <p class="note">App no oficial de consulta. Los textos están redactados a partir de las normas oficiales enlazadas, pero ante cualquier duda manda el texto publicado en el BOE, el DOGV o el BOP. Datos revisados el <span id="fecha-act"></span>.</p>
+      <div class="actions"><button class="btn full" id="borrar">Borrar favoritos y recientes</button></div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs">
+  <button data-v="buscar" class="on"><span class="i">⌕</span>Buscar</button>
+  <button data-v="horarios"><span class="i">◷</span>Horarios</button>
+  <button data-v="glosario"><span class="i">≡</span>Glosario</button>
+  <button data-v="normas"><span class="i">§</span>Normas</button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="datos.js"></script>
+<script>
+"use strict";
+// ---------- utilidades ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ.\s]/g, " ");
+const HOY = new Date().toISOString().slice(0, 10);
+const fmtFecha = iso => iso ? iso.split("-").reverse().join("/") : "";
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("infvlc_" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("infvlc_" + k, JSON.stringify(v)); } catch {} }
+};
+let favs = store.get("favs", []);
+let recientes = store.get("recientes", []);
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1600);
+}
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); toast("Copiado"); }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = texto; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); toast("Copiado"); } catch { toast("No se pudo copiar"); }
+    ta.remove();
+  }
+}
+
+// ---------- tema ----------
+function aplicarTema(t) { document.documentElement.dataset.tema = t; store.set("tema", t);
+  document.querySelector('meta[name="theme-color"]').content = t === "claro" ? "#f3f5f8" : "#0f1720"; }
+aplicarTema(store.get("tema", "oscuro"));
+$("#tema").onclick = () => aplicarTema(document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro");
+
+// ---------- vigencia ----------
+const estadoVig = i => (i.desde && i.desde > HOY) ? "pendiente" : (i.hasta && i.hasta < HOY) ? "derogada" : "vigente";
+
+// ---------- buscador por situación ----------
+const SINONIMOS = {
+  patinete:["vmp","patinete"], patin:["vmp","patinete","patines"], patines:["patines","monopatin"],
+  vmp:["vmp","patinete"], electrico:["vmp","patinete","electrico"], skate:["monopatin","skate"],
+  bici:["bici","bicicleta","ciclista"], bicicleta:["bici","bicicleta"], ciclista:["bici","ciclista"],
+  borracho:["alcohol"], bebido:["alcohol"], copas:["alcohol"], alcoholemia:["alcohol"],
+  porro:["drogas"], fumado:["drogas"], droga:["drogas"],
+  cascos:["auriculares","casco"], musica:["auriculares"], auricular:["auriculares"],
+  telefono:["movil"], whatsapp:["movil"], mensaje:["movil"],
+  nino:["menor","nino"], niño:["menor","nino"], crio:["menor"], chaval:["menor"], hijo:["menor"],
+  gorrilla:["gorrilla","aparcacoches"], aparcacoches:["gorrilla","aparcacoches"],
+  caravana:["caravana","autocaravana"], camper:["autocaravana"],
+  ora:["ora","zona azul"], azul:["zona azul","ora"], parquimetro:["ora","ticket"],
+  rojo:["semaforo","rojo"], semaforo:["semaforo"], calle:["calle"], peatonal:["peatonal"],
+  dos:["dos personas","pasajero"], pasajero:["pasajero","dos personas"],
+  moto:["moto","ciclomotor"], camion:["camion"], furgo:["furgoneta"], furgoneta:["furgoneta"],
+  sin:[], por:[], la:[], el:[], los:[], las:[], de:[], del:[], en:[], un:[], una:[], con:[], que:[], y:[], o:[], a:[], al:[], se:[], esta:[], va:[], hay:[], lleva:[], circulando:[], circula:[], yendo:[]
+};
+const indice = INFRACCIONES.map(i => ({
+  i,
+  tit: norm(i.tit),
+  claves: norm(i.claves),
+  arts: norm(i.infr + " " + i.sanc),
+  resto: norm([i.hechos, i.grupo, i.nota].join(" "))
+}));
+function buscar(q) {
+  const toks = norm(q).split(/\s+/).filter(Boolean);
+  if (!toks.length) return null;
+  const grupos = toks.map(t => {
+    if (/\d/.test(t)) return [t];
+    const syn = SINONIMOS[t];
+    if (syn && !syn.length) return null;           // palabra vacía
+    return syn ? [t, ...syn.map(norm)] : [t];
+  }).filter(Boolean);
+  if (!grupos.length) return null;
+  const res = [];
+  for (const x of indice) {
+    let score = 0, hits = 0;
+    for (const g of grupos) {
+      let best = 0;
+      for (const w of g) {
+        const raiz = w.length > 5 ? w.slice(0, w.length - 1) : w; // tolera plurales
+        if (x.tit.includes(raiz) || (/\d/.test(raiz) && x.arts.includes(raiz))) best = Math.max(best, 3);
+        else if (x.claves.includes(raiz)) best = Math.max(best, 2.5);
+        else if (x.resto.includes(raiz)) best = Math.max(best, 1);
+      }
+      if (best) { hits++; score += best; }
+    }
+    if (hits) res.push({ i: x.i, score: score + (hits === grupos.length ? 5 : 0) });
+  }
+  return res.sort((a, b) => b.score - a.score).map(r => r.i);
+}
+
+// ---------- filtros ----------
+let fMod = "MOV", fGrupo = "", fExtra = "";
+function pintaChips() {
+  $("#f-mod").innerHTML = Object.entries(MODULOS).map(([k, m]) =>
+    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("");
+  const grupos = [...new Set(INFRACCIONES.filter(i => i.mod === fMod).map(i => i.grupo))];
+  $("#f-grupo").innerHTML = `<button class="chip ${!fGrupo ? "on" : ""}" data-grupo="">Todo</button>` +
+    grupos.map(g => `<button class="chip ${fGrupo === g ? "on" : ""}" data-grupo="${esc(g)}">${esc(g)}</button>`).join("");
+  const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"]];
+  $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  if (c.dataset.mod) {
+    const m = c.dataset.mod;
+    if (!MODULOS[m].listo) { toast(`${MODULOS[m].nombre}: módulo en preparación`); return; }
+    fMod = m; fGrupo = "";
+  } else if ("grupo" in c.dataset) fGrupo = c.dataset.grupo;
+  else if (c.dataset.extra) fExtra = fExtra === c.dataset.extra ? "" : c.dataset.extra;
+  else return;
+  pintaChips(); pintaLista();
+});
+
+function pasaFiltros(i) {
+  if (fExtra === "FAV" && !favs.includes(i.id)) return false;
+  if (["MUN","AUT","EST"].includes(fExtra) && i.ambito !== fExtra) return false;
+  if (["LEVE","GRAVE","MUY GRAVE"].includes(fExtra) && !i.grav.split(" / ").includes(fExtra)) return false;
+  return true;
+}
+
+// ---------- tarjetas ----------
+function badgeGrav(g) {
+  return g.split(" / ").map(x => {
+    const cls = x === "LEVE" ? "LEVE" : x === "GRAVE" ? "GRAVE" : x === "MUY GRAVE" ? "MUY" : "N";
+    return `<span class="b ${cls}">${esc(x === "—" ? "Sin calificar" : x)}</span>`;
+  }).join("");
+}
+const AMB = { MUN:"Municipal", AUT:"Autonómica", EST:"Estatal" };
+function badges(i) {
+  const v = estadoVig(i);
+  return `<div class="badges"><span class="b ${i.ambito}">${AMB[i.ambito]}</span>${badgeGrav(i.grav)}${v === "pendiente" ? `<span class="b PEND">Desde ${fmtFecha(i.desde)}</span>` : ""}</div>`;
+}
+function tarjeta(i) {
+  const fav = favs.includes(i.id);
+  return `<div class="card" data-id="${i.id}">
+    <div class="body">${badges(i)}<div class="t">${esc(i.tit)}</div><div class="s">${esc(i.sanc)} · ${esc(i.importe.split(/\. |\(/)[0].trim())}</div></div>
+    <button class="star ${fav ? "on" : ""}" data-fav="${i.id}" aria-label="Favorito">${fav ? "★" : "☆"}</button>
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-fav]");
+  if (s) { e.stopPropagation(); toggleFav(s.dataset.fav); return; }
+  const c = e.target.closest(".card[data-id]");
+  if (c) abrir(c.dataset.id);
+});
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(f => f !== id) : [id, ...favs];
+  store.set("favs", favs); pintaLista(); if ($("#sheet").classList.contains("open")) abrir(id, true);
+}
+
+// ---------- lista principal ----------
+function pintaLista() {
+  const q = $("#q").value.trim();
+  const porBusqueda = buscar(q);
+  let lista = (porBusqueda || INFRACCIONES.filter(i => i.mod === fMod && (!fGrupo || i.grupo === fGrupo)))
+    .filter(pasaFiltros);
+  $("#res-title").textContent = porBusqueda ? `Resultados (${lista.length})` : (fGrupo || MODULOS[fMod].nombre) + ` (${lista.length})`;
+  $("#res").innerHTML = lista.length ? lista.map(tarjeta).join("") :
+    fExtra === "AUT" ? `<div class="empty">Este módulo no tiene infracciones autonómicas. Aparecerán en Convivencia, Ruido y Animales.</div>` : `<div class="empty">Sin resultados. Prueba con otras palabras (p. ej. «bici acera», «mudanza doble fila», «zona azul»).</div>`;
+  // acceso rápido
+  const mostrarRapido = !q && !fGrupo && !fExtra;
+  let html = "";
+  if (mostrarRapido) {
+    const f = favs.map(id => INFRACCIONES.find(i => i.id === id)).filter(Boolean);
+    const r = recientes.map(id => INFRACCIONES.find(i => i.id === id)).filter(Boolean).filter(i => !favs.includes(i.id)).slice(0, 5);
+    if (f.length) html += `<h2>★ Favoritas</h2><div class="list">${f.map(tarjeta).join("")}</div>`;
+    if (r.length) html += `<h2>Consultadas hace poco</h2><div class="list">${r.map(tarjeta).join("")}</div>`;
+  }
+  $("#quick").innerHTML = html;
+}
+$("#q").addEventListener("input", pintaLista);
+
+// ---------- ficha ----------
+function textoFicha(i) {
+  return [
+    i.tit.toUpperCase(),
+    `Ámbito: ${AMB[i.ambito]} · ${NORMAS[i.norma].nombre}`,
+    `Hechos: ${i.hechos}`,
+    `Precepto infringido: ${i.infr}`,
+    `Precepto sancionador: ${i.sanc}`,
+    `Calificación: ${i.grav}`,
+    `Sanción: ${i.importe}`,
+    i.medidas ? `Medidas: ${i.medidas}` : "",
+    i.nota ? `Nota: ${i.nota}` : ""
+  ].filter(Boolean).join("\n");
+}
+function abrir(id, sinRecientes) {
+  const i = INFRACCIONES.find(x => x.id === id); if (!i) return;
+  if (!sinRecientes) { recientes = [id, ...recientes.filter(r => r !== id)].slice(0, 12); store.set("recientes", recientes); }
+  const n = NORMAS[i.norma], fav = favs.includes(i.id), v = estadoVig(i);
+  const prot = PROTOCOLOS[i.prot] || [];
+  $("#sheet-in").innerHTML = `
+    <div class="sheet-top"><button class="back" data-cerrar>← Volver</button><span class="sp"></span>
+      <button class="star ${fav ? "on" : ""}" data-fav="${i.id}" style="font-size:28px">${fav ? "★" : "☆"}</button></div>
+    <div class="det">
+      ${badges(i)}
+      <h3>${esc(i.tit)}</h3>
+      ${v === "pendiente" ? `<div class="box note" style="border-color:var(--grave)"><b>Aún no en vigor.</b> Aplicable desde el ${fmtFecha(i.desde)}. La app la mostrará como vigente automáticamente a partir de esa fecha.</div>` : ""}
+      <div class="box hechos"><div class="lbl">Hechos</div>${esc(i.hechos)}</div>
+      <div class="grid2">
+        <div class="box"><div class="lbl">Precepto infringido</div>${esc(i.infr)}</div>
+        <div class="box"><div class="lbl">Precepto sancionador</div>${esc(i.sanc)}</div>
+      </div>
+      <div class="box"><div class="lbl">Sanción</div><b>${esc(i.importe)}</b></div>
+      ${i.medidas ? `<div class="box"><div class="lbl">Medidas provisionales</div>${esc(i.medidas)}</div>` : ""}
+      ${i.nota ? `<div class="box"><div class="lbl">A tener en cuenta</div>${esc(i.nota)}</div>` : ""}
+      ${prot.length ? `<div class="box"><div class="lbl">Protocolo de actuación (orientativo)</div><ol class="steps">${prot.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>` : ""}
+      <div class="box"><div class="lbl">Norma · ${AMB[n.ambito]}</div>${esc(n.nombre)}<div class="s" style="color:var(--muted);font-size:14px;margin-top:4px">${esc(n.detalle)}</div>
+        <div style="margin-top:6px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver texto oficial ↗</a></div>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">Tramitación: ${esc(i.proc)}</div></div>
+      <div class="actions">
+        <button class="btn pri full" data-gen="${i.id}">Generar texto de denuncia</button>
+        <button class="btn" data-copia="${i.id}">Copiar ficha</button>
+        <button class="btn" data-comparte="${i.id}">Compartir</button>
+      </div>
+      <p class="hint">Código interno: ${esc(i.id)}</p>
+    </div>`;
+  $("#sheet").classList.add("open"); $("#sheet").scrollTop = 0;
+  if (!sinRecientes) history.pushState({ ficha: id }, "");
+}
+function cerrar() { $("#sheet").classList.remove("open"); pintaLista(); }
+window.addEventListener("popstate", () => { if ($("#sheet").classList.contains("open")) cerrar(); });
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-cerrar]")) { history.back(); return; }
+  const cp = e.target.closest("[data-copia]");
+  if (cp) { copiar(textoFicha(INFRACCIONES.find(x => x.id === cp.dataset.copia))); return; }
+  const sh = e.target.closest("[data-comparte]");
+  if (sh) {
+    const t = textoFicha(INFRACCIONES.find(x => x.id === sh.dataset.comparte));
+    if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copiar(t);
+    return;
+  }
+  const g = e.target.closest("[data-gen]");
+  if (g) generador(g.dataset.gen);
+});
+
+// ---------- generador de denuncia (no guarda nada) ----------
+function generador(id) {
+  const i = INFRACCIONES.find(x => x.id === id);
+  const ahora = new Date();
+  const f = ahora.toISOString().slice(0, 10);
+  const h = ahora.toTimeString().slice(0, 5);
+  $("#sheet-in").innerHTML = `
+    <div class="sheet-top"><button class="back" data-volver="${id}">← Ficha</button><span class="sp"></span></div>
+    <div class="det">
+      ${badges(i)}<h3>${esc(i.tit)}</h3>
+      <p class="note">Rellena lo que necesites. Nada de lo que escribas se guarda en el móvil: al salir de esta pantalla se borra.</p>
+      <div class="grid2">
+        <div><label class="f">Fecha</label><input class="f-in" id="g-f" type="date" value="${f}"></div>
+        <div><label class="f">Hora</label><input class="f-in" id="g-h" type="time" value="${h}"></div>
+      </div>
+      <label class="f">Lugar</label><input class="f-in" id="g-l" placeholder="Calle, número o cruce">
+      <label class="f">Vehículo o elemento (opcional)</label><input class="f-in" id="g-v" placeholder="Matrícula, tipo de VMP, color…">
+      <label class="f">Detalles observados (opcional)</label><textarea class="f-in" id="g-d" placeholder="Circunstancias concretas, testigos, advertencias…"></textarea>
+      <pre class="out" id="g-out"></pre>
+      <div class="actions"><button class="btn pri full" id="g-copia">Copiar texto</button></div>
+    </div>`;
+  const out = () => {
+    const fecha = $("#g-f").value ? fmtFecha($("#g-f").value) : "___";
+    const lugar = $("#g-l").value.trim() || "___";
+    const veh = $("#g-v").value.trim(), det = $("#g-d").value.trim();
+    return [
+      `Siendo las ${$("#g-h").value || "___"} horas del día ${fecha}, en ${lugar}, se observa: ${i.hechos}` + (veh ? ` Vehículo/elemento: ${veh}.` : ""),
+      det ? `Circunstancias: ${det}` : "",
+      `Precepto infringido: ${i.infr}.`,
+      `Precepto sancionador: ${i.sanc}.`,
+      `Calificación: ${i.grav}. Sanción: ${i.importe}`,
+      i.medidas ? `Medidas adoptadas: ${i.medidas}` : ""
+    ].filter(Boolean).join("\n");
+  };
+  const upd = () => { $("#g-out").textContent = out(); };
+  ["#g-f","#g-h","#g-l","#g-v","#g-d"].forEach(s => $(s).addEventListener("input", upd));
+  $("#g-copia").onclick = () => copiar(out());
+  upd(); $("#sheet").scrollTop = 0;
+}
+document.addEventListener("click", e => { const v = e.target.closest("[data-volver]"); if (v) abrir(v.dataset.volver, true); });
+
+// ---------- horarios, glosario, normas ----------
+$("#horarios").innerHTML = HORARIOS.map(t => `<div class="ht"><h4>${esc(t.tema)}</h4>${t.items.map(([a, b]) => `<div class="row"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`).join("");
+function pintaGlosario() {
+  const q = norm($("#gq").value);
+  const l = GLOSARIO.filter(([a, b]) => !q || norm(a + " " + b).includes(q));
+  $("#glosario").innerHTML = `<div class="ht">${l.map(([a, b]) => `<div class="row"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("") || `<div class="row"><span>Sin resultados</span></div>`}</div>`;
+}
+$("#gq").addEventListener("input", pintaGlosario);
+$("#normas").innerHTML = `<div class="ht">${Object.values(NORMAS).map(n => `<div class="row"><b><span class="b ${n.ambito}" style="margin-right:6px">${AMB[n.ambito]}</span>${esc(n.nombre)}</b><span>${esc(n.detalle)} <a href="${esc(n.url)}" target="_blank" rel="noopener">Texto ↗</a></span></div>`).join("")}</div>`;
+$("#modulos").innerHTML = `<div class="ht">${Object.values(MODULOS).map(m => `<div class="row"><b>${esc(m.nombre)}</b><span>${m.listo ? "Disponible" : "En preparación"}</span></div>`).join("")}</div>`;
+$("#fecha-act").textContent = fmtFecha(ACTUALIZADO);
+$("#borrar").onclick = () => { favs = []; recientes = []; store.set("favs", favs); store.set("recientes", recientes); pintaLista(); toast("Borrado"); };
+
+// ---------- pestañas ----------
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["buscar","horarios","glosario","normas"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
+  $("#search-wrap").classList.toggle("hidden", b.dataset.v !== "buscar");
+  window.scrollTo(0, 0);
+});
+
+// ---------- arranque ----------
+pintaChips(); pintaLista(); pintaGlosario();
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
