@@ -4257,12 +4257,182 @@ MODULOS.PRO = { nombre: "Guía procesal", listo: true, info: [
       "Si denuncia, se le entrega copia de la denuncia (art. 6).", "Puede ejercer la acción penal y civil.", "Derecho a protección de su vida, integridad, libertad, intimidad y dignidad, sobre todo al declarar."] } ] }
 ] };
 
+// =====================================================================
+//  MÓDULO DRONES — Ley 21/2003 de Seguridad Aérea (art. 45 ter, añadido por la Ley 8/2025),
+//  RD 517/2024 y Reglamento de Ejecución (UE) 2019/947.
+//  Hechos: redacción propia en estilo codificado a partir de esos textos.
+// =====================================================================
+NORMAS.LSA = {
+  nombre: "Ley 21/2003 de Seguridad Aérea (infracciones con drones: art. 45 ter)",
+  ambito: "EST",
+  detalle: "La Ley 8/2025 (BOE 30/09/2025, en vigor desde el 20/10/2025) añadió el art. 45 ter, con infracciones propias de los drones (UAS): registro del operador, identificación de la aeronave, operaciones, formación y coordinación. Son leves, salvo que haya incidente grave, lesiones o daños (art. 44.2 y 44.3). Responde el operador (art. 52.1 k). Sanciona AESA (arts. 62 a 65). Multas (art. 55): leve, apercibimiento o 60 a 45.000 €; grave, 45.001 a 90.000 €; muy grave, 90.001 a 225.000 €. Prescripción de las infracciones: leves 1 año, graves 2, muy graves 3 (art. 60).",
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-13616"
+};
+NORMAS.RDUAS = {
+  nombre: "Real Decreto 517/2024, régimen jurídico de los drones (UAS)",
+  ambito: "EST",
+  detalle: "En vigor desde el 25/06/2024. Seguro obligatorio (art. 8), zonas geográficas: prohibidas y restringidas (art. 37), militares y de seguridad del Estado (art. 38), infraestructuras críticas (art. 39), entornos urbanos (art. 40), aeródromos y helipuertos (art. 41) y espacio aéreo controlado (art. 42). Completa el Reglamento de Ejecución (UE) 2019/947, que fija las categorías abierta, específica y certificada.",
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-11377"
+};
+MODULOS.DRO = { nombre: "Drones", listo: true };
+(function () {
+const PROC = "Denuncia a AESA (Agencia Estatal de Seguridad Aérea), que incoa, instruye y sanciona (arts. 62 a 64 Ley 21/2003). Responde el OPERADOR del dron, que no siempre es quien lo pilota (art. 52.1 k). Plazo para resolver: 9 meses las leves, 12 las graves y 18 las muy graves (art. 65).";
+const IMP = "Apercibimiento o multa de 60 a 45.000 € (art. 55.1 Ley 21/2003). Grave (45.001 a 90.000 €) o muy grave (90.001 a 225.000 €) si hay incidente, lesiones o daños (art. 44.2 y 44.3).";
+const MED = "Ordenar el aterrizaje inmediato. Fotografiar el dron (número de operador, clase C0-C4, peso), el mando y la pantalla del vuelo. Las medidas cautelares sobre el dron las acuerda la Dirección de AESA (art. 63); solo se interviene en el acto si los hechos pueden ser delito.";
+const NOTA_AGRAV = "Es leve por defecto. Pasa a GRAVE si causa un incidente grave, lesiones con baja de más de 7 días o daños de 5.000 a 15.000 € por perjudicado (art. 44.2), y a MUY GRAVE si causa un accidente, una muerte o daños de más de 15.000 € (art. 44.3). Describir siempre en la denuncia la gente, edificios y tráfico que había debajo.";
+const ROWS = [
+// --- Registro e identificación ---
+{ id:"DRO-45T-A1", grupo:"Registro e identificación", tit:"Volar sin estar registrado como operador en AESA",
+  hechos:"Operar un dron sin estar registrado como operador de UAS, estando obligado a ello.",
+  infr:"Art. 14 Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 a) 1.º Ley 21/2003",
+  claves:"dron drone registro aesa operador sin registrar numero de operador matricula 250 gramos camara",
+  nota:"Debe registrarse quien vuela en categoría abierta un dron de 250 g o más, uno que pueda transmitir más de 80 julios en un impacto, o uno de cualquier peso con cámara o micrófono, salvo que sea un juguete. Siempre en categoría específica. El registro es gratuito en la sede de AESA y la edad mínima para registrarse es 16 años.\n" + "Los certificados de operador emitidos antes del 25/06/2024 caducan el 25/06/2027." },
+{ id:"DRO-45T-B3", grupo:"Registro e identificación", tit:"Dron sin el número de operador visible",
+  hechos:"Operar un dron sin llevar exhibido el número de registro de operador de UAS, estando obligado a registrarse.",
+  infr:"Art. 14.8 Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 b) 3.º Ley 21/2003",
+  claves:"dron numero de operador pegatina etiqueta sin numero identificacion visible",
+  nota:"El número de operador debe ir en todos los drones del operador, también en los de menos de 250 g con cámara." },
+{ id:"DRO-45T-B2", grupo:"Registro e identificación", tit:"Dron sin la identificación a distancia (Remote ID) activa",
+  hechos:"Operar un dron sin tener activa y actualizada la función de identificación a distancia directa, siendo obligatoria para esa operación.",
+  infr:"Reglamento (UE) 2019/947 (UAS.OPEN.050 y UAS.SPEC.050)", sanc:"Art. 45 ter.1 b) 2.º Ley 21/2003",
+  claves:"dron remote id identificacion a distancia directa apagada desactivada señal",
+  nota:"Afecta sobre todo a los drones de clase C1, C2 y C3 y a la categoría específica. Se comprueba con aplicaciones o receptores de Remote ID." },
+// --- Categoría abierta ---
+{ id:"DRO-45T-C1-CONC", grupo:"Límites de la categoría abierta", tit:"Sobrevolar concentraciones de personas",
+  hechos:"Operar un dron en categoría abierta sobrevolando una concentración de personas.",
+  infr:"Art. 4.1 c) Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 c) 1.º Ley 21/2003",
+  claves:"dron sobrevolar gente multitud publico concierto fallas mascleta manifestacion procesion partido playa llena evento masivo",
+  nota:"Una concentración de personas es una reunión tan densa que las personas no pueden alejarse para evitar el dron: conciertos, mascletàs, manifestaciones, procesiones, playas llenas.\n" + "Además es una zona del art. 40 RD 517/2024: exige comunicación previa al Ministerio del Interior.\n" + NOTA_AGRAV },
+{ id:"DRO-45T-C1-ALT", grupo:"Límites de la categoría abierta", tit:"Volar a más de 120 metros de altura",
+  hechos:"Operar un dron en categoría abierta a una distancia superior a 120 metros del punto más próximo de la superficie terrestre.",
+  infr:"Art. 4.1 e) Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 c) 1.º Ley 21/2003",
+  claves:"dron altura alto 120 metros muy alto techo",
+  nota:"La altura se puede comprobar en la pantalla del mando del piloto: hacer una foto como prueba.\n" + NOTA_AGRAV },
+{ id:"DRO-45T-C1-VLOS", grupo:"Límites de la categoría abierta", tit:"Volar sin ver el dron (fuera del alcance visual)",
+  hechos:"Operar un dron en categoría abierta sin mantenerlo en todo momento dentro del alcance visual del piloto a distancia (VLOS).",
+  infr:"Art. 4.1 d) Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 c) 1.º Ley 21/2003",
+  claves:"dron vlos alcance visual lejos no lo ve gafas fpv pantalla detras edificio",
+  nota:"Con gafas FPV hace falta un observador al lado del piloto que mantenga el contacto visual con el dron. Volar por detrás de edificios o a cientos de metros suele ser fuera del alcance visual.\n" + NOTA_AGRAV },
+{ id:"DRO-45T-C1-FORM", grupo:"Límites de la categoría abierta", tit:"Piloto sin la formación obligatoria (A1/A3 o A2)",
+  hechos:"Pilotar un dron en categoría abierta sin disponer de la prueba de formación en línea A1/A3 o del certificado A2 exigidos para la subcategoría en que opera.",
+  infr:"UAS.OPEN.020, 030 y 040 Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 c) 1.º Ley 21/2003",
+  claves:"dron piloto sin formacion sin titulo sin curso examen a1 a3 a2 certificado licencia carnet",
+  nota:"La prueba A1/A3 la expide AESA tras el curso y examen en línea (40 preguntas). El A2 exige además un segundo examen y autoformación práctica.\n" + "Los drones de clase C0 o de menos de 250 g en A1 no exigen formación oficial, solo leer el manual del fabricante." },
+{ id:"DRO-45T-C1-EDAD", grupo:"Límites de la categoría abierta", tit:"Piloto menor de la edad mínima",
+  hechos:"Pilotar un dron en categoría abierta sin tener la edad mínima exigida y sin la supervisión prevista en la normativa.",
+  infr:"Art. 9 Reglamento (UE) 2019/947 y RD 517/2024", sanc:"Art. 45 ter.1 c) 1.º Ley 21/2003",
+  claves:"dron niño menor edad chaval adolescente pilotando",
+  nota:"Edad mínima: 16 años. En categoría abierta se reduce a 12 años con drones C0 o de menos de 250 g en A1, y hay otros supuestos a los 14. Responde el operador (normalmente el padre o la madre si el dron está registrado a su nombre)." },
+{ id:"DRO-45T-C1-OBJ", grupo:"Límites de la categoría abierta", tit:"Arrojar objetos o transportar mercancías peligrosas con el dron",
+  hechos:"Operar un dron en categoría abierta arrojando material o transportando mercancías peligrosas.",
+  infr:"Art. 4.1 f) Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 c) 1.º Ley 21/2003",
+  claves:"dron lanzar tirar soltar objetos paquete pirotecnia petardo bengala carga mercancias peligrosas",
+  nota:"Si se arroja algo sobre personas o bienes, valorar además delito de lesiones, daños o de riesgo (atestado).\n" + NOTA_AGRAV },
+{ id:"DRO-45T-C1-SEG", grupo:"Límites de la categoría abierta", tit:"Volar en A2 o con dron de 20 kg o más sin seguro",
+  hechos:"Operar un dron sin disponer de póliza de seguro o garantía financiera que cubra la responsabilidad civil frente a terceros, siendo obligatoria para esa operación.",
+  infr:"Art. 8 RD 517/2024", sanc:"Art. 45 ter.1 c) Ley 21/2003",
+  claves:"dron seguro poliza responsabilidad civil sin seguro",
+  nota:"El seguro es obligatorio con drones de 20 kg o más, en la subcategoría A2 y en las categorías específica y certificada. En A1 y A3 con drones de menos de 20 kg no es obligatorio (art. 8 RD 517/2024), aunque es recomendable.\n" + "El art. 45 ter no tiene un apartado propio para el seguro: citar el ordinal de la letra c) que corresponda a la categoría (1.º abierta, 2.º específica)." },
+// --- Zonas ---
+{ id:"DRO-45T-C6-URB", grupo:"Zonas: ciudad y personas", tit:"Volar en la ciudad sin comunicarlo al Ministerio del Interior",
+  hechos:"Operar un dron en entorno urbano o sobre una concentración de personas sin haberlo comunicado al Ministerio del Interior con una antelación mínima de cinco días naturales.",
+  infr:"Art. 40.3 a) RD 517/2024", sanc:"Art. 45 ter.1 c) 6.º Ley 21/2003",
+  claves:"dron ciudad urbano calle plaza parque jardin playa interior comunicacion permiso aviso cinco dias valencia casco urbano",
+  nota:"Afecta a los operadores obligados a registrarse. No es un permiso, sino un aviso: una sola comunicación puede incluir varias operaciones en un periodo de 5 días.\n" + "Entorno urbano: núcleos de población con edificación consolidada, zonas residenciales, comerciales e industriales urbanizadas, y áreas recreativas públicas, como parques, jardines y playas con instalaciones.\n" + "No afecta a las actividades no EASA (policía, emergencias) (art. 40.5)." },
+{ id:"DRO-45T-C6-EDIF", grupo:"Zonas: ciudad y personas", tit:"Sobrevolar edificios o viviendas, o no guardar la distancia en la ciudad",
+  hechos:"Operar un dron en categoría abierta en entorno urbano sobrevolando edificios, viviendas o sus patios y zonas de recreo, o sin respetar la distancia horizontal mínima exigida.",
+  infr:"Art. 40.3 RD 517/2024", sanc:"Art. 45 ter.1 c) 6.º Ley 21/2003",
+  claves:"dron sobrevolar edificio casa vivienda terraza patio piscina balcon ventana fachada tejado distancia",
+  nota:"Distancias horizontales a edificios en categoría abierta: A1 con C0, C1 o dron de menos de 250 g, sin distancia; A1 con C1 de 250 g o más, 5 m; A2 (C2), 30 m, o 5 m en modo de baja velocidad; A3, 150 m de zonas residenciales, comerciales, industriales o recreativas.\n" + "El titular del edificio puede autorizarlo previamente (art. 40.4).\n" + "Si graba el interior de viviendas: valorar delito de descubrimiento y revelación de secretos (art. 197 CP) y la protección de datos." },
+{ id:"DRO-45T-C6-INF", grupo:"Zonas restringidas", tit:"Volar junto a un hospital, cuartel, puerto, estación u otra infraestructura crítica sin permiso",
+  hechos:"Operar un dron en la zona geográfica de UAS de una infraestructura crítica sin el permiso expreso de su titular o gestor.",
+  infr:"Art. 39 RD 517/2024", sanc:"Art. 45 ter.1 c) 6.º Ley 21/2003",
+  claves:"dron hospital cuartel comisaria jefatura puerto estacion tren metro autopista central electrica gasolinera depuradora infraestructura critica",
+  nota:"Incluye instalaciones de energía, petroquímicas y de combustible, puertos, ferrocarril, carreteras, suministro de agua, gas y electricidad, telecomunicaciones, cuarteles e instalaciones policiales, hospitales y centros de salud públicos.\n" + "La zona abarca 10 m alrededor de las instalaciones (25 m en las lineales, como vías o carreteras), medidos desde el vallado, y hasta 50 m por encima de su punto más alto." },
+{ id:"DRO-45T-C6-MIL", grupo:"Zonas restringidas", tit:"Volar sobre instalaciones militares o de seguridad del Estado sin permiso",
+  hechos:"Operar un dron en la zona geográfica de UAS de una instalación militar o de seguridad del Estado sin el permiso expreso de su titular o de la autoridad designada.",
+  infr:"Art. 38 RD 517/2024", sanc:"Art. 45 ter.1 c) 6.º Ley 21/2003",
+  claves:"dron militar cuartel ejercito base defensa guardia civil policia nacional seguridad del estado",
+  nota:"Avisar al responsable de la instalación. Si hay grabación de instalaciones de defensa, valorar posibles delitos." },
+{ id:"DRO-45T-C6-AER", grupo:"Zonas restringidas", tit:"Volar cerca del aeropuerto o de un helipuerto sin coordinación",
+  hechos:"Operar un dron en la zona geográfica de UAS de un aeródromo o helipuerto sin la coordinación previa con su gestor y con el proveedor de servicios de tránsito aéreo.",
+  infr:"Art. 41 RD 517/2024", sanc:"Art. 45 ter.1 c) 6.º Ley 21/2003",
+  claves:"dron aeropuerto manises aviones helipuerto helicoptero hospital aerodromo torre control trafico aereo",
+  nota:"Aeródromos de uso público: hasta 45 m de altura, una zona de 6 km de largo y 5 km a cada lado del eje de la pista; de 45 a 900 m, 10 km de largo y 7,5 km a cada lado. Helipuertos de uso público: 2,5 km hasta 90 m de altura y 3,3 km de 90 a 900 m.\n" + "Comprobar en el mapa de ENAIRE Drones (drones.enaire.es) si el punto está en zona del aeropuerto de València o de un helipuerto hospitalario.\n" + NOTA_AGRAV },
+{ id:"DRO-45T-C6-NAT", grupo:"Zonas restringidas", tit:"Volar en un espacio natural protegido sin coordinación (Albufera, Devesa)",
+  hechos:"Operar un dron en una zona geográfica de UAS restringida por razones medioambientales sin la coordinación previa con el gestor del espacio protegido.",
+  infr:"Art. 37 RD 517/2024", sanc:"Art. 45 ter.1 c) 6.º Ley 21/2003",
+  claves:"dron albufera devesa saler parque natural espacio protegido aves fauna medio ambiente",
+  nota:"Comprobar la zona en el mapa de ENAIRE Drones. Si molesta o persigue fauna protegida, valorar además la normativa de espacios naturales." },
+// --- Categoría específica ---
+{ id:"DRO-45T-C2", grupo:"Trabajos profesionales (categoría específica)", tit:"Vuelo profesional sin declaración o autorización, o fuera de sus límites",
+  hechos:"Operar un dron en categoría específica incumpliendo sus requisitos o limitaciones, o fuera del alcance de la declaración operacional, del escenario estándar o de la autorización operacional.",
+  infr:"Arts. 5 y 12 Reglamento (UE) 2019/947", sanc:"Art. 45 ter.1 c) 2.º Ley 21/2003",
+  claves:"dron profesional trabajo empresa rodaje grabacion boda inmobiliaria inspeccion declaracion autorizacion sts especifica",
+  nota:"Es categoría específica la que no cabe en la abierta: por ejemplo, sobrevolar personas, volar fuera del alcance visual o con drones de 25 kg o más. Pedir la declaración o la autorización de AESA y comprobar que el vuelo se ajusta a ellas.\n" + "Usar un dron que no figura en la declaración o autorización es el ordinal 3.º de la misma letra." }
+];
+  for (const r of ROWS) INFRACCIONES.push(Object.assign({ mod:"DRO", ambito:"EST", norma:"LSA", fuente:"PROPIA", grav:"LEVE", importe:IMP, proc:PROC, medidas:MED, prot:"DRONES", resp:"El operador del dron (art. 52.1 k Ley 21/2003)." }, r));
+})();
+
+PROTOCOLOS.DRONES = [
+  "Localizar al piloto: suele estar cerca, con el mando o el móvil en la mano y mirando al cielo. Ordenarle que aterrice el dron de forma segura.",
+  "Identificar al piloto y al OPERADOR (quien tiene registrado el dron). Pueden ser personas distintas; responde el operador.",
+  "Pedir: número de operador (va en el dron), prueba de formación A1/A3 o certificado A2, seguro si vuela en A2 o en categoría específica, y la comunicación al Ministerio del Interior si vuela en la ciudad.",
+  "Fotografiar el dron (número de operador, clase C0-C4, peso), el mando y la pantalla con la altura y la distancia. Anotar la hora, el lugar exacto y lo que había debajo (gente, edificios, tráfico).",
+  "Comprobar la zona en el mapa de ENAIRE Drones (drones.enaire.es): aeropuerto, helipuertos, infraestructuras críticas o espacios protegidos.",
+  "Si se niega a aterrizar o a identificarse: valorar desobediencia (art. 36.6 LO 4/2015, pestaña Seguridad ciudadana) o el delito de desobediencia grave.",
+  "Si ha grabado el interior de viviendas o a personas en su intimidad, o ha causado lesiones o daños: valorar delito (arts. 197, 147 o 263 CP) y atestado. Entonces sí se puede intervenir el dron y la tarjeta de memoria como efectos del delito.",
+  "Remitir la denuncia a AESA (Agencia Estatal de Seguridad Aérea), que es quien sanciona."
+];
+
+HORARIOS.push(
+  { tema:"Drones: plazos y límites", items:[
+    ["Comunicación al Ministerio del Interior", "Al menos 5 días naturales antes de volar en ciudad o sobre concentraciones de personas (art. 40.3 RD 517/2024). Una comunicación puede incluir varias operaciones en 5 días."],
+    ["Altura máxima en categoría abierta", "120 m sobre el punto más próximo del suelo (art. 4 Reglamento UE 2019/947)."],
+    ["Espacio aéreo controlado", "Se puede volar sin autorización del control aéreo dentro del alcance visual, por debajo de 60 m y fuera de las zonas de aeródromos (art. 42 RD 517/2024)."],
+    ["Certificado de operador", "Válido 3 años. Los emitidos antes del 25/06/2024 caducan el 25/06/2027."],
+    ["Prescripción de las infracciones", "Leves 1 año, graves 2 y muy graves 3 (art. 60 Ley 21/2003)."]
+  ]}
+);
+
+GLOSARIO.push(
+  ["Operador de UAS", "Persona o empresa que tiene o explota el dron y lo registra en AESA. Es la responsable de las infracciones, aunque sea otra persona quien lo pilote (art. 52.1 k Ley 21/2003)."],
+  ["Piloto a distancia", "Quien maneja el dron con el mando. Debe tener la formación que exige la subcategoría (A1/A3 o A2) y la edad mínima."],
+  ["MTOM", "Masa máxima al despegue del dron, con la carga. La frontera de 250 g decide el registro y la formación; la de 25 kg, si se puede volar en categoría abierta."],
+  ["Clases C0 a C4", "Etiqueta de clase que llevan los drones vendidos desde 2024. C0: menos de 250 g. C1: menos de 900 g. C2: menos de 4 kg. C3 y C4: menos de 25 kg. Los anteriores sin etiqueta se llaman «legacy»."],
+  ["Categoría abierta", "Vuelos de bajo riesgo sin autorización previa: dron de menos de 25 kg, dentro del alcance visual, a menos de 120 m y sin sobrevolar concentraciones de personas. Se divide en A1, A2 y A3 según lo cerca que se vuela de la gente."],
+  ["Categoría específica", "Vuelos de más riesgo, sobre todo profesionales: necesitan declaración operacional (escenario estándar) o autorización de AESA."],
+  ["VLOS", "Alcance visual: el piloto ve el dron a simple vista en todo momento, sin prismáticos ni pantalla."],
+  ["Concentración de personas", "Reunión tan densa que las personas no pueden apartarse para evitar el dron: conciertos, mascletàs, manifestaciones, procesiones."],
+  ["ENAIRE Drones", "Mapa oficial (drones.enaire.es) que muestra las zonas geográficas de UAS: aeropuertos, helipuertos, zonas restringidas y espacios protegidos."]
+);
+
+MODULOS.DRO.info = [{
+  titulo: "Chuleta: qué pedir y cuándo",
+  sub: "Registro, formación, seguro y comunicación",
+  bloques: [
+    { t: "Registro como operador en AESA", p: "Obligatorio si el dron:",
+      l: ["Pesa 250 g o más, o puede transmitir más de 80 julios en un impacto.", "Lleva cámara o micrófono, aunque pese menos de 250 g, salvo que sea un juguete.", "Vuela en categoría específica."],
+      n: "El número de operador debe ir visible en todos los drones del operador." },
+    { t: "Formación del piloto",
+      l: ["A1/A3: curso y examen en línea de AESA (40 preguntas). Lo necesitan casi todos los drones de 250 g o más y los de clase C1, C2, C3 y C4.", "A2: segundo examen y autoformación práctica. Para volar más cerca de personas con un C2.", "C0 o menos de 250 g en A1: basta con leer el manual del fabricante."] },
+    { t: "Edad mínima",
+      l: ["16 años con carácter general.", "En categoría abierta puede bajar a 12 años con drones C0 o de menos de 250 g en A1, y a 14 en otros supuestos."] },
+    { t: "Seguro (art. 8 RD 517/2024)",
+      l: ["Obligatorio con drones de 20 kg o más, en A2 y en las categorías específica y certificada.", "No obligatorio en A1 y A3 con drones de menos de 20 kg."] },
+    { t: "Volar en la ciudad (art. 40 RD 517/2024)",
+      l: ["Si el operador está obligado a registrarse: comunicarlo al Ministerio del Interior con al menos 5 días naturales de antelación.", "No sobrevolar edificios, viviendas ni sus patios.", "Distancia a edificios: A1 con C1 de 250 g o más, 5 m; A2, 30 m (5 m en baja velocidad); A3, 150 m de zonas residenciales, comerciales, industriales o recreativas."] },
+    { t: "Siempre en categoría abierta",
+      l: ["Menos de 25 kg.", "Dentro del alcance visual del piloto.", "Máximo 120 m de altura.", "Sin sobrevolar concentraciones de personas.", "Sin arrojar objetos ni llevar mercancías peligrosas."] }
+  ]
+}];
+
 // Quitar las secciones sin contenido
 for (const k of Object.keys(MODULOS)) if (!MODULOS[k].listo) delete MODULOS[k];
 
 // Orden de las secciones: el que se muestra en la app
 (function () {
-  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "PRO"];
+  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "DRO", "PRO"];
   const e = Object.entries(MODULOS).sort((a, b) => {
     const ia = orden.indexOf(a[0]), ib = orden.indexOf(b[0]);
     return (ia < 0 ? 99 + (a[1].listo ? 0 : 50) : ia) - (ib < 0 ? 99 + (b[1].listo ? 0 : 50) : ib);
