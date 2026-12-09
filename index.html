@@ -194,11 +194,15 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
     </section>
 
     <section id="v-normas" class="hidden">
+      <h2>Normas incluidas</h2>
+      <div id="normas"></div>
+    </section>
+    <section id="v-ajustes" class="hidden">
       <h2>Mis secciones</h2>
       <p class="hint" style="margin:0 2px 8px">Cambia el orden u oculta las secciones que no uses. Se guarda solo en este móvil.</p>
       <div id="modulos"></div>
-      <h2>Normas incluidas</h2>
-      <div id="normas"></div>
+      <h2>Apariencia</h2>
+      <div class="actions"><button class="btn full" id="tema2">Cambiar entre modo claro y oscuro</button></div>
       <h2>Sobre la app</h2>
       <p class="note">App no oficial de consulta. Los textos están redactados a partir de las normas oficiales enlazadas, pero ante cualquier duda manda el texto publicado en el BOE, el DOGV o el BOP. Datos revisados el <span id="fecha-act"></span>.</p>
       <div class="actions"><button class="btn full" id="borrar">Borrar favoritos y recientes</button></div>
@@ -211,6 +215,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
   <button data-v="horarios"><span class="i">◷</span>Horarios</button>
   <button data-v="glosario"><span class="i">≡</span>Glosario</button>
   <button data-v="normas"><span class="i">§</span>Normas</button>
+  <button data-v="ajustes"><span class="i">⚙︎</span>Ajustes</button>
 </nav>
 
 <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
@@ -251,6 +256,7 @@ async function copiar(texto) {
 function aplicarTema(t) { document.documentElement.dataset.tema = t; store.set("tema", t);
   document.querySelector('meta[name="theme-color"]').content = t === "claro" ? "#0a4a94" : "#0a3a75"; }
 aplicarTema(store.get("tema", "claro"));
+$("#tema2").onclick = () => $("#tema").click();
 $("#tema").onclick = () => aplicarTema(document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro");
 
 // ---------- vigencia ----------
@@ -325,7 +331,7 @@ let fMod = modsVisibles()[0], fGrupo = "", fExtra = "";
 function pintaChips() {
   if (!modsVisibles().includes(fMod)) { fMod = modsVisibles()[0]; fGrupo = ""; }
   $("#f-mod").innerHTML = modsVisibles().map(k => [k, MODULOS[k]]).map(([k, m]) =>
-    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("") + `<button class="chip" data-cfg="1" aria-label="Ordenar secciones">⚙ Ordenar</button>`;
+    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("");
   $("#f-grupo").innerHTML = "";
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
   $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
@@ -571,14 +577,10 @@ $("#fecha-act").textContent = fmtFecha(ACTUALIZADO);
 $("#borrar").onclick = () => { favs = []; recientes = []; store.set("favs", favs); store.set("recientes", recientes); pintaLista(); toast("Borrado"); };
 
 // ---------- pestañas ----------
-document.addEventListener("click", e => {
-  if (!e.target.closest("[data-cfg]")) return;
-  document.querySelector('nav.tabs button[data-v="normas"]').click();
-  setTimeout(() => $("#modulos").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-});
+
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["buscar","horarios","glosario","normas"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
+  ["buscar","horarios","glosario","normas","ajustes"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
   $("#search-wrap").classList.toggle("hidden", b.dataset.v !== "buscar");
   window.scrollTo(0, 0);
 });
