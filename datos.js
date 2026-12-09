@@ -3751,7 +3751,7 @@ const ROWS = [
 "importe": "Prisión de 12 a 24 meses e inhabilitación especial de 2 a 4 años para profesión relacionada con animales y para la tenencia de animales. En su mitad superior con las agravantes del art. 340 bis.2.",
 "resp": "Autor del hecho.",
 "prot": "MALTRATO",
-"claves": "maltrato animal delito muerte matar muerto envenenado",
+"claves": "maltrato animal delito muerte matar mata muerto envenenado perro gato",
 "nota": "Si el animal ha muerto, pedir necropsia al centro veterinario municipal y unirla al atestado.",
 "medidas": "Delito menos grave: en flagrancia, detención (arts. 490 y 492 LECrim). Intervenir el animal y ponerlo a salvo (decomiso cautelar)."
 },
