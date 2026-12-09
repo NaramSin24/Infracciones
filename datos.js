@@ -4427,12 +4427,221 @@ MODULOS.DRO.info = [{
   ]
 }];
 
+// =====================================================================
+//  MÓDULO BOUS AL CARRER — Decreto 91/2026 del Consell (DOGV 23/06/2026), en vigor el 01/01/2027.
+//  Sustituye al Decreto 31/2015. Sanciones: Ley 14/2010 GV (arts. 95-96 del Reglamento).
+//  Hechos: texto del Decreto 31/2015 (curso PLV 2022) con los cambios del nuevo reglamento.
+// =====================================================================
+NORMAS.DEC91 = {
+  nombre: "Decreto 91/2026, Reglamento de festejos tradicionales de bous al carrer de la Comunitat Valenciana",
+  ambito: "AUT",
+  detalle: "Aprobado el 12/06/2026 (DOGV 23/06/2026). En vigor desde el 01/01/2027; deroga el Decreto 31/2015. Infracciones: leves (art. 98), graves (art. 99) y muy graves (art. 100). Se sancionan según la Ley 14/2010 de espectáculos (arts. 95 y 96), con la ley estatal de espectáculos taurinos como supletoria. Las autorizaciones pedidas antes del 01/01/2027 siguen la norma anterior (disposición transitoria primera).",
+  url: "https://laadministracionaldia.inap.es/noticia.asp?id=1267019"
+};
+FUENTES.DEC91 = "Texto del Decreto 31/2015 actualizado con los cambios del Decreto 91/2026. Puede haber pequeñas diferencias de redacción: comprobar con el DOGV";
+MODULOS.BOU = { nombre: "Bous al carrer", sub: "Decreto 91/2026", listo: true };
+(function () {
+const PROC = "Leves: sanciona el Ayuntamiento. Graves y muy graves: la Generalitat (conselleria competente en espectáculos) (art. 96 del Reglamento y Ley 14/2010). Levantar acta: copia al interesado y original al órgano competente (art. 41 Ley 14/2010). Prescripción: leves 1 año, graves 2, muy graves 3 (art. 53 Ley 14/2010).";
+const L = "Hasta 600 € (art. 54 Ley 14/2010).", G = "De 601 a 30.000 € (art. 54 Ley 14/2010).", MG = "De 30.001 a 60.000 € (art. 54 Ley 14/2010).";
+const DESDE = "2027-01-01";
+const ANT = "Hasta el 31/12/2026 rige el Decreto 31/2015: las leves estaban en su art. 90 y las muy graves en el 92. Su art. 91 (graves) lo anuló el TSJCV en 2016, así que las graves se denunciaban directamente por el art. 51 de la Ley 14/2010.";
+const R = (id, art, n, grupo, tit, hechos, extra) => Object.assign({
+  id, grupo, tit, hechos, infr: `Art. ${art}.${n} Decreto 91/2026`, sanc: `Art. ${art}.${n} Decreto 91/2026 y art. 54 Ley 14/2010`,
+  grav: art === 98 ? "LEVE" : art === 99 ? "GRAVE" : "MUY GRAVE", importe: art === 98 ? L : art === 99 ? G : MG
+}, extra || {});
+const ROWS = [
+// --- Participantes y público ---
+R("BOU-99-14", 99, 14, "Participantes y público", "Menor de 16 años participando en el festejo",
+  "La participación de menores de 16 años en festejos taurinos.",
+  { claves:"menor niño chaval 16 años corriendo toro vaquilla bous participar edad",
+    resp:"El menor responde con sus padres o tutores, que asumen además el coste de los daños que cause (art. 45.2).",
+    nota:"Los menores de 16 años solo pueden estar como espectadores (art. 45.1 a). Sacarlo del recorrido, identificarlo y avisar a sus padres o tutores." }),
+R("BOU-99-15", 99, 15, "Participantes y público", "Participar borracho, drogado o sin condiciones físicas (o en condiciones prohibidas)",
+  "La participación en los festejos taurinos de personas que muestren falta de condiciones físicas o psíquicas para intervenir en los mismos, o que participen en las condiciones prohibidas por el reglamento.",
+  { claves:"borracho ebrio alcohol drogas colocado participante no apto condiciones fisicas chanclas zuecos movil grabar selfie toro",
+    nota:"Incluye la falta de condiciones por alcohol o drogas (art. 45.1 b).\nTambién está prohibido en el festejo (art. 45.1): usar palos, garrotes o pinchos y lanzar objetos o petardos a las reses; grabar con el móvil u otros aparatos cuando haya riesgo cierto; llevar chanclas, pantuflas, zuecos o calzado parecido; y llevar elementos que aparenten daño a la res.\nQuien participa sin estar apto asume el coste de los daños que cause (art. 45.2).\nLa Ley 14/2010 también lo tipifica directamente como grave (art. 51.31, pestaña Establecimientos públicos), que es lo que se aplica hasta el 31/12/2026." }),
+R("BOU-99-16", 99, 16, "Participantes y público", "Permitir participar a menores de 16 años o a personas no aptas",
+  "Permitir la participación en festejos de bous al carrer de menores de 16 años o de personas que muestren falta de condiciones físicas o psíquicas para intervenir en los mismos.",
+  { claves:"permitir dejar participar menor borracho organizador director colaboradores",
+    resp:"La organización del festejo (art. 48 Ley 14/2010)." }),
+R("BOU-99-13", 99, 13, "Participantes y público", "Alteraciones del orden durante el festejo (o permitirlas)",
+  "Las alteraciones del orden que perturben el normal desarrollo del festejo o puedan producir situaciones de riesgo para el público o participantes, así como su permisividad.",
+  { claves:"peleas desorden altercado riña alteracion orden publico riesgo bous" }),
+R("BOU-99-5", 99, 5, "Participantes y público", "Petardos, tracas o bengalas durante el festejo",
+  "La explosión de petardos, tracas o luces de bengala durante la celebración de festejos taurinos.",
+  { claves:"petardos tracas bengalas pirotecnia cohetes durante festejo toro",
+    nota:"El inicio y el final del festejo se anuncian con un artículo pirotécnico por orden del director (art. 50): ese no es infracción.\nSi se lanzan contra la res, ver también la ficha de maltrato (art. 99.21)." }),
+R("BOU-98-2", 98, 2, "Participantes y público", "Público en zonas donde no debe estar",
+  "El acceso del público al lugar de desarrollo del festejo taurino cuando, por la naturaleza de la actividad, el público no deba tener acceso al mismo.",
+  { claves:"publico zona prohibida acceso recorrido callejon chiqueros" }),
+// --- Reses ---
+R("BOU-99-21", 99, 21, "Reses", "Maltrato a las reses: palos, pinchos, objetos o cohetes",
+  "La práctica o la tolerancia de actividades que supongan crueldad y maltrato de las reses, tales como el uso de palos, garrotes, pinchos, lanzamiento de objetos y cohetes contra estas, así como cualquier otra práctica que suponga tortura para los animales.",
+  { claves:"maltrato toro vaquilla res palos garrote pincho lanzar objetos botellas cohetes tortura crueldad",
+    nota:"Si el maltrato causa lesiones graves o la muerte de la res, valorar el delito de maltrato animal (art. 340 bis CP; pestaña PPP y animales)." }),
+R("BOU-99-19", 99, 19, "Reses", "Res con los cuernos íntegros fuera de los casos permitidos",
+  "La participación de reses con los cuernos íntegros, fuera de los supuestos previstos en el reglamento.",
+  { claves:"cuernos astas integros puntas sin despuntar fundas res toro" }),
+R("BOU-99-20", 99, 20, "Reses", "Administrar productos a la res para alterar su fuerza o comportamiento",
+  "La administración a las reses de productos tendentes a modificar su fuerza o integridad física, su comportamiento o aptitudes.",
+  { claves:"drogar toro sustancias res medicamentos alterar comportamiento" }),
+// --- Organización y seguridad ---
+R("BOU-99-11", 99, 11, "Organización y seguridad", "Seguir con el festejo sin ambulancia",
+  "La continuación del festejo cuando se produzca la ausencia, aunque sea momentánea, de la ambulancia.",
+  { claves:"ambulancia ausente sin ambulancia se va traslado herido continuar festejo",
+    nota:"La ambulancia (clase B o C) debe estar desde una hora antes del inicio hasta el final. Si se ausenta, aunque sea un momento, el festejo se suspende (art. 26.2)." }),
+R("BOU-99-12", 99, 12, "Organización y seguridad", "Sin director, sin experto taurino o con menos colaboradores de los exigidos",
+  "La ausencia del director del festejo, del experto taurino o de los colaboradores voluntarios por debajo del mínimo exigido.",
+  { claves:"director festejo experto taurino colaboradores voluntarios ausencia falta numero minimo brazalete",
+    nota:"Mínimo 10 colaboradores voluntarios (6 en municipios de menos de 500 habitantes), identificados con brazalete, peto o camiseta azul con el texto «colaborador voluntario taurino», presentes durante todo el festejo (arts. 19 y 48). El director debe estar presente todo el festejo (art. 44.2)." }),
+R("BOU-99-22-MED", 99, 22, "Organización y seguridad", "Festejo sin médico o sin enfermero",
+  "La ausencia en el festejo del servicio médico exigido (profesional médico y profesional de enfermería), o la presencia de profesionales que no se correspondan con los declarados en la documentación de la autorización.",
+  { claves:"medico enfermero enfermera servicio medico ausente falta",
+    infr:"Art. 25 Decreto 91/2026", sanc:"Art. 99.22 Decreto 91/2026 y art. 51 Ley 14/2010",
+    nota:"Servicio médico mínimo: un profesional médico, que lo dirige, y un profesional de enfermería, con el material listo una hora antes (art. 25).\nEl nuevo reglamento no recoge este caso en un apartado propio (en el de 2015 era el art. 91.22): se denuncia por la remisión al art. 51 de la Ley 14/2010 (art. 99.22). Comprobar el ordinal con el DOGV." }),
+R("BOU-99-10", 99, 10, "Organización y seguridad", "No cumplir las medidas de vigilancia obligatorias",
+  "El incumplimiento de las medidas o servicios de vigilancia obligatorios, de acuerdo con lo previsto en el reglamento.",
+  { claves:"vigilancia seguridad cierre vias recorrido abierto calles sin cerrar" }),
+R("BOU-99-7", 99, 7, "Organización y seguridad", "No cumplir las condiciones de seguridad o sanidad",
+  "El incumplimiento de las condiciones de seguridad o sanidad establecidas en la normativa vigente y en las licencias o autorizaciones.",
+  { claves:"seguridad sanidad condiciones barreras vallado recorrido autorizacion incumplir" }),
+R("BOU-99-9", 99, 9, "Organización y seguridad", "Suspender o alterar el festejo sin causa justificada",
+  "La suspensión o alteración del festejo taurino sin causa justificada.",
+  { claves:"suspender alterar festejo cambiar horario recorrido sin causa",
+    nota:"Causas justificadas de suspensión (art. 47.1): falta de certificado de montaje o informe sanitario negativo, ausencia del experto taurino o de los colaboradores, lluvia, calor extremo u otras circunstancias sobrevenidas, ausencia de la ambulancia y documentación incorrecta o falsa." }),
+R("BOU-99-17", 99, 17, "Organización y seguridad", "Festejo sin los seguros obligatorios",
+  "El incumplimiento de la obligación de tener suscritos los contratos de seguro exigidos en el reglamento.",
+  { claves:"seguro poliza responsabilidad civil accidentes festejo" }),
+// --- Autorización ---
+R("BOU-99-1", 99, 1, "Autorización e instalaciones", "Festejo sin autorización (o plaza portátil sin declaración responsable)",
+  "La celebración de festejos de bous al carrer sin la correspondiente autorización, o la apertura y utilización de plazas de toros portátiles sin la declaración responsable.",
+  { claves:"sin autorizacion ilegal festejo no autorizado plaza portatil declaracion responsable",
+    nota:"Si además hay grave riesgo para personas o bienes, es muy grave (art. 100.1)." }),
+R("BOU-99-2", 99, 2, "Autorización e instalaciones", "Modificar barreras, cadafals o plaza portátil sin autorización",
+  "Realizar, sin autorización, modificaciones sustanciales en las plazas de toros portátiles, barreras, cadafals y demás instalaciones recogidas en el reglamento que supongan alteración de las condiciones de la autorización.",
+  { claves:"cadafal cadafals barreras tijera modificar instalaciones gradas" }),
+R("BOU-99-8", 99, 8, "Autorización e instalaciones", "Instalaciones o servicios en mal estado (sin grave riesgo)",
+  "El mal estado en las instalaciones o servicios que no suponga un grave riesgo para la salud o seguridad del público, participantes o actuantes.",
+  { claves:"mal estado barreras cadafal roto deteriorado instalaciones" }),
+R("BOU-99-6", 99, 6, "Autorización e instalaciones", "Exceso de aforo en plaza portátil (sin grave riesgo)",
+  "El exceso de aforo permitido en las plazas de toros portátiles, cuando no suponga un grave riesgo para la seguridad de las personas y bienes.",
+  { claves:"aforo exceso plaza portatil lleno" }),
+R("BOU-99-4", 99, 4, "Autorización e instalaciones", "Puestos de venta o actividades en la plaza portátil sin autorización",
+  "La instalación dentro de las plazas de toros portátiles de cualquier clase de puestos de venta o la realización de otras actividades recreativas sin obtener la previa autorización, cuando sea necesaria, o al margen de sus condiciones.",
+  { claves:"puesto venta barra bar plaza portatil actividad" }),
+R("BOU-99-3", 99, 3, "Autorización e instalaciones", "Usar la plaza portátil para otras actividades",
+  "La dedicación de las plazas de toros portátiles a actividades distintas de aquellas para las que estuviesen autorizadas.",
+  { claves:"plaza portatil otra actividad uso distinto" }),
+R("BOU-99-18", 99, 18, "Autorización e instalaciones", "Plaza portátil sin la fianza obligatoria",
+  "El incumplimiento de la obligación de constituir fianza para la instalación de plazas de toros portátiles, en los supuestos previstos en el reglamento.",
+  { claves:"fianza plaza portatil" }),
+R("BOU-98-1", 98, 1, "Autorización e instalaciones", "Instalaciones sucias o deterioradas que causan incomodidad",
+  "El mal estado de las instalaciones, la falta de limpieza o higiene, o su deterioro, cuando produzca incomodidad manifiesta al público o a los participantes.",
+  { claves:"suciedad limpieza higiene aseos instalaciones incomodidad" }),
+R("BOU-98-3", 98, 3, "Autorización e instalaciones", "Festejo sin carteles o programas previos",
+  "La celebración de festejos taurinos sin la previa presentación de carteles o programas, cuando sea necesaria.",
+  { claves:"carteles programa festejo publicidad" }),
+R("BOU-98-4", 98, 4, "Autorización e instalaciones", "Rótulos o carteles que inducen a error",
+  "La utilización de indicadores o rótulos que induzcan a error en cuanto a la actividad para la que está autorizado.",
+  { claves:"rotulos carteles engaño error actividad" }),
+R("BOU-98-5", 98, 5, "Autorización e instalaciones", "Otros incumplimientos de trámites, plazos o requisitos",
+  "Cualquier incumplimiento de lo establecido en la Ley 14/2010, en la legislación estatal de espectáculos taurinos o en el reglamento sobre plazos, condiciones o requisitos ante la Administración, no tipificado como infracción grave o muy grave.",
+  { claves:"tramites plazos requisitos documentacion comunicacion" }),
+// --- Muy graves ---
+R("BOU-100-9", 100, 9, "Muy graves", "Impedir la entrada o negarse a colaborar con los agentes",
+  "La negación del acceso a las plazas de toros portátiles o recintos en que se celebren festejos taurinos a los agentes de la autoridad o funcionarios inspectores, autonómicos y locales, en el ejercicio de su cargo, así como la negativa a colaborar con los mismos en el ejercicio de sus funciones.",
+  { claves:"impedir entrada agentes policia inspeccion negativa colaborar obstruccion" }),
+R("BOU-100-1", 100, 1, "Muy graves", "Festejo sin autorización con grave riesgo",
+  "La celebración de festejos taurinos o la apertura y utilización de plazas de toros portátiles sin autorización, cuando se deriven situaciones de grave riesgo para las personas o bienes.",
+  { claves:"sin autorizacion grave riesgo festejo ilegal" }),
+R("BOU-100-3", 100, 3, "Muy graves", "Incumplir medidas sanitarias o de seguridad con grave riesgo",
+  "El incumplimiento de las medidas sanitarias y de seguridad establecidas en la normativa vigente o exigidas en la autorización e inspecciones, cuando ello suponga un grave riesgo para las personas o bienes.",
+  { claves:"grave riesgo seguridad sanidad barreras caidas" }),
+R("BOU-100-5", 100, 5, "Muy graves", "Celebrar un festejo prohibido o denegado",
+  "El incumplimiento de las resoluciones de prohibición o de denegación de autorización para la celebración de festejos taurinos.",
+  { claves:"prohibido denegado festejo resolucion incumplir" }),
+R("BOU-100-2", 100, 2, "Muy graves", "Permitir delitos en el festejo (consumo o tráfico de drogas)",
+  "La permisión o tolerancia de actividades o acciones penalmente ilícitas, particularmente en relación con el consumo o tráfico de drogas.",
+  { claves:"drogas trafico consumo tolerar delito" }),
+R("BOU-100-4", 100, 4, "Muy graves", "Exceso de aforo en plaza portátil con grave riesgo",
+  "La superación del aforo máximo autorizado en las plazas de toros portátiles, cuando suponga un grave riesgo para la seguridad de las personas o bienes.",
+  { claves:"aforo exceso grave riesgo plaza portatil" }),
+R("BOU-100-8", 100, 8, "Muy graves", "Incumplir las medidas de evacuación de la plaza portátil",
+  "El incumplimiento de las medidas de evacuación de las personas en las plazas de toros portátiles que disminuyan gravemente el grado de seguridad exigible para las personas y bienes.",
+  { claves:"evacuacion salidas emergencia plaza portatil" }),
+R("BOU-100-6", 100, 6, "Muy graves", "Reabrir una plaza portátil clausurada o suspendida",
+  "La reapertura de plazas de toros portátiles afectadas por resolución firme en vía administrativa de clausura o suspensión, mientras perdure la vigencia de tales medidas.",
+  { claves:"reabrir clausurada suspendida plaza portatil" }),
+R("BOU-100-7", 100, 7, "Muy graves", "Celebrar espectáculos prohibidos por el art. 3 de la Ley 14/2010",
+  "La celebración de los espectáculos y actividades expresamente prohibidos en el artículo 3 de la Ley 14/2010.",
+  { claves:"espectaculo prohibido maltrato animales ley 14/2010" }),
+R("BOU-100-10", 100, 10, "Muy graves", "Obtener la autorización con documentos o datos falsos",
+  "La obtención de las correspondientes autorizaciones mediante la aportación de documentos o datos no conformes con la realidad.",
+  { claves:"documentos falsos datos falsos autorizacion",
+    nota:"Valorar además el delito de falsedad documental." })
+];
+  for (const r of ROWS) INFRACCIONES.push(Object.assign({ mod:"BOU", ambito:"AUT", norma:"DEC91", fuente:"DEC91", proc:PROC, prot:"BOUS", desde:DESDE,
+    resp: r.resp || "La organización del festejo o la persona que comete el hecho (art. 48 Ley 14/2010)." }, r,
+    { nota: (r.nota ? r.nota + "\n" : "") + ANT }));
+})();
+
+PROTOCOLOS.BOUS = [
+  "Antes del inicio: comprobar con el director del festejo la resolución de autorización (horario, recorrido, modalidad) y que las vías del recorrido están cerradas (art. 46.3).",
+  "Comprobar que están presentes: director del festejo, experto taurino, colaboradores voluntarios identificados (mínimo 10, o 6 en municipios de menos de 500 habitantes), servicio médico (médico y enfermero) y ambulancia desde una hora antes.",
+  "Durante el festejo: sacar del recorrido a los menores de 16 años y a quienes estén ebrios, drogados o sin condiciones, lleven chanclas o zuecos, o graben con el móvil en situación de riesgo (art. 45.1).",
+  "Impedir y denunciar el maltrato a las reses (palos, pinchos, lanzamiento de objetos o petardos) y los petardos o tracas durante el festejo.",
+  "Si la ambulancia se ausenta, aunque sea un momento, el festejo se debe suspender (art. 26.2). Avisar al director.",
+  "Las causas de suspensión las decide el director (art. 47): si no lo hace ante un riesgo, dejar constancia en el acta.",
+  "El director del festejo es el alcalde o en quien delegue (un concejal o un funcionario de la Policía Local) (art. 44). La Policía Local asiste cuando hay resistencia a cumplir la norma.",
+  "Levantar acta o denuncia: copia al interesado y remisión al Ayuntamiento (leves) o a la Generalitat (graves y muy graves).",
+  "Si hay heridos, peleas, maltrato animal grave o drogas, valorar delito y hacer atestado."
+];
+
+HORARIOS.push(
+  { tema:"Bous al carrer", items:[
+    ["Horario del festejo", "El que fije la resolución de autorización. El director da la orden de inicio y final, que se anuncia con un artículo pirotécnico (arts. 49 y 50)."],
+    ["Servicio médico y ambulancia", "Desde una hora antes del inicio hasta el final del festejo (arts. 25 y 26)."],
+    ["Entrada en vigor del Decreto 91/2026", "01/01/2027. Hasta el 31/12/2026, Decreto 31/2015."],
+    ["Barreras y cadafals", "Seis años para adaptar la altura de 2 m y para la inspección técnica de cadafals y gradas por arquitecto o aparejador (disposición transitoria segunda)."]
+  ]}
+);
+
+GLOSARIO.push(
+  ["Bous al carrer", "Festejos taurinos tradicionales en la vía pública o en recintos abiertos de la Comunitat Valenciana: bous al carrer o sueltas, bous embolats, bous en corda, encierros y otros reconocidos."],
+  ["Director del festejo", "Responsable de la dirección y el control del festejo: el alcalde o en quien delegue (un concejal o un funcionario de la Policía Local). Debe estar presente durante todo el festejo (art. 44)."],
+  ["Colaborador voluntario", "Persona que ayuda al experto taurino en el festejo. Va identificada con brazalete, peto o camiseta azul con el texto «colaborador voluntario taurino» (art. 48)."],
+  ["Experto taurino", "Persona con experiencia acreditada que asesora sobre el manejo de las reses durante el festejo."],
+  ["Cadafal", "Plataforma o tablado para el público que se instala en el recorrido del festejo."],
+  ["Bou embolat", "Toro al que se le colocan en las astas bolas de material combustible encendidas."],
+  ["Bou en corda", "Toro ensogado: atado con una cuerda que sujetan los participantes durante el recorrido."]
+);
+
+MODULOS.BOU.info = [{
+  titulo: "Chuleta: qué comprobar en un festejo",
+  sub: "Decreto 91/2026, desde el 01/01/2027",
+  bloques: [
+    { t: "Personas que deben estar", l: ["Director del festejo: el alcalde o en quien delegue (concejal o funcionario de la Policía Local), durante todo el festejo (art. 44).",
+        "Experto taurino.", "Colaboradores voluntarios: mínimo 10 (6 en municipios de menos de 500 habitantes), con brazalete, peto o camiseta azul (art. 48).",
+        "Servicio médico: un médico, que lo dirige, y un profesional de enfermería, con el material listo una hora antes (art. 25).", "Ambulancia clase B o C, desde una hora antes hasta el final (art. 26)."] },
+    { t: "Prohibido a los participantes (art. 45.1)", l: ["Menores de 16 años: solo como espectadores.", "Participar sin condiciones físicas o psíquicas, también por alcohol o drogas.",
+        "Palos, garrotes, pinchos y lanzar objetos o petardos a las reses.", "Grabar con el móvil u otros aparatos cuando haya riesgo cierto.", "Chanclas, pantuflas, zuecos o calzado parecido.", "Elementos que aparenten daño a la res."],
+      n: "Quien participa sin estar apto, y los padres o tutores del menor que participa, asumen el coste de los daños que causen (art. 45.2)." },
+    { t: "Causas de suspensión (art. 47.1)", l: ["Falta de certificado de montaje o informe sanitario negativo.", "Ausencia del experto taurino o de los colaboradores.", "Lluvia, calor extremo u otras circunstancias sobrevenidas.", "Ausencia de la ambulancia, aunque sea momentánea.", "Documentación incorrecta o falsa."] },
+    { t: "Hasta el 31/12/2026", p: "Rige el Decreto 31/2015: leves en el art. 90 y muy graves en el 92. Su art. 91 (graves) lo anuló el TSJCV (sentencia de 5/10/2016), por lo que las graves se denunciaban directamente por el art. 51 de la Ley 14/2010." }
+  ]
+}];
+
+// Ley de cada sección, en una segunda línea del botón
+MODULOS.SEC.sub = "LO 4/2015";
+MODULOS.EEP.sub = "Ley 14/2010";
+MODULOS.DRO.sub = "Ley 21/2003";
+
 // Quitar las secciones sin contenido
 for (const k of Object.keys(MODULOS)) if (!MODULOS[k].listo) delete MODULOS[k];
 
 // Orden de las secciones: el que se muestra en la app
 (function () {
-  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "DRO", "PRO"];
+  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "DRO", "BOU", "PRO"];
   const e = Object.entries(MODULOS).sort((a, b) => {
     const ia = orden.indexOf(a[0]), ib = orden.indexOf(b[0]);
     return (ia < 0 ? 99 + (a[1].listo ? 0 : 50) : ia) - (ib < 0 ? 99 + (b[1].listo ? 0 : 50) : ib);

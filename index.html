@@ -52,6 +52,7 @@ header{background:var(--bg);
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);
   border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip-sub{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.1;margin-top:1px}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.off{opacity:.45}
 .sel{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;-webkit-appearance:none;appearance:none}
@@ -381,7 +382,7 @@ function pintaChips() {
   if (!modsVisibles().includes(fMod)) { fMod = modsVisibles()[0]; fGrupo = ""; }
   $("#f-mod").classList.toggle("editando", editandoChips);
   $("#f-mod").innerHTML = modsVisibles().map(k => [k, MODULOS[k]]).map(([k, m]) =>
-    `<button class="chip ${fMod === k && fExtra !== "FAV" ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}" data-k="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("") +
+    `<button class="chip ${fMod === k && fExtra !== "FAV" ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}" data-k="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}${m.sub ? `<small class="chip-sub">${esc(m.sub)}</small>` : ""}</button>`).join("") +
     (editandoChips ? `<button class="chip hecho" data-hecho="1">✓ Hecho</button>` : "");
   $("#f-grupo").innerHTML = "";
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
