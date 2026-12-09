@@ -4139,9 +4139,62 @@ GLOSARIO.push(
   ["OMAD", "Oficina Municipal de Atención a la Diversidad Funcional: gestiona las tarjetas PMR en València."]
 );
 
-// Ordenar los módulos: primero los que ya están listos
+// =====================================================================
+//  Nombres y orden de las secciones principales
+// =====================================================================
+MODULOS.TRA.nombre = "Tráfico";
+MODULOS.SEC.nombre = "Seguridad ciudadana";
+MODULOS.ACU.nombre = "Contaminación acústica (Ordenanza València)";
+MODULOS.MOV.nombre = "Movilidad (Ordenanza València)";
+MODULOS.EEP.nombre = "Establecimientos públicos";
+MODULOS.ANI.nombre = "PPP y animales";
+MODULOS.OCU.nombre = "Ocupación";
+MODULOS.PMR.nombre = "TMR";
+
+// Ficha de consulta: razas y características de los PPP
+MODULOS.ANI.info = [{
+  titulo: "Razas y características de los PPP",
+  sub: "Qué perros son potencialmente peligrosos",
+  bloques: [
+    { t: "Razas PPP en la Comunitat Valenciana (anexo II.1 Decreto 145/2000)",
+      p: "Son PPP los perros de estas razas y los cruces entre ellos o con otras razas que den una tipología similar:",
+      l: ["American Staffordshire terrier", "Staffordshire bull terrier", "American pitbull terrier", "Rottweiler", "Dogo argentino", "Fila brasileño", "Tosa inu (japonés)", "Akita inu",
+          "Bullmastiff", "Bull terrier", "Doberman", "Mastín napolitano", "Dogo de Burdeos", "Perro de presa canario", "Perro de presa mallorquín"],
+      n: "Las 8 primeras son también las de la lista estatal (anexo I RD 287/2002). Las 7 últimas solo son PPP en la Comunitat Valenciana." },
+    { t: "Perros mestizos o sin raza (anexo II.2 Decreto 145/2000)",
+      p: "Son PPP los perros que, sin ser de esas razas ni sus cruces, reúnan TODAS estas características:",
+      l: ["Fuerte musculatura, aspecto poderoso, robusto, configuración atlética, agilidad, vigor y resistencia.",
+          "Marcado carácter y gran valor.",
+          "Pelo corto.",
+          "Perímetro torácico entre 60 y 80 cm, altura a la cruz entre 50 y 70 cm y peso superior a 20 kg.",
+          "Cabeza voluminosa, cuboide, robusta, con cráneo ancho y grande y mejillas musculosas y abombadas. Mandíbulas grandes y fuertes, boca robusta, ancha y profunda.",
+          "Cuello ancho, musculoso y corto.",
+          "Pecho macizo, ancho, grande, profundo, costillas arqueadas y lomo musculado y corto.",
+          "Extremidades anteriores paralelas, rectas y robustas y extremidades posteriores muy musculosas, con patas relativamente largas formando un ángulo moderado."],
+      n: "La norma estatal (art. 2.1 b RD 287/2002) habla de «todas o la mayoría» de estas características; el Decreto valenciano exige la totalidad. Un perro de una raza que no está en la lista no es PPP aunque tenga alguna de estas características (anexo II.3)." },
+    { t: "Perros que han agredido (anexo II.5 Decreto 145/2000; art. 2.2 RD 287/2002)",
+      p: "Cualquier perro, sea de la raza que sea, es PPP si tiene una conducta marcadamente agresiva o ha mordido o agredido a personas o animales y la agresión se ha comunicado o puede acreditarse.",
+      n: "Si no es de raza PPP ni reúne las características, puede perder esa condición tras un periodo de adiestramiento y un informe veterinario comunicados al Ayuntamiento (anexo II.6)." },
+    { t: "No son PPP",
+      l: ["Perros de las Fuerzas Armadas, FFCCSS, policías autonómicas, Policía Local y empresas de seguridad autorizadas (art. 1.2 Ley 50/1999).",
+          "Perros guía o de asistencia acreditados, y los que están en formación (anexo II.4 Decreto 145/2000).",
+          "Perros de rehalas de caza autorizadas como núcleo zoológico, con seguro de 120.000 €; no pueden circular por la vía pública (disposición adicional Decreto 145/2000)."] },
+    { t: "Obligaciones en la vía pública (art. 8 RD 287/2002)",
+      l: ["Llevar encima la licencia y el certificado de inscripción en el Registro.",
+          "Bozal adecuado a la raza.",
+          "Correa o cadena no extensible de menos de 2 metros.",
+          "Un solo PPP por persona.",
+          "Microchip (art. 9) y seguro de responsabilidad civil de 120.000 € como mínimo (art. 3.1 e)."] }
+  ]
+}];
+
+// Orden de las secciones: el que se muestra en la app
 (function () {
-  const e = Object.entries(MODULOS).sort((a, b) => (b[1].listo ? 1 : 0) - (a[1].listo ? 1 : 0));
+  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR"];
+  const e = Object.entries(MODULOS).sort((a, b) => {
+    const ia = orden.indexOf(a[0]), ib = orden.indexOf(b[0]);
+    return (ia < 0 ? 99 + (a[1].listo ? 0 : 50) : ia) - (ib < 0 ? 99 + (b[1].listo ? 0 : 50) : ib);
+  });
   for (const [k] of e) delete MODULOS[k];
   for (const [k, v] of e) MODULOS[k] = v;
 })();

@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PLV 21024">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="plv-icon-180.png?v=2">
-<link rel="icon" href="plv-icon-192.png?v=2">
+<link rel="apple-touch-icon" href="plv-poli-180.png">
+<link rel="icon" href="plv-poli-192.png?v=2">
 <title>PLV 21024</title>
 <style>
 :root{
@@ -75,6 +75,18 @@ h2{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6p
 .star{font-size:22px;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 2px}
 .star.on{color:#f6c744}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
+.temas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tema{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);
+  padding:14px 12px;text-align:left;cursor:pointer;color:var(--txt);font:inherit;min-height:74px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-left:4px solid var(--acc)}
+.tema:active{background:var(--panel2)}
+.tema b{font-size:15px;line-height:1.25}
+.tema span{color:var(--muted);font-size:13px}
+.tema.todas{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:space-between}
+.tema.info{grid-column:1/-1;border-left-color:#f5c542;background:var(--panel2)}
+.volver-temas{align-self:flex-start;text-align:left;background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:4px 2px 10px;cursor:pointer}
+.info h4{margin:16px 0 6px;font-size:16px}
+.info ul{margin:4px 0 8px;padding-left:20px} .info li{margin:3px 0}
 .note{background:var(--panel2);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:14px}
 /* Detalle */
 .sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;
@@ -296,15 +308,11 @@ function buscar(q) {
 }
 
 // ---------- filtros ----------
-let fMod = "MOV", fGrupo = "", fExtra = "";
+let fMod = Object.keys(MODULOS)[0], fGrupo = "", fExtra = "";
 function pintaChips() {
   $("#f-mod").innerHTML = Object.entries(MODULOS).map(([k, m]) =>
     `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("");
-  const grupos = [...new Set(INFRACCIONES.filter(i => i.mod === fMod).map(i => i.grupo))];
-  grupos.sort((a, b) => a.localeCompare(b, "es"));
-  $("#f-grupo").innerHTML = `<select id="sel-grupo" class="sel"><option value="">Todos los temas (${INFRACCIONES.filter(i => i.mod === fMod).length})</option>` +
-    grupos.map(g => `<option value="${esc(g)}" ${fGrupo === g ? "selected" : ""}>${esc(g)}</option>`).join("") + `</select>`;
-  $("#sel-grupo").onchange = e => { fGrupo = e.target.value; pintaLista(); };
+  $("#f-grupo").innerHTML = "";
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
   $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
 }
@@ -320,6 +328,20 @@ document.addEventListener("click", e => {
   pintaChips(); pintaLista();
 });
 
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-gsel]");
+  if (t) { fGrupo = t.dataset.gsel; pintaLista(); window.scrollTo({ top: 0 }); return; }
+  const inf = e.target.closest("[data-info]");
+  if (inf) abrirInfo(fMod, +inf.dataset.info);
+});
+function abrirInfo(mod, n) {
+  const x = MODULOS[mod].info[n];
+  $("#sheet-in").innerHTML = `
+    <div class="sheet-top"><button class="back" data-cerrar>← Volver</button><span class="sp"></span></div>
+    <div class="det info"><h3>${esc(x.titulo)}</h3>${x.bloques.map(b => `<div class="box">${b.t ? `<div class="lbl">${esc(b.t)}</div>` : ""}${b.p ? `<p style="margin:4px 0">${esc(b.p)}</p>` : ""}${b.l ? `<ul>${b.l.map(li => `<li>${esc(li)}</li>`).join("")}</ul>` : ""}${b.n ? `<div style="color:var(--muted);font-size:13px;margin-top:6px">${esc(b.n)}</div>` : ""}</div>`).join("")}</div>`;
+  $("#sheet").classList.add("open"); $("#sheet").scrollTop = 0;
+  history.pushState({ info: n }, "");
+}
 function pasaFiltros(i) {
   if (fExtra === "FAV" && !favs.includes(i.id)) return false;
   if (["MUN","AUT","EST"].includes(fExtra) && i.ambito !== fExtra) return false;
@@ -362,12 +384,30 @@ function toggleFav(id) {
 function pintaLista() {
   const q = $("#q").value.trim();
   const porBusqueda = buscar(q);
-  let lista = (porBusqueda || INFRACCIONES.filter(i => i.mod === fMod && (!fGrupo || i.grupo === fGrupo)))
-    .filter(pasaFiltros);
-  $("#res-title").textContent = porBusqueda ? `Resultados (${lista.length})` : (fGrupo || MODULOS[fMod].nombre) + ` (${lista.length})`;
-  $("#res").innerHTML = lista.length ? lista.map(tarjeta).join("") :
-    fExtra === "AUT" ? `<div class="empty">Este módulo no tiene infracciones autonómicas. Aparecerán en Convivencia, Ruido y Animales.</div>` : `<div class="empty">Sin resultados. Prueba con otras palabras (p. ej. «bici acera», «mudanza doble fila», «zona azul»).</div>`;
-  // acceso rápido
+  if (!porBusqueda && !fGrupo && !fExtra) { pintaTemas(); pintaRapido(q); return; }
+  const delMod = INFRACCIONES.filter(i => i.mod === fMod && (!fGrupo || fGrupo === "*" || i.grupo === fGrupo));
+  let lista = (porBusqueda || delMod).filter(pasaFiltros);
+  const volver = !porBusqueda && fGrupo ? `<button class="volver-temas" data-gsel="">← Temas de ${esc(MODULOS[fMod].nombre)}</button>` : "";
+  $("#res-title").textContent = porBusqueda ? `Resultados (${lista.length})` : (fGrupo && fGrupo !== "*" ? fGrupo : MODULOS[fMod].nombre) + ` (${lista.length})`;
+  $("#res").innerHTML = volver + (lista.length ? lista.map(tarjeta).join("") :
+    fExtra === "AUT" ? `<div class="empty">No hay fichas que cumplan este filtro en esta sección.</div>` : `<div class="empty">Sin resultados. Prueba con otras palabras (p. ej. «bici acera», «mudanza doble fila», «zona azul»).</div>`);
+  pintaRapido(q);
+}
+function gruposDe(mod) {
+  const g = [...new Set(INFRACCIONES.filter(i => i.mod === mod).map(i => i.grupo))];
+  if (mod === "TRA") g.sort((a, b) => a.localeCompare(b, "es"));
+  return g;
+}
+function pintaTemas() {
+  const items = INFRACCIONES.filter(i => i.mod === fMod);
+  const info = (MODULOS[fMod].info || []).map((x, n) =>
+    `<button class="tema info" data-info="${n}"><b>${esc(x.titulo)}</b><span>${esc(x.sub || "Consulta")}</span></button>`).join("");
+  const temas = gruposDe(fMod).map(g =>
+    `<button class="tema" data-gsel="${esc(g)}"><b>${esc(g)}</b><span>${items.filter(i => i.grupo === g).length} fichas</span></button>`).join("");
+  $("#res-title").textContent = MODULOS[fMod].nombre;
+  $("#res").innerHTML = `<div class="temas">${info}<button class="tema todas" data-gsel="*"><b>Ver todas</b><span>${items.length} fichas</span></button>${temas}</div>`;
+}
+function pintaRapido(q) {
   const mostrarRapido = !q && !fGrupo && !fExtra;
   let html = "";
   if (mostrarRapido) {

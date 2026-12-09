@@ -8,7 +8,7 @@
   "theme_color": "#0a4a94",
   "lang": "es",
   "icons": [
-    { "src": "plv-icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "plv-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "plv-poli-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "plv-poli-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
