@@ -293,7 +293,7 @@ const VACIAS = new Set(("a al algo alguien ante bajo cabe como con contra de del
   "hombre hombres mujer mujeres persona personas senor senora chico chica tio tia individuo sujeto tipo alguno alguna " +
   "calle via publica sitio lugar zona momento ahora mismo muy mucho mucha esta estaba lleva llevando yendo circulando circula va " +
   "dos tres cuatro cinco seis varios varias tios tias tipos tipas chicos chicas senores senoras individuos sujetos colega colegas " +
-  "veo vemos observo observamos hemos he habia estan estoy estamos").split(/\s+/));
+  "veo vemos observo observamos hemos he habia estan estoy estamos da dan dar daba daban").split(/\s+/));
 
 // Sinónimos de la calle que no están en los textos: cada palabra suma estas alternativas
 const SINONIMOS = {
@@ -397,11 +397,13 @@ function raizV(w) {
   return w;
 }
 const SIT = typeof SITUACIONES === "undefined" ? [] : SITUACIONES;
+// En las expresiones de varias palabras no cuentan los artículos: «vuelca el contenedor» = «vuelcan los contenedores»
+const ARTIC = new Set("el la los las lo un una unos unas".split(" "));
 const SIT_UNA = new Map(), SIT_VARIAS = [];
 const SIT_FICHAS = SIT.map(s => {
   for (const e of String(s.dice || "").split(",").map(x => palabras(x)).filter(x => x.length)) {
     if (e.length === 1) { const k = raizV(e[0]); if (!SIT_UNA.has(k)) SIT_UNA.set(k, []); SIT_UNA.get(k).push({ s, e: e[0] }); }
-    else SIT_VARIAS.push({ s, e: e.join(" "), r: e.map(raizV) });
+    else SIT_VARIAS.push({ s, e: e.join(" "), r: e.filter(w => !ARTIC.has(w)).map(raizV) });
   }
   const ns = [];   // n.º de ficha en orden de prioridad (el * vale para todas las que empiezan así)
   for (const id of String(s.fichas || "").split(/\s+/).filter(Boolean)) INFRACCIONES.forEach((i, n) => {
@@ -422,8 +424,9 @@ function situacionesDe(todas) {
     }
     if (m) for (const { s } of m) out[k].push({ s, e: todas[k] });   // se muestra la palabra tal como se escribió
   });
-  for (const v of SIT_VARIAS) for (let a = 0; a + v.r.length <= rs.length; a++)
-    if (v.r.every((x, j) => x === rs[a + j])) for (let j = 0; j < v.r.length; j++) out[a + j].push({ s: v.s, e: v.e });
+  const ps = rs.map((r, k) => k).filter(k => !ARTIC.has(todas[k])), qs = ps.map(k => rs[k]);   // sin artículos
+  for (const v of SIT_VARIAS) for (let a = 0; a + v.r.length <= qs.length; a++)
+    if (v.r.every((x, j) => x === qs[a + j])) for (let j = 0; j < v.r.length; j++) out[ps[a + j]].push({ s: v.s, e: v.e });
   // una sola vez cada situación por palabra (gana la expresión de varias palabras, que es más precisa)
   return out.map(l => { const vis = new Map(); for (const x of l) if (!vis.has(x.s) || x.e.includes(" ")) vis.set(x.s, x); return [...vis.values()]; });
 }
@@ -466,9 +469,11 @@ function buscar(q) {
     // situaciones de calle: la ficha más habitual puntúa más que la de título (4)
     for (const { s, e } of sits[pos[x]]) s._n.forEach((n, k) =>
       anota(n, Math.max(4.6 - .15 * k, 3.6), { q: e, w: s.nombre, campo: "situación", tipo: "situación" }, "sit:" + s.nombre));
+    // una palabra que sale en muchísimas fichas («coche», «aparcado») pesa menos que una que sale en pocas («meando»)
+    const peso = mejor.size > 10 ? 1 / (1 + Math.log10(mejor.size / 10)) : 1;
     for (const [n, a] of mejor) {
       const r = res.get(n) || { score: 0, hits: 0, motivos: [] };
-      r.score += a.puntos + .5 * Math.min(a.alts.size - 1, 2); r.hits++; r.motivos.push(a.motivo); res.set(n, r);
+      r.score += (a.puntos + .5 * Math.min(a.alts.size - 1, 2)) * peso; r.hits++; r.motivos.push(a.motivo); res.set(n, r);
     }
   }
   if (!res.size) return [];

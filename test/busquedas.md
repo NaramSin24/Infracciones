@@ -75,3 +75,13 @@ Batería completa en `test/pruebas.txt` (formato `búsqueda | fichas esperadas`)
 Ejemplos: «dos tios peleandose» → 36.3, 36.1 LO 4/2015 y 51.21 Ley 14/2010 (antes salían fichas DGT por la palabra «dos»). «se estan pegando a la salida del bar» → 51.21 Ley 14/2010 y 36.3. «va pedo conduciendo» → tasa de alcohol (DGT, VMP y bici).
 
 Siguen sin ficha (no se ha inventado ninguna): orinar en la calle y tirar basura (ordenanza de limpieza), lesiones u omisión de socorro (Código Penal).
+
+## Módulo Limpieza y vocabulario de limpieza (09/12/2026)
+
+- Nuevo módulo «Limpieza» con 33 fichas de los arts. 79, 80 y 81 de la Ordenanza de limpieza urbana y recogida de residuos (las que se ven en la calle), con horarios y glosario.
+- `situaciones.js`: 146 situaciones y unas 2.100 expresiones. Nuevas: mear, echar una meada, miccionar, hacer pis, plantar un pino, escupir, lapo, colillas, chicles, pipas, bolsas junto al contenedor, colchón, sofá, escombros, cuba, chatarrero, palomas, pegatinas, lavar el coche, vertidos, quemar cables, coche abandonado…
+- En las expresiones de varias palabras ya no cuentan los artículos («vuelca el contenedor» encuentra «vuelcan los contenedores»).
+- Una palabra que aparece en muchísimas fichas («coche», «aparcado») pesa menos que una que aparece en pocas («meando»).
+- «da», «dan», «dar» no cuentan como palabras de búsqueda (chocaban con «daños»).
+
+Batería completa: **259/259**. «orinando en la calle» y «tirar basura al suelo», que antes no tenían ficha, salen ahora con las de la Ordenanza de limpieza.

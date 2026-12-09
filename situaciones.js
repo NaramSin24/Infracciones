@@ -55,7 +55,8 @@ const SITUACIONES = [
           "no quiere dar el dni, se niega a dar el dni, negarse a dar el dni, no quiere dar sus datos, no da sus datos, " +
           "se niega a dar sus datos, no dice su nombre, no quiere decir su nombre, nombre falso, da un nombre falso, " +
           "datos falsos, da datos falsos, miente sobre su nombre, se inventa el nombre, identidad falsa, indocumentado, " +
-          "no se quiere identificar" },
+          "no se quiere identificar, no da su nombre, no da el nombre, no quiere dar su nombre, sin documentacion, " +
+          "no lleva documentacion, no lleva el dni, no tiene documentacion, no lleva nada encima" },
 
   { nombre: "sin DNI / pérdida del DNI", fichas: "SC-37-10 SC-37-11 SC-37-12",
     dice: "no tiene dni, nunca ha tenido dni, sin dni, no se ha sacado el dni, perdio el dni, ha perdido el dni, " +
@@ -77,7 +78,7 @@ const SITUACIONES = [
     dice: "insulta, insultar, insultos, insultando, nos insulta, insulta a los agentes, falta de respeto, faltas de respeto, " +
           "hijo de puta, hijos de puta, cabron, cabrones, maricon, gilipollas, subnormal, payaso, payasos, maderos, madero, " +
           "pitufos, picoletos, polis de mierda, policias de mierda, se burla, burlandose, vacila, vacilando, " +
-          "escupe, escupir, escupiendo, escupitajo, peineta, corte de manga, gesto obsceno, nos llama, nos dice de todo" },
+          "nos escupe, escupe al agente, escupe a los agentes, escupe a la policia, nos ha escupido, peineta, corte de manga, gesto obsceno, nos llama, nos dice de todo" },
 
   { nombre: "grabar y difundir a agentes", fichas: "SC-36-23",
     dice: "nos graba, graba a los agentes, grabando a la policia, grabar a la policia, lo sube a redes, subirlo a redes, " +
@@ -134,13 +135,18 @@ const SITUACIONES = [
 
   // ---------- Seguridad ciudadana: daños, conductas en la vía pública ----------
   { nombre: "daños, pintadas o vandalismo", fichas: "SC-37-13",
-    dice: "pintada, pintadas, grafiti, grafitis, graffiti, spray, aerosol, tag, firmas, pintando la pared, pintar la pared, " +
-          "pinta la pared, pintando una pared, pintando la persiana, rompe, rompiendo, romper, roto, destroza, destrozando, " +
+    dice: "rompe, rompiendo, romper, roto, destroza, destrozando, " +
           "destrozo, vandalismo, vandalo, vandalos, papelera, papeleras, farola, farolas, banco del parque, rompe un banco, " +
           "arranca una señal, arrancar una señal, arrancando una señal, dobla una señal, tumba una moto, tumbando motos, " +
           "rayar un coche, rayando un coche, raya coches, pinchar ruedas, pinchando ruedas, rompe un retrovisor, " +
           "patea un coche, pateando coches, mobiliario urbano, deslucir, ensuciar la fachada, rompe un cristal, " +
           "rompe un escaparate, rompe la marquesina, marquesina, quema una papelera, arranca plantas, destroza el jardin" },
+
+  { nombre: "pintadas y grafitis", fichas: "LIM-80-11 SC-37-13 LIM-81-4",
+    dice: "pintada, pintadas, grafiti, grafitis, graffiti, grafitero, grafiteros, spray, aerosol, bote de pintura, tag, tags, " +
+          "firmas, firmando, pintando la pared, pintar la pared, pinta la pared, pintando una pared, pintando la persiana, " +
+          "pintando un vagon, pintando el metro, pintando un tren, pintarrajeando, rotulador en la pared, escribiendo en la pared, " +
+          "pintando la fachada, pinta la fachada, pintando una farola, pintada en un monumento" },
 
   { nombre: "escalar edificios o monumentos", fichas: "SC-37-14",
     dice: "trepa, trepar, trepando, escala, escalar, escalando, encaramado, subido a una estatua, subido a la estatua, " +
@@ -177,6 +183,141 @@ const SITUACIONES = [
   { nombre: "fiesta o espectáculo prohibido", fichas: "SC-35-3 EP-51-1 EP-52-5",
     dice: "fiesta ilegal, rave, after ilegal, fiesta clandestina, local clandestino, local precintado, fiesta en un bajo, " +
           "cobran entrada, evento prohibido, concierto prohibido" },
+
+  // ---------- Limpieza urbana y residuos (Ordenanza de limpieza) ----------
+  { nombre: "orinar, defecar o escupir en la calle", fichas: "LIM-80-14 LIM-81-6",
+    dice: "mear, meando, mea, mean, meas, meo, meaba, meaban, meara, meo, meado, meados, meandose, meon, meones, una meada, echando una meada, echar una meada, meada, meadas, " +
+          "orinar, orinando, orina en la calle, orinando en la calle, miccionar, miccionando, miccion, haciendo pis, hacer pis, " +
+          "haciendo pipi, hacer pipi, pis en la calle, pipi en la calle, haciendo aguas, aguas menores, aguas mayores, " +
+          "haciendo sus necesidades, hacer sus necesidades, necesidades fisiologicas, cagar, cagando, caga, " +
+          "cagandose, cagada humana, defecar, defecando, defeca, plantando un pino, plantar un pino, mierda en el portal, " +
+          "mear en el portal, meando en el portal, meando en la pared, meando en un arbol, meando en la esquina, meando en un coche, " +
+          "meando contra la pared, meando entre dos coches, escupir, escupe, escupiendo, escupio, escupitajo, escupitajos, " +
+          "gargajo, gargajos, lapo, lapos, echar un lapo, pixar, pixant, pixa, fer pipi, cagar al carrer" },
+
+  { nombre: "orinar o escupir en un monumento", fichas: "LIM-81-6 LIM-81-4",
+    dice: "en un monumento, en el monumento, en la iglesia, en la catedral, en la basilica, en la lonja, en las torres de serranos, " +
+          "en las torres de quart, en el micalet, en el miguelete, en el mercado central, edificio protegido, fachada protegida, " +
+          "elemento protegido, patrimonio, bien de interes cultural, edificio historico, fachada historica, en una estatua, " +
+          "en la estatua, en la fachada de la iglesia, en la puerta de la iglesia" },
+
+  { nombre: "tirar basura o papeles al suelo", fichas: "LIM-79-16 LIM-80-1 LIM-79-15",
+    dice: "tirar basura, tira basura, tirando basura, tirar basura al suelo, basura al suelo, basura en el suelo, " +
+          "tira papeles, tira un papel, papel al suelo, papeles al suelo, chicle, chicles, tira un chicle, chicle al suelo, " +
+          "cascaras, cascaras de pipas, pipas, comiendo pipas, colilla, colillas, tira la colilla, colilla al suelo, " +
+          "envoltorio, envoltorios, tira la lata, lata al suelo, botella al suelo, tira la botella, kleenex al suelo, " +
+          "pañuelo al suelo, ticket al suelo, ensuciando, ensucia la calle, ensuciar la calle, guarro, guarros, cerdo, " +
+          "dejan la plaza llena de basura, dejan todo sucio, basura del botellon, restos del botellon, deixalles" },
+
+  { nombre: "basura o residuos en general", fichas: "LIM-80-1 LIM-79-9 LIM-79-16",
+    dice: "basura, basuras, residuos, residuo, desperdicios, desechos, porqueria, suciedad, sucio, sucia" },
+
+  { nombre: "colilla o materia encendida", fichas: "LIM-79-15 LIM-80-28",
+    dice: "colilla encendida, cigarro encendido, cigarrillo encendido, puro encendido, tira el cigarro, tira el cigarro encendido, " +
+          "colilla en la papelera, colilla en el contenedor, cigarro en la papelera, petardo en la papelera, petardo en el contenedor, " +
+          "papelera ardiendo, papelera quemandose, contenedor quemandose, fuego en la papelera, brasas, petardos a los contenedores, tira petardos a los contenedores, tiran petardos a los contenedores, " +
+          "petardo al contenedor, petardos en los contenedores, petardo a la papelera, petardos en las papeleras, mete un petardo" },
+
+  { nombre: "tirar cosas por el balcón o la ventana", fichas: "LIM-79-14 LIM-79-1",
+    dice: "por el balcon, por la ventana, desde el balcon, desde la ventana, desde la terraza, tira cosas por el balcon, " +
+          "tira basura por la ventana, tira colillas por el balcon, arroja desde la ventana, tira agua por el balcon, " +
+          "tira la ceniza por el balcon, basura por el balcon, basura por la ventana, tira por el balcon, tirando por el balcon, " +
+          "tira por la ventana, tirando cosas por la ventana" },
+
+  { nombre: "sacudir, regar o asear animales en la calle", fichas: "LIM-79-1",
+    dice: "sacude la alfombra, sacudiendo la alfombra, sacudiendo alfombras, sacudir la alfombra, sacude el mantel, " +
+          "sacude la ropa, sacudiendo la ropa, sacude las sabanas, riega las plantas, regando las plantas, gotea el balcon, " +
+          "agua del balcon, chorrea, moja a la gente, cae agua del balcon, cortando el pelo al perro, cepillando al perro, " +
+          "lavando al perro, bañando al perro en la calle, peluqueria canina en la calle, hojas de la poda, restos de poda" },
+
+  { nombre: "bolsas de basura fuera del contenedor o fuera de hora", fichas: "LIM-79-9 LIM-80-1 LIM-79-10",
+    dice: "bolsa de basura, bolsas de basura, bolsa fuera del contenedor, bolsas fuera del contenedor, bolsa junto al contenedor, " +
+          "bolsas junto al contenedor, basura junto al contenedor, basura al lado del contenedor, basura fuera del contenedor, " +
+          "deja la basura en el suelo, deja la bolsa en el suelo, saca la basura, sacar la basura, saca la basura por la mañana, " +
+          "basura fuera de hora, basura a deshora, antes de las ocho, de la tarde, a mediodia, al mediodia, contenedor lleno, contenedor a rebosar, rebosando, " +
+          "bolsa en la papelera, basura de casa en la papelera, sin cerrar la bolsa, bolsa abierta" },
+
+  { nombre: "reciclar mal (contenedor equivocado)", fichas: "LIM-79-10 LIM-80-1",
+    dice: "contenedor equivocado, en el contenedor que no es, no recicla, no separa la basura, sin separar, carton en el contenedor gris, " +
+          "vidrio en el amarillo, carton sin plegar, cajas sin plegar, cajas de carton junto al contenedor, residuos peligrosos en el contenedor" },
+
+  { nombre: "muebles y enseres abandonados", fichas: "LIM-80-37 LIM-80-1",
+    dice: "colchon, colchones, sofa, sofas, sillon, sillones, mueble, muebles, enseres, trastos, armario, somier, " +
+          "nevera, frigorifico, lavadora, televisor, tele vieja, electrodomestico, electrodomesticos, puerta vieja, " +
+          "muebles en la calle, muebles junto al contenedor, muebles al lado del contenedor, sofa en la calle, colchon en la calle, " +
+          "abandona un colchon, abandona un sofa, deja un sofa, deja un colchon, vaciando un piso, mudanza dejando muebles, " +
+          "trastos viejos, mobles, matalaf" },
+
+  { nombre: "palets, escombros y restos de obra", fichas: "LIM-80-17 LIM-80-1 LIM-79-17",
+    dice: "escombros, escombro, sacos de escombros, saco de escombro, restos de obra, cascotes, palets, palet, azulejos rotos, " +
+          "obra sin limpiar, obra sucia, polvo de la obra, arena en la calle, deja los escombros, restos de la reforma, " +
+          "residuos de una reforma, escombros de la reforma, restos de obra en la acera, runa" },
+
+  { nombre: "contenedor de obra (cuba)", fichas: "LIM-79-17 LIM-80-17",
+    dice: "contenedor de obra, cuba, cuba de obra, cuba de escombros, contenedor de escombros, cuba llena, cuba sin tapar, " +
+          "cuba sin identificar, contenedor de obra lleno, contenedor de obra sin lona, saco de obra, big bag" },
+
+  { nombre: "camión u hormigonera ensuciando", fichas: "LIM-80-18",
+    dice: "hormigonera, hormigon en la calle, limpiando la hormigonera, lava la hormigonera, camion perdiendo carga, " +
+          "camion tirando tierra, camion sin lona, carga sin cubrir, camion de escombros, barro en la calzada, tierra en la calzada, " +
+          "rastro de barro" },
+
+  { nombre: "volcar, mover o dañar contenedores y papeleras", fichas: "LIM-80-33 LIM-80-26 SC-37-13",
+    dice: "vuelca el contenedor, volcar el contenedor, volcando contenedores, contenedor volcado, contenedores volcados, " +
+          "mueve el contenedor, mover el contenedor, desplaza el contenedor, se lleva el contenedor, roba el contenedor, " +
+          "arranca la papelera, papelera arrancada, patea la papelera, rompe la papelera, rompe el contenedor, tapa del contenedor, " +
+          "pegatinas en el contenedor, cartel en el contenedor, pintando el contenedor" },
+
+  { nombre: "rebuscar en la basura", fichas: "LIM-79-3",
+    dice: "rebusca, rebuscando, rebuscar, rebusca en la basura, rebuscando en la basura, rebuscando en el contenedor, " +
+          "hurgando, hurgando en la basura, buscando en la basura, metido en el contenedor, dentro del contenedor, " +
+          "saca cosas del contenedor, chatarrero, chatarreros, chatarra, buscando chatarra, carro de la compra con chatarra, " +
+          "recogiendo carton, se lleva el carton, cartonero, triando basura" },
+
+  { nombre: "dar de comer a palomas o gatos", fichas: "LIM-79-4",
+    dice: "da de comer a las palomas, dando de comer a las palomas, palomas, echa pan, echando pan, migas, migas de pan, " +
+          "alimenta a los gatos, alimentando gatos, comida para gatos, pienso en la calle, deja comida en la calle, " +
+          "comida para animales, gatos callejeros, colonia de gatos, platos de comida en la acera" },
+
+  { nombre: "orina del perro sin limpiar", fichas: "LIM-79-6",
+    dice: "el perro mea, perro meando, perro mea en el portal, pis del perro, orina del perro, meado de perro, " +
+          "no echa agua, sin botella de agua, no limpia el pis, no limpia la orina, perro meando en la puerta, perro meando en el arenero" },
+
+  { nombre: "carteles y pegatinas", fichas: "LIM-79-8",
+    dice: "carteles, cartel, pegando carteles, pega carteles, pegatinas, pegatina, anuncios pegados, pegando anuncios, " +
+          "cartel en la farola, carteles en la pared, carteles en las farolas, publicidad pegada, se alquila pegado, cartelista, engrudo" },
+
+  { nombre: "lavar o reparar el coche en la calle", fichas: "LIM-79-7",
+    dice: "lavando el coche, lava el coche, lavar el coche, lavando la moto, reparando el coche, arreglando el coche, " +
+          "arreglando la moto, reparando la moto, arreglando un coche, reparando un coche, reparando en la calle, " +
+          "arreglando en la calle, en plena calle, cambiando el aceite, cambia el aceite, mecanico en la calle, taller en la calle, " +
+          "cambiando una rueda en la calle, desmontando un coche, pintando el coche en la calle" },
+
+  { nombre: "vertidos en la calle", fichas: "LIM-80-12 LIM-79-1",
+    dice: "vertido, vertidos, verter, vierte, vertiendo, derrame, derrama, aceite en la calle, mancha de aceite, gasoil, " +
+          "combustible derramado, pintura en la calle, tira pintura, cemento en la calle, agua sucia, agua de fregar, " +
+          "fregona, cubo de fregar, lejia en la calle, disolvente, aceite de cocina, alcantarilla, imbornal" },
+
+  { nombre: "quemar basura", fichas: "LIM-80-34",
+    dice: "quemando basura, quema basura, quemar basura, quemando residuos, hoguera, hogueras, fuego con basura, " +
+          "quemando cables, quemar cables, quema cables, quemando plasticos, quemando rastrojos, fogata" },
+
+  { nombre: "animal muerto abandonado", fichas: "LIM-80-30",
+    dice: "animal muerto, perro muerto en la calle, gato muerto, gato muerto en la calle, pajaro muerto, cadaver de animal, " +
+          "tira un animal muerto, animal muerto en el contenedor, rata muerta" },
+
+  { nombre: "vehículo abandonado", fichas: "LIM-81-15",
+    dice: "coche abandonado, coches abandonados, vehiculo abandonado, moto abandonada, furgoneta abandonada, caravana abandonada, " +
+          "coche sin ruedas, coche quemado, coche desguazado, coche lleno de polvo, coche sin matricula abandonado, " +
+          "lleva meses aparcado, coche chatarra" },
+
+  { nombre: "bar o terraza que no limpia", fichas: "LIM-79-5",
+    dice: "terraza sucia, terraza llena de servilletas, bar no limpia, no barre la terraza, puerta del bar sucia, quiosco sucio, " +
+          "puesto sucio, chiringuito sucio, restos de comida en la terraza, servilletas en el suelo, comercio no limpia" },
+
+  { nombre: "cubos del puerta a puerta", fichas: "LIM-79-13",
+    dice: "cubos en la calle, cubo en la calle, cubos del comercio, cubos del bar, no recoge los cubos, no retira los cubos, " +
+          "cubo de basura del restaurante, carton del comercio en la calle, puerta a puerta" },
 
   // ---------- Okupación y suministros ----------
   { nombre: "okupación de vivienda vacía", fichas: "OCU-245-2 OCU-245-1 SC-37-7",
@@ -261,7 +402,7 @@ const SITUACIONES = [
   { nombre: "alcohol o tabaco a menores", fichas: "EP-51-12 EP-51-14 EP-51-13",
     dice: "menores bebiendo, menor bebiendo, sirven alcohol a menores, venden alcohol a menores, alcohol a menores, " +
           "chupitos a menores, crios bebiendo, chavales bebiendo, niños bebiendo, menor con una copa, menores en la discoteca, " +
-          "menores dentro, tabaco a menores, vende tabaco a un menor, menores de edad" },
+          "menores dentro, copas a menores, copas a crios, copas a niños, sirven copas, ponen copas, tabaco a menores, vende tabaco a un menor, menores de edad" },
 
   { nombre: "fuera de horario", fichas: "EP-51-18",
     dice: "fuera de hora, fuera de horario, horario de cierre, sigue abierto, abierto a las, abierto de madrugada, " +
@@ -308,14 +449,15 @@ const SITUACIONES = [
     dice: "droga en el bar, droga en la discoteca, venden droga en el bar, trapicheo en el bar, rayas en el baño, " +
           "consumen en el baño, el dueño lo permite, el dueño lo tolera" },
 
-  { nombre: "no dejan entrar a la inspección", fichas: "EP-52-9 SC-36-13 ACU-72C",
+  { nombre: "no dejan entrar a la inspección", fichas: "EP-52-9 SC-36-13 ACU-72C LIM-80-2",
     dice: "no nos deja entrar, no deja entrar a los agentes, no deja pasar a la inspeccion, cierra la puerta a los agentes, " +
           "impide la inspeccion, no colabora con la inspeccion" },
 
   // ---------- Animales ----------
-  { nombre: "excrementos del perro", fichas: "ANI-42-2-b",
+  { nombre: "excrementos del perro", fichas: "LIM-80-13 ANI-42-2-b",
     dice: "caca, cacas, mierda de perro, excrementos, heces, no recoge, no la recoge, no recoge la caca, deposiciones, " +
-          "cagada, cagando, defecando" },
+          "cagada, cagadas, el perro caga, el perro esta cagando, no lleva bolsa, sin bolsa para la caca, mierda en la acera, " +
+          "zurullo, cagarro, plasta" },
 
   { nombre: "perro suelto o sin correa", fichas: "ANI-42-2-l SC-37-16 PPP-13-2a",
     dice: "perro suelto, perros sueltos, sin correa, sin atar, suelto en el parque, correa larga, correa extensible, " +

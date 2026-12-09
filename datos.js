@@ -6222,12 +6222,267 @@ MODULOS.TAX.info = [{
   ]
 }];
 
+// =====================================================================
+//  LIMPIEZA URBANA Y RESIDUOS — Ordenanza municipal de València
+//  Fuente: texto consolidado del Ayuntamiento (modificación aprobada el
+//  30/04/2026, BOP 22/05/2026, en vigor desde el 15/06/2026).
+//  Infracciones: arts. 79 (leves), 80 (graves) y 81 (muy graves).
+//  Multas: art. 82. Solo las conductas que se ven en la calle.
+// =====================================================================
+NORMAS.OMLIM = {
+  nombre: "Ordenanza municipal de limpieza urbana y recogida de residuos de València",
+  ambito: "MUN",
+  detalle: "Aprobada el 30/01/2009 (BOP 14/05/2009). Modificación aprobada por el Pleno el 30/04/2026 (BOP 22/05/2026), en vigor desde el 15/06/2026; la Policía Local tramita denuncias desde el 13/10/2026. Multas (art. 82): leves hasta 750 €, graves hasta 1.500 €, muy graves hasta 3.000 €. Los agentes de la Policía Local vigilan su cumplimiento y levantan la denuncia (art. 77).",
+  url: "https://sede.valencia.es/sede/descarga/doc/DOCUMENT_1_20260010184614"
+};
+FUENTES.OM = "Redacción tomada del artículo de la ordenanza municipal (texto consolidado del Ayuntamiento), sin los criterios de graduación";
+MODULOS.LIM = { nombre: "Limpieza", sub: "(Ordenanza València)", listo: true };
+
+(function () {
+const L = "Multa de hasta 750 € (art. 82.1 OM Limpieza).";
+const G = "Multa de hasta 1.500 € (art. 82.2 OM Limpieza).";
+const MG = "Multa de hasta 3.000 € (art. 82.3 OM Limpieza).";
+const PROC = "Sanciona la Junta de Gobierno Local o el órgano en que delegue, por el procedimiento de las Leyes 39/2015 y 40/2015 (art. 84 OM). Plazo para resolver: 1 año desde la incoación (art. 84.3). Prescripción: Ley 40/2015 y art. 113 Ley 7/2022 (art. 83).";
+const MED = "Se puede exigir en el acto que limpie o repare lo ensuciado (arts. 2.1 y 76 OM). Si no lo hace, el Ayuntamiento lo hace a su costa (ejecución subsidiaria, art. 76).";
+const GRAD = "Graduación (art. 78): entidad de la falta, intencionalidad, reincidencia, riesgo o daño, beneficio obtenido y, en limpieza, la superficie afectada y el coste de limpiarla. Cualquier infracción grave pasa a muy grave si causa una perturbación relevante de la convivencia (cuando no encaja en la LO 4/2015) o impide el uso o el funcionamiento del servicio de recogida u otro servicio público (art. 81.19).";
+const ROWS = [
+
+// ---------- Necesidades fisiológicas ----------
+{ id:"LIM-80-14", grupo:"Necesidades fisiológicas", tit:"Orinar, defecar o escupir en la vía pública",
+  hechos:"Satisfacer las necesidades fisiológicas o escupir sobre la vía pública u otros lugares no habilitados para ello.",
+  textos:["Satisfacer las necesidades fisiológicas sobre la vía pública.", "Satisfacer las necesidades fisiológicas en lugar no habilitado para ello.", "Escupir sobre la vía pública."],
+  infr:"Art. 6.21 OM Limpieza", sanc:"Art. 80.14 OM Limpieza", grav:"GRAVE", importe:G,
+  resp:"Quien lo hace. También responde quien deba responder por la persona (art. 72.1).",
+  claves:"orinar mear miccionar pis pipi defecar cagar necesidades fisiologicas escupir escupitajo lapo",
+  nota:"Si se hace sobre un elemento protegido patrimonialmente (catálogo del Ayuntamiento), es muy grave: art. 81.6.\nIndicar en la denuncia el lugar exacto (portal, fachada, esquina, árbol, parque…).\nSi además hay exhibición obscena, valorar el art. 37.5 LO 4/2015 (pestaña Seguridad ciudadana)." },
+{ id:"LIM-81-6", grupo:"Necesidades fisiológicas", tit:"Orinar, defecar o escupir sobre un elemento protegido",
+  hechos:"Satisfacer las necesidades fisiológicas o escupir sobre la vía pública u otros lugares no habilitados para ello, en elementos protegidos patrimonialmente.",
+  textos:["Satisfacer las necesidades fisiológicas sobre elemento protegido patrimonialmente.", "Escupir sobre elemento protegido patrimonialmente."],
+  infr:"Art. 6.21 OM Limpieza", sanc:"Art. 81.6 OM Limpieza", grav:"MUY GRAVE", importe:MG,
+  resp:"Quien lo hace (art. 72.1).",
+  claves:"orinar mear monumento iglesia catedral lonja torres serranos quart micalet patrimonio protegido bic historico",
+  nota:"Elemento protegido: el que figura en el catálogo de patrimonio del Ayuntamiento de València. Identificar el edificio o monumento en la denuncia." },
+
+// ---------- Suciedad en la vía pública ----------
+{ id:"LIM-79-16", grupo:"Suciedad en la vía pública", tit:"Tirar papeles, chicles, colillas o cáscaras fuera de las papeleras",
+  hechos:"Depositar, en lugares distintos a las papeleras instaladas al efecto en los espacios públicos, residuos de pequeño volumen tales como papeles, chicles, colillas, caramelos, cáscaras y desperdicios similares.",
+  infr:"Art. 6.17 OM Limpieza", sanc:"Art. 79.16 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"tirar al suelo papel papeles chicle colilla colillas cascaras pipas caramelo envoltorio lata basura suelo ensuciar",
+  nota:"Si la colilla o materia está encendida: art. 79.15. Si se tira en una papelera o un contenedor: art. 80.28 (grave)." },
+{ id:"LIM-79-15", grupo:"Suciedad en la vía pública", tit:"Tirar colillas u otras materias encendidas a la vía pública",
+  hechos:"Arrojar cigarros, cigarrillos, colillas u otras materias encendidas en la vía pública.",
+  infr:"Arts. 5 y 6.17 OM Limpieza", sanc:"Art. 79.15 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"colilla encendida cigarro cigarrillo puro tirar fumar suelo",
+  nota:"Desde un vehículo, valorar también tráfico (arrojar objetos que puedan producir incendios o accidentes, art. 6 RGC: pestaña Tráfico)." },
+{ id:"LIM-80-28", grupo:"Suciedad en la vía pública", tit:"Colillas, puros u otras materias encendidas en papeleras o contenedores",
+  hechos:"Arrojar cigarros, cigarrillos, colillas u otras materias encendidas en las papeleras o en los contenedores.",
+  infr:"Art. 6.1 OM Limpieza", sanc:"Art. 80.28 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"colilla encendida papelera contenedor petardo puro fuego incendio fallas",
+  nota:"El art. 6.1 incluye expresamente los petardos. En Fallas se recuerda esta prohibición a las comisiones (art. 22.10)." },
+{ id:"LIM-79-14", grupo:"Suciedad en la vía pública", tit:"Tirar residuos desde ventanas, balcones o terrazas",
+  hechos:"Arrojar residuos desde las ventanas, terrazas, balcones, aberturas exteriores y demás elementos de los edificios, viviendas o establecimientos.",
+  infr:"Art. 5 OM Limpieza", sanc:"Art. 79.14 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"tirar balcon ventana terraza arrojar basura colillas desde arriba" },
+{ id:"LIM-79-1", grupo:"Suciedad en la vía pública", tit:"Actos que ensucian la vía pública (sacudir alfombras, regar mojando, asear animales…)",
+  hechos:"Realizar cualquier acto que produzca suciedad o sea contrario a la limpieza y decoro de la vía pública.",
+  textos:["Sacudir prendas o alfombras desde ventanas, balcones o terrazas.",
+    "Regar las plantas colocadas en el exterior del edificio produciendo vertidos y salpicaduras sobre la vía pública.",
+    "Verter agua sobre la vía pública.",
+    "Limpiar, cortar el pelo, cepillar o asear animales en la vía pública.",
+    "Ensuciar el espacio público por la poda o tala de árboles y plantas o por la limpieza de jardines.",
+    "Realizar en la vía pública un acto que produce suciedad."],
+  infr:"Arts. 6.2, 6.3, 6.9, 6.15, 6.20 y 20.4 OM Limpieza", sanc:"Art. 79.1 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"sacudir alfombra mantel ropa balcon regar plantas agua gotear mojar asear animal cortar pelo perro poda ensuciar",
+  nota:"Es leve si limpiarlo cuesta menos que el umbral de las graves. Si es más importante: grave (art. 80.9) o muy grave (art. 81.2). Describir en la denuncia qué se ha ensuciado y cuánta superficie." },
+{ id:"LIM-80-1", grupo:"Suciedad en la vía pública", tit:"Abandonar basura o residuos en la vía pública",
+  hechos:"Abandonar o verter de forma incontrolada en la vía pública, o en lugares distintos a los especificados por el Ayuntamiento, residuos municipales, incluida la basura dispersa.",
+  infr:"Arts. 5, 6.16 y 27 a) OM Limpieza", sanc:"Art. 80.1 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"abandonar basura bolsas residuos tirar suelo vertido descampado solar basura dispersa botellon plaza sucia",
+  nota:"Muy grave si pone en peligro grave la salud de las personas o daña gravemente el medio ambiente (art. 81.1).\nDepositar residuos fuera de los lugares establecidos creando un foco de vertido: art. 80.31 (grave) o 81.14 (muy grave).\nSi son residuos pequeños (papeles, chicles, colillas): art. 79.16." },
+{ id:"LIM-80-12", grupo:"Suciedad en la vía pública", tit:"Verter líquidos u otras materias en la vía pública (aceite, pintura, gasoil…)",
+  hechos:"Depositar, abandonar, derramar o verter en la vía pública, solares o terrenos materia residual líquida, sólida o solidificable que pueda producir consecuencias graves en el medio ambiente.",
+  infr:"Arts. 6.6 y 6.7 OM Limpieza", sanc:"Art. 80.12 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"verter vertido derramar aceite pintura gasoil combustible liquido mancha cemento disolvente alcorque",
+  nota:"Con consecuencias muy graves para el medio ambiente: art. 81.5. Si el vertido es leve, art. 79.1." },
+{ id:"LIM-80-30", grupo:"Suciedad en la vía pública", tit:"Abandonar animales muertos en la vía pública",
+  hechos:"Depositar o abandonar animales muertos en la vía pública.",
+  infr:"Art. 6.8 OM Limpieza", sanc:"Art. 80.30 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"animal muerto perro gato cadaver abandonar contenedor" },
+{ id:"LIM-80-34", grupo:"Suciedad en la vía pública", tit:"Quemar basura o residuos",
+  hechos:"Quemar residuos en terrenos públicos o privados.",
+  infr:"Arts. 6.12 y 27 h) OM Limpieza", sanc:"Art. 80.34 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"quemar basura residuos fuego hoguera cables cobre rastrojos incinerar",
+  nota:"Paellas, barbacoas u hogueras en la vía pública necesitan autorización y contenedores metálicos para las cenizas, pedidos con 14 días de antelación (art. 22.6).\nSi hay riesgo de incendio o daños, valorar el Código Penal." },
+
+// ---------- Basura y contenedores ----------
+{ id:"LIM-79-9", grupo:"Basura y contenedores", tit:"Sacar la basura fuera de horario o dejarla fuera del contenedor",
+  hechos:"Depositar residuos no cumpliendo con las condiciones y horarios establecidos en el sistema de recogida.",
+  textos:["Depositar residuos de la fracción resto fuera del horario establecido.",
+    "Depositar residuos fuera del contenedor.",
+    "Abandonar residuos junto a los contenedores.",
+    "Depositar residuos sin bolsa cerrada o con residuos líquidos."],
+  infr:"Arts. 34, 38, 39 y 40 OM Limpieza", sanc:"Art. 79.9 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"basura fuera de hora horario bolsa fuera contenedor junto al contenedor suelo sacar basura manana",
+  nota:"La fracción resto (contenedor gris) solo se puede depositar entre las 20:00 horas y el paso del camión. Las demás fracciones, a cualquier hora (art. 39).\nSi dejar residuos fuera de los contenedores tiene consecuencias graves de seguridad, salubridad u ornato: art. 80.24 (grave) o 81.12 (muy grave)." },
+{ id:"LIM-79-10", grupo:"Basura y contenedores", tit:"Tirar en un contenedor residuos que no le corresponden",
+  hechos:"Depositar en los contenedores residuos distintos a los admisibles en cada caso.",
+  infr:"Arts. 27 c) y 40 OM Limpieza", sanc:"Art. 79.10 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"contenedor equivocado reciclaje separar residuos amarillo azul verde marron gris",
+  nota:"Con consecuencias graves: art. 80.8. Residuos peligrosos u hospitalarios (grupos III y IV) en los contenedores: art. 80.25 (grave)." },
+{ id:"LIM-80-33", grupo:"Basura y contenedores", tit:"Volcar, mover, arrancar o pegar carteles en papeleras y contenedores",
+  hechos:"Realizar manipulación de las papeleras, cubos y contenedores que ocasione suciedad en el espacio público, y en particular moverlos, volcarlos, arrancarlos, sustraerlos, pintarlos o colocar carteles o pegatinas, o cualquier otro acto que los deteriore o los haga inutilizables.",
+  infr:"Arts. 6.18, 34 y 35 OM Limpieza", sanc:"Art. 80.33 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"volcar contenedor mover desplazar arrancar papelera pegatinas carteles robar contenedor romper",
+  nota:"Dañar los contenedores o el mobiliario de limpieza o desplazarlos: también art. 80.26.\nSi los queman o los usan como barricada, valorar el art. 36.3 LO 4/2015 o los delitos de daños o desórdenes." },
+{ id:"LIM-80-26", grupo:"Basura y contenedores", tit:"Dañar o desplazar contenedores o mobiliario de limpieza",
+  hechos:"Dañar funcional o estéticamente los contenedores o el mobiliario urbano destinado a la limpieza y recogida, o desplazarlos de su ubicación.",
+  infr:"Arts. 34 y 35 OM Limpieza", sanc:"Art. 80.26 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"romper contenedor danar papelera desplazar mover contenedor tapa rota" },
+{ id:"LIM-79-3", grupo:"Basura y contenedores", tit:"Rebuscar en la basura o en los contenedores",
+  hechos:"Manipular, rebuscar y retirar residuos depositados en espera de su recogida por el servicio municipal.",
+  infr:"Arts. 6.5, 27 g) y 29 OM Limpieza", sanc:"Art. 79.3 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"rebuscar basura contenedor chatarra chatarrero carton hurgar sacar cosas",
+  nota:"Los residuos depositados en el contenedor o entregados al servicio son de propiedad municipal (art. 28)." },
+{ id:"LIM-79-12", grupo:"Basura y contenedores", tit:"Usar los contenedores para otros fines",
+  hechos:"Utilizar los contenedores para fines distintos a los previstos en la ordenanza.",
+  infr:"Art. 27 e) OM Limpieza", sanc:"Art. 79.12 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"contenedor otro uso apoyar subir esconder guardar" },
+{ id:"LIM-79-11", grupo:"Basura y contenedores", tit:"Obstaculizar la recogida de residuos",
+  hechos:"Obstaculizar las operaciones de carga y descarga y de traslado de los residuos.",
+  infr:"Art. 35 OM Limpieza", sanc:"Art. 79.11 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"camion basura no puede vaciar coche aparcado delante contenedor impedir recogida",
+  nota:"El estacionamiento que impide la maniobra del camión está prohibido (art. 35); denunciarlo también por tráfico si procede." },
+{ id:"LIM-79-13", grupo:"Basura y contenedores", tit:"Comercio que no retira los cubos del puerta a puerta",
+  hechos:"No retirar de la vía pública los contenedores que se utilicen en la recogida de residuos puerta a puerta.",
+  infr:"Arts. 38 y 45 OM Limpieza", sanc:"Art. 79.13 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"cubos comercio puerta a puerta no retira carton tienda bar",
+  nota:"Sacar los cubos a la vía pública en horas o lugares distintos a los fijados: art. 80.32 (grave)." },
+
+// ---------- Muebles, enseres y escombros ----------
+{ id:"LIM-80-37", grupo:"Muebles, enseres y escombros", tit:"Abandonar muebles y enseres en la calle o junto a los contenedores",
+  hechos:"Abandonar enseres y muebles en la vía pública, en el entorno de los contenedores o en otros lugares no habilitados para ello.",
+  infr:"Arts. 6.11 y 44 OM Limpieza", sanc:"Art. 80.37 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"muebles enseres colchon sofa sillon armario nevera lavadora somier trastos abandonar contenedor",
+  nota:"No es abandono si se ha avisado al servicio gratuito de recogida y se dejan frente al portal en el horario que le han indicado (art. 44): máximo 5 bultos, 5 m³ y 50 kg por bulto, una vez por semana; los avisos se atienden en 24 horas.\nCon graves consecuencias: art. 81.13 (muy grave)." },
+{ id:"LIM-80-17", grupo:"Muebles, enseres y escombros", tit:"No retirar escombros o sobrantes de obras en la vía pública",
+  hechos:"No retirar los sobrantes de obras y escombros resultantes de trabajos realizados en la vía pública, con consecuencias graves para el entorno.",
+  infr:"Arts. 8, 9 y 10 OM Limpieza", sanc:"Art. 80.17 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"escombros obra cascotes sacos restos de obra arena polvo vallas obra sucia",
+  nota:"Con consecuencias muy graves: art. 81.7. Escombros de una obra doméstica abandonados en la calle: art. 80.1.\nLos contenedores de obra se retiran como máximo 24 horas después de acabar los trabajos (art. 9.3) o en 24 horas desde el requerimiento de los agentes (art. 58)." },
+{ id:"LIM-79-17", grupo:"Muebles, enseres y escombros", tit:"Incumplir las normas de los contenedores de obra",
+  hechos:"Incumplir de forma leve las obligaciones sobre residuos de obras y escombros (Título V de la ordenanza).",
+  textos:["Contenedor de obra sin el nombre, el teléfono de la empresa o el número de identificación visibles.",
+    "No cerrar el contenedor de obra al terminar la jornada.",
+    "No retirar el contenedor de obra lleno el mismo día de su llenado.",
+    "Materiales que sobrepasan el borde superior del contenedor.",
+    "Verter en un contenedor de obra sin autorización de su titular."],
+  infr:"Arts. 52, 54, 57, 58 y 60 OM Limpieza", sanc:"Art. 79.17 OM Limpieza", grav:"LEVE", importe:L,
+  resp:"El titular de la autorización del contenedor; la empresa propietaria responde de su instalación, retirada y transporte (art. 55).",
+  claves:"contenedor de obra cuba identificacion lleno sin tapar sin cerrar rebosa",
+  nota:"De forma grave: art. 80.38. Muy grave: art. 81.17." },
+{ id:"LIM-80-18", grupo:"Muebles, enseres y escombros", tit:"Transportar escombros o materiales ensuciando la vía pública",
+  hechos:"Transportar residuos y otros materiales sin cumplir las condiciones necesarias para evitar que se ensucie la vía pública.",
+  textos:["Transportar escombros sin cubrir la carga, desprendiendo polvo o vertidos.",
+    "Transportar hormigón con la boca de descarga de la hormigonera abierta.",
+    "Limpiar la hormigonera en la vía pública."],
+  infr:"Arts. 11, 59, 60, 61 y 62 OM Limpieza", sanc:"Arts. 80.18, 80.19 y 80.20 OM Limpieza", grav:"GRAVE", importe:G,
+  resp:"En las hormigoneras, el conductor del vehículo (art. 11.3).",
+  claves:"camion escombros tierra polvo carga sin cubrir lona hormigonera hormigon barro perdiendo carga",
+  nota:"Muy graves si las consecuencias lo son: arts. 81.8, 81.9 y 81.10. El transportista debe limpiar el tramo afectado en el acto (art. 62).\nLa carga mal acondicionada también es infracción de tráfico (pestaña Tráfico)." },
+{ id:"LIM-81-15", grupo:"Muebles, enseres y escombros", tit:"Abandonar un vehículo al final de su vida útil",
+  hechos:"Abandonar vehículos al final de su vida útil en la vía pública.",
+  infr:"Arts. 5, 24.13 y 27 OM Limpieza", sanc:"Art. 81.15 OM Limpieza", grav:"MUY GRAVE", importe:MG,
+  resp:"El titular del vehículo.",
+  claves:"coche abandonado vehiculo abandonado moto abandonada chatarra sin ruedas quemado desguace",
+  nota:"Los vehículos abandonados son residuos urbanos (art. 24.13). Para retirarlo, seguir el procedimiento del tratamiento residual del vehículo (art. 106 RDL 6/2015)." },
+
+// ---------- Animales ----------
+{ id:"LIM-80-13", grupo:"Animales", tit:"No recoger los excrementos del animal",
+  hechos:"No recoger de inmediato los excrementos de animales por parte de sus propietarios y/o tenedores.",
+  infr:"Art. 20.2 OM Limpieza", sanc:"Art. 80.13 OM Limpieza", grav:"GRAVE", importe:G,
+  resp:"El propietario; en su ausencia, quien conducía al animal (art. 19).",
+  claves:"caca perro excrementos heces no recoge bolsa",
+  nota:"Todo portador de un animal debe llevar bolsa para los excrementos y botella para las micciones (art. 20.2). Quedan exentas las personas ciegas con perro guía.\nLa misma conducta está en la Ley 2/2023 de la Generalitat (art. 42.2 b, pestaña PPP y animales). No se sanciona dos veces el mismo hecho." },
+{ id:"LIM-79-6", grupo:"Animales", tit:"No limpiar con agua la orina del animal",
+  hechos:"No limpiar con agua de inmediato la orina de animales por parte de sus propietarios y/o tenedores.",
+  infr:"Art. 20.2 OM Limpieza", sanc:"Art. 79.6 OM Limpieza", grav:"LEVE", importe:L,
+  resp:"El propietario; en su ausencia, quien conducía al animal (art. 19).",
+  claves:"orina perro pis mea portal fachada botella agua limpiar miccion",
+  nota:"Los portadores deben procurar que el animal no orine en zonas de paso de peatones, puertas de edificios y locales, zonas infantiles y areneros (art. 20.1). Exentas las personas ciegas con perro guía (art. 20.2)." },
+{ id:"LIM-79-4", grupo:"Animales", tit:"Dar de comer a animales en la vía pública sin autorización",
+  hechos:"Depositar comida para animales careciendo de autorización específica para ello.",
+  infr:"Art. 6.14 OM Limpieza", sanc:"Art. 79.4 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"dar de comer palomas gatos pan migas pienso comida animales callejeros colonia",
+  nota:"Quien tenga autorización específica (por ejemplo, para una colonia felina gestionada) no comete la infracción: pedirla." },
+
+// ---------- Pintadas y carteles ----------
+{ id:"LIM-80-11", grupo:"Pintadas y carteles", tit:"Pintadas o grafitis (elementos no protegidos)",
+  hechos:"Realizar pintadas y grafitos en las paredes y paramentos verticales u horizontales, o pintar, ensuciar y escribir sobre bienes de ornato o de pública utilidad tales como farolas, aceras, papeleras, vallas, cercados o tablones municipales.",
+  infr:"Art. 6.13 OM Limpieza", sanc:"Art. 80.11 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"pintada pintadas grafiti graffiti spray firma tag pintar pared persiana fachada farola",
+  nota:"Sobre elementos protegidos patrimonialmente: art. 81.4 (muy grave).\nSalvo en los lugares señalados por el Ayuntamiento (art. 6.13).\nLa misma conducta puede encajar en el art. 37.13 LO 4/2015 (pestaña Seguridad ciudadana). No se sanciona dos veces el mismo hecho: seguir el criterio del servicio. Si los daños son importantes, valorar el delito de daños." },
+{ id:"LIM-81-4", grupo:"Pintadas y carteles", tit:"Pintadas o grafitis en elementos protegidos",
+  hechos:"Realizar pintadas y grafitos en las paredes y paramentos verticales u horizontales de elementos protegidos patrimonialmente.",
+  infr:"Art. 6.13 OM Limpieza", sanc:"Art. 81.4 OM Limpieza", grav:"MUY GRAVE", importe:MG,
+  claves:"pintada grafiti monumento iglesia catedral lonja torres patrimonio protegido bic historico",
+  nota:"Elemento protegido: el que figura en el catálogo del Ayuntamiento de València (art. 81.4). Valorar el delito de daños en patrimonio histórico (art. 323 CP)." },
+{ id:"LIM-79-8", grupo:"Pintadas y carteles", tit:"Pegar carteles o pegatinas sin autorización",
+  hechos:"Colocar carteles, adhesivos o similares en elementos públicos o privados sin autorización.",
+  infr:"Arts. 6.15 y 6.18 OM Limpieza", sanc:"Art. 79.8 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"carteles pegatinas pegar anuncios farola pared cartel adhesivo publicidad",
+  nota:"Si es grave: art. 80.23. Quedan fuera las infracciones del art. 3.1 j) de la Ordenanza de Publicidad (art. 79.8)." },
+
+// ---------- Actividades y vehículos ----------
+{ id:"LIM-79-7", grupo:"Actividades y vehículos", tit:"Lavar o reparar vehículos en la vía pública",
+  hechos:"Realizar en la vía pública operaciones de reparación y limpieza de vehículos.",
+  infr:"Art. 6.10 OM Limpieza", sanc:"Art. 79.7 OM Limpieza", grav:"LEVE", importe:L,
+  claves:"lavar coche reparar arreglar mecanico taller calle cambiar aceite ruedas",
+  nota:"Si es grave: art. 80.21." },
+{ id:"LIM-79-5", grupo:"Actividades y vehículos", tit:"Bar, terraza, quiosco o puesto que no limpia su entorno",
+  hechos:"No mantener en las óptimas condiciones de limpieza el espacio urbano sometido a la influencia de la actividad, incluido el punto de libramiento de residuos.",
+  infr:"Arts. 13 y 21.2 OM Limpieza", sanc:"Art. 79.5 OM Limpieza", grav:"LEVE", importe:L,
+  resp:"El titular de la actividad (arts. 13 y 21).",
+  claves:"bar terraza quiosco puesto comercio sucio limpieza entorno servilletas suelo",
+  nota:"Si es grave: art. 80.16. No adoptar medidas para evitar ensuciar la vía pública antes de la actividad: art. 80.15 (grave)." },
+{ id:"LIM-80-2", grupo:"Actividades y vehículos", tit:"Obstruir la inspección o no colaborar",
+  hechos:"Obstruir la actividad de vigilancia, inspección y control del Ayuntamiento, o incumplir las obligaciones de colaboración previstas en la ordenanza.",
+  infr:"Arts. 73 y 77 OM Limpieza", sanc:"Art. 80.2 OM Limpieza", grav:"GRAVE", importe:G,
+  claves:"inspeccion no deja entrar no colabora documentacion negarse",
+  nota:"Dificultar o impedir la inspección se gradúa: leve (art. 79.18), grave (art. 80.39) o muy grave (art. 81.18).\nLos agentes pueden entrar sin aviso en las instalaciones de las actividades reguladas y revisar contenedores y bolsas; en un domicilio, solo con consentimiento o autorización judicial (art. 77)." }
+];
+for (const r of ROWS) INFRACCIONES.push(Object.assign({ mod:"LIM", ambito:"MUN", norma:"OMLIM", fuente:"OM", proc:PROC, medidas:MED, prot:"LIMPIEZA", desde:"2026-06-15" }, r, { nota: (r.nota ? r.nota + "\n" : "") + GRAD }));
+})();
+
+PROTOCOLOS.LIMPIEZA = [
+  "Identificar a la persona responsable (DNI, NIE o pasaporte). Si es un animal, al propietario o a quien lo lleva (art. 19).",
+  "Describir con exactitud los hechos vistos por el agente: lugar, fecha y hora, y qué se ha ensuciado, vertido o abandonado (art. 77).",
+  "Fotografiar el resultado (bolsas, muebles, pintada, vertido) y, si se puede, el elemento afectado y su entorno.",
+  "Requerir que limpie o repare en el acto (arts. 2.1 y 76). Si lo hace, hacerlo constar.",
+  "Valorar la gravedad: superficie afectada, coste de limpiarla, si el elemento está protegido patrimonialmente (catálogo municipal) y si se ha impedido el servicio de recogida (arts. 78 y 81.19).",
+  "Si los hechos pueden ser también infracción de la LO 4/2015 (daños, pintadas, desórdenes) o delito (daños, incendio), no sancionar dos veces: seguir el criterio del servicio o instruir diligencias."
+];
+
+HORARIOS.push(
+  { tema:"Limpieza y basura", items:[
+    ["Basura (contenedor gris, fracción resto)", "Solo entre las 20:00 horas y el paso del camión. Las demás fracciones, a cualquier hora (art. 39 OM Limpieza)."],
+    ["Muebles y enseres", "Con aviso previo al servicio gratuito: frente al portal y en el horario indicado. Máximo 5 bultos, 5 m³ y 50 kg por bulto, una vez por semana. Los avisos se atienden en 24 horas (art. 44)."],
+    ["Contenedores de obra", "Retirada en 24 horas tras acabar los trabajos (art. 9.3), en 24 horas desde el requerimiento de los agentes y el mismo día en que se llenan (art. 58)."],
+    ["Actos públicos en la calle", "Contenedores y recogida: pedirlos con 14 días de antelación (art. 22.4). Cableado y decoración a más de 5 m y retirada en una semana (art. 22.7)."],
+    ["Fallas", "Limpieza de verbenas y zonas de fuego antes de las 8:00 (7:00 junto a mercados municipales). Actos de día: limpiar en las 3 horas siguientes. Restos de montaje de fallas y carpas: antes del 21 de marzo. Cableado y decoración: antes del 30 de marzo (art. 22.10)."]
+  ]}
+);
+
+GLOSARIO.push(
+  ["Elemento protegido patrimonialmente", "Edificio, monumento o elemento incluido en el catálogo del Ayuntamiento de València. Orinar, escupir o hacer pintadas sobre él es infracción muy grave de la Ordenanza de limpieza (arts. 81.4 y 81.6)."],
+  ["Fracción resto", "Basura que no va a ninguna recogida separada. Contenedor gris. Solo se tira entre las 20:00 horas y el paso del camión (art. 39 OM Limpieza)."]
+);
+
 // Quitar las secciones sin contenido
 for (const k of Object.keys(MODULOS)) if (!MODULOS[k].listo) delete MODULOS[k];
 
 // Orden de las secciones: el que se muestra en la app
 (function () {
-  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "DRO", "BOU", "TAX", "PRO"];
+  const orden = ["TRA", "SEC", "ACU", "MOV", "LIM", "EEP", "ANI", "OCU", "PMR", "DRO", "BOU", "TAX", "PRO"];
   const e = Object.entries(MODULOS).sort((a, b) => {
     const ia = orden.indexOf(a[0]), ib = orden.indexOf(b[0]);
     return (ia < 0 ? 99 + (a[1].listo ? 0 : 50) : ia) - (ib < 0 ? 99 + (b[1].listo ? 0 : 50) : ib);

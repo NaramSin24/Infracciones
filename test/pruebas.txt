@@ -31,8 +31,8 @@ taxi pirata | TX-31-a
 menor bebiendo alcohol en bar | EP-51-12
 sin seguro | DGT-*
 art. 94 | DGT-CIR-94*
-orinando en la calle
-tirar basura al suelo
+orinando en la calle | LIM-80-14
+tirar basura al suelo | LIM-79-16, LIM-80-1
 dos tios peleandose | SC-36-3
 dos tios pegandose en la calle | SC-36-3
 se estan pegando a la salida del bar | SC-36-3, EP-51-21
@@ -98,7 +98,6 @@ no quiere soplar | DGT-CIR-21*, EST-VMP-PRA, EST-BIC-PRA
 hablando por el movil mientras conduce | DGT-CIR-18-2-5B
 se salta el semaforo en rojo | DGT-CIR-143-1-B-5A
 patinete con dos personas | MOV-VMP-07
-patinete por la acera | MOV-VMP-01
 coche aparcado en la acera | DGT-CIR-94-2-E-5X
 aparcado en plaza de minusvalidos | DGT-CIR-94-2-A-5Q, TMR-*
 usa la tarjeta de discapacidad de su madre fallecida | TMR-19-3-f
@@ -167,8 +166,6 @@ taxista que le cobra de mas a un turista | TX-31-l
 cabify parado esperando en la puerta de un hotel | VTC-12-d
 dron encima de la mascleta | DRO-45T-C1-CONC
 borracho corriendo delante del toro | BOU-99-15
-orinando en la calle
-tirar basura al suelo
 bici sin luces de noche | MOV-BIC-09
 no respeta el stop | DGT-CIR-145-2-A-5B
 estacionado en carga y descarga | DGT-CIR-91-2-5G, MOV-123-3
@@ -189,3 +186,75 @@ moto atada a una farola | MOV-123-4E
 autocaravana con toldo | MOV-123-4B
 el conductor huye despues del accidente
 patinete de alquiler sin permiso | MOV-113-3
+tio meando en un portal | LIM-80-14
+pillado meando en la pared | LIM-80-14
+echando una meada entre dos coches | LIM-80-14
+miccionando en la via publica | LIM-80-14
+haciendo pis en la esquina | LIM-80-14
+un borracho haciendo sus necesidades en el parque | LIM-80-14
+cagando detras de un contenedor | LIM-80-14
+plantando un pino en el solar | LIM-80-14
+meando en la puerta de la catedral | LIM-81-6
+orinando en la lonja | LIM-81-6
+escupe en el suelo | LIM-80-14
+echa un lapo en la acera | LIM-80-14
+tira la colilla al suelo | LIM-79-15, LIM-79-16
+tira un chicle | LIM-79-16
+comiendo pipas y tirando las cascaras | LIM-79-16
+colilla encendida en la papelera | LIM-80-28
+papelera ardiendo por un cigarro | LIM-80-28
+tira petardos a los contenedores | LIM-80-28
+tira basura por el balcon | LIM-79-14
+sacudiendo la alfombra por el balcon | LIM-79-1
+riega las plantas y moja a la gente | LIM-79-1
+bolsa de basura junto al contenedor | LIM-79-9
+saca la basura a las 10 de la mañana | LIM-79-9
+cajas de carton sin plegar junto al contenedor | LIM-79-10, LIM-79-9
+colchon abandonado en la calle | LIM-80-37
+sofa al lado del contenedor | LIM-80-37
+dejan una nevera en la acera | LIM-80-37
+sacos de escombros en la calle | LIM-80-17, LIM-80-1
+cuba de obra llena sin tapar | LIM-79-17
+camion de obra perdiendo tierra | LIM-80-18
+lavando la hormigonera en la calle | LIM-80-18
+vuelcan los contenedores | LIM-80-33
+mueven el contenedor para aparcar | LIM-80-33, LIM-80-26
+rebuscando en los contenedores | LIM-79-3
+chatarrero sacando cosas del contenedor | LIM-79-3
+señora dando de comer a las palomas | LIM-79-4
+deja comida para los gatos en la acera | LIM-79-4
+el perro mea en el portal y no echa agua | LIM-79-6
+no recoge la caca del perro | LIM-80-13, ANI-42-2-b
+pintadas en la persiana | LIM-80-11, SC-37-13
+grafitero pintando un vagon del metro | LIM-80-11, SC-37-13
+pintada en las torres de serranos | LIM-81-4
+pegando carteles en las farolas | LIM-79-8
+lavando el coche en la calle | LIM-79-7
+cambiando el aceite del coche en la acera | LIM-79-7
+mancha de aceite en la calzada | LIM-80-12
+vierte el agua de fregar a la calle | LIM-80-12, LIM-79-1
+quemando cables en un solar | LIM-80-34
+gato muerto en la acera | LIM-80-30
+coche abandonado sin ruedas | LIM-81-15
+terraza del bar llena de servilletas | LIM-79-5
+dejan la plaza llena de basura despues del botellon | LIM-80-1, SC-37-17
+joven orinando contra un coche aparcado | LIM-80-14
+grupo de guiris meando en la playa | LIM-80-14
+mean en la fachada de un edificio | LIM-80-14
+un hombre defeca en un jardin | LIM-80-14
+pis en el arbol de la plaza | LIM-80-14
+escupitajo al suelo delante de nosotros | LIM-80-14
+deja las bolsas de basura en la acera | LIM-79-9, LIM-80-1
+vecino que tira la basura a las 3 de la tarde | LIM-79-9
+armario viejo tirado junto a los contenedores | LIM-80-37
+abandonan un somier en la calle | LIM-80-37
+residuos de una reforma en la acera | LIM-80-17, LIM-80-1
+hombre buscando en la basura con un carro | LIM-79-3
+alimentando a las palomas en la plaza | LIM-79-4
+chaval firmando en la pared con un spray | LIM-80-11, SC-37-13
+pegatinas en las señales | LIM-79-8
+reparando una moto en plena calle | LIM-79-7
+el perro se caga y el dueño se va | LIM-80-13, ANI-42-2-b
+tira la lata de cerveza al suelo | LIM-79-16
+coche que lleva meses abandonado | LIM-81-15
+hacen fuego con basura en un descampado | LIM-80-34
