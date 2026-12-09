@@ -54,3 +54,24 @@ Para repetirlas: abre la app, abre la consola y ejecuta `buscar("…")` y `motiv
 - **«sin seguro»**: la 2.ª es «Sin paso seguro para peatones» (MOV-123-5M). Es la misma palabra con otro sentido.
 - **«no se identifica»** acierta arriba, pero arrastra 112 fichas en total (muchas DGT con «identificación»). Las útiles están al principio.
 - **«conductor borracho»**: la 1.ª es la negativa a la prueba de alcohol en VMP. Las de tasa de alcohol DGT salen 2.ª y 3.ª.
+
+## Situaciones de calle (09/12/2026)
+
+Nuevo archivo `situaciones.js`: 120 situaciones con unas 1.600 expresiones de calle («dos tíos peleándose», «va pedo», «top manta», «en pelotas», «le saca una navaja»…), cada una apuntando a las fichas que suelen aplicar, de más a menos habitual. Además:
+
+- Se reconocen las formas del verbo con pronombre pegado («peleándose», «pegándose», «fumándose»).
+- «dos», «tres», «tíos», «tipos», «chicos»… ya no cuentan como palabras de búsqueda.
+- Un número que es una hora o una edad («a las 4», «15 años», «3 de la mañana») ya no se toma por un artículo.
+
+Batería completa en `test/pruebas.txt` (formato `búsqueda | fichas esperadas`). Para repetirla: `node test/correr.js . test/pruebas.txt` (con `V=1` delante muestra el motivo de la 1.ª ficha).
+
+| Batería | Antes | Ahora |
+|---|---|---|
+| Búsquedas de la tabla anterior | 33/33 | 33/33 |
+| Frases de calle usadas para ajustar el vocabulario | 60/76 | 76/76 |
+| Frases nuevas, escritas sin mirar el vocabulario | — | 54/58 antes del último ajuste, 58/58 después |
+| Búsquedas corrientes de control | 15/19 | 19/19 |
+
+Ejemplos: «dos tios peleandose» → 36.3, 36.1 LO 4/2015 y 51.21 Ley 14/2010 (antes salían fichas DGT por la palabra «dos»). «se estan pegando a la salida del bar» → 51.21 Ley 14/2010 y 36.3. «va pedo conduciendo» → tasa de alcohol (DGT, VMP y bici).
+
+Siguen sin ficha (no se ha inventado ninguna): orinar en la calle y tirar basura (ordenanza de limpieza), lesiones u omisión de socorro (Código Penal).

@@ -240,6 +240,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 <script src="dgt.js"></script>
 <script src="datos.js"></script>
 <script src="claves.js"></script>
+<script src="situaciones.js"></script>
 <script>
 "use strict";
 // ---------- utilidades ----------
@@ -290,7 +291,9 @@ const VACIAS = new Set(("a al algo alguien ante bajo cabe como con contra de del
   "ha han hace hacia hasta hay la las le les lo los mas me mi muy no nos o os otra otro para pero poco por porque que quien se ser si sin so sobre son su sus tal tambien te tiene tienen " +
   "tras tu un una unas uno unos va van y ya yo art art. articulo apartado " +
   "hombre hombres mujer mujeres persona personas senor senora chico chica tio tia individuo sujeto tipo alguno alguna " +
-  "calle via publica sitio lugar zona momento ahora mismo muy mucho mucha esta estaba lleva llevando yendo circulando circula va").split(/\s+/));
+  "calle via publica sitio lugar zona momento ahora mismo muy mucho mucha esta estaba lleva llevando yendo circulando circula va " +
+  "dos tres cuatro cinco seis varios varias tios tias tipos tipas chicos chicas senores senoras individuos sujetos colega colegas " +
+  "veo vemos observo observamos hemos he habia estan estoy estamos").split(/\s+/));
 
 // Sinónimos de la calle que no están en los textos: cada palabra suma estas alternativas
 const SINONIMOS = {
@@ -316,7 +319,8 @@ const SUFIJOS = ["amientos","imientos","amiento","imiento","aciones","iciones","
   "ando","iendo","ados","adas","idos","idas","ado","ada","ido","ida","ar","er","ir"];
 function raiz(w) {
   if (w.length < 4 || /\d/.test(w)) return w;
-  w = w.replace(/(ar|er|ir)(se|lo|la|le|los|las|les)$/, "$1");   // identificarse → identificar
+  w = w.replace(/(ar|er|ir)(se|lo|la|le|los|las|les)$/, "$1")     // identificarse → identificar
+       .replace(/(ando|iendo|yendo)(se|me|te|nos|lo|la|le|los|las|les|selo|sela|selos|selas)$/, "$1");   // peleándose → peleando
   for (const s of SUFIJOS) if (w.endsWith(s) && w.length - s.length >= 3) return w.slice(0, -s.length);
   let r = w;
   if (r.length > 5 && /[^aeiou]es$/.test(r)) r = r.slice(0, -2);
@@ -381,14 +385,64 @@ function candidatas(r) {
   return { out: mejor <= tope ? cerca.map(v => ({ r: v, f: .7 })) : [], corregida: true };
 }
 
+// ---------- situaciones de calle (situaciones.js) ----------
+// Cada expresión apunta a las fichas que suelen aplicar. Se compara por la raíz del verbo
+// («pega», «pegan», «pegaba», «pegándose» → «peg»); las de varias palabras, seguidas y en orden.
+const TERM_V = ["ieron","aron","aban","iendo","ando","abas","aste","iste","aba","ada","ado","ida","ido","ias","ian",
+  "ia","io","an","en","as","es","ar","er","ir","a","e","o","s"];
+function raizV(w) {
+  w = w.replace(/(ando|iendo|yendo|ar|er|ir)(se|me|te|nos|lo|la|le|los|las|les|selo|sela|selos|selas)$/, "$1");
+  if (w.length <= 3 || /\d/.test(w)) return w;
+  for (const t of TERM_V) if (w.endsWith(t) && w.length - t.length >= 3) return w.slice(0, -t.length);
+  return w;
+}
+const SIT = typeof SITUACIONES === "undefined" ? [] : SITUACIONES;
+const SIT_UNA = new Map(), SIT_VARIAS = [];
+const SIT_FICHAS = SIT.map(s => {
+  for (const e of String(s.dice || "").split(",").map(x => palabras(x)).filter(x => x.length)) {
+    if (e.length === 1) { const k = raizV(e[0]); if (!SIT_UNA.has(k)) SIT_UNA.set(k, []); SIT_UNA.get(k).push({ s, e: e[0] }); }
+    else SIT_VARIAS.push({ s, e: e.join(" "), r: e.map(raizV) });
+  }
+  const ns = [];   // n.º de ficha en orden de prioridad (el * vale para todas las que empiezan así)
+  for (const id of String(s.fichas || "").split(/\s+/).filter(Boolean)) INFRACCIONES.forEach((i, n) => {
+    if ((id.endsWith("*") ? i.id.startsWith(id.slice(0, -1)) : i.id === id) && !ns.includes(n)) ns.push(n);
+  });
+  s._n = ns; return ns;
+});
+const SIT_CLAVES = [...SIT_UNA.keys()];
+// Situaciones que reconoce cada palabra de la búsqueda (por posición en «todas»)
+function situacionesDe(todas) {
+  const out = todas.map(() => []), rs = todas.map(raizV);
+  rs.forEach((r, k) => {
+    if (VACIAS.has(todas[k])) return;
+    let m = SIT_UNA.get(r);
+    if (!m && r.length >= 5) {   // falta pequeña: «peleandos», «botelon»
+      const cerca = SIT_CLAVES.filter(c => c.length >= 5 && Math.abs(c.length - r.length) <= 1 && distancia(r, c, 1) <= 1);
+      m = cerca.flatMap(c => SIT_UNA.get(c));
+    }
+    if (m) for (const { s } of m) out[k].push({ s, e: todas[k] });   // se muestra la palabra tal como se escribió
+  });
+  for (const v of SIT_VARIAS) for (let a = 0; a + v.r.length <= rs.length; a++)
+    if (v.r.every((x, j) => x === rs[a + j])) for (let j = 0; j < v.r.length; j++) out[a + j].push({ s: v.s, e: v.e });
+  // una sola vez cada situación por palabra (gana la expresión de varias palabras, que es más precisa)
+  return out.map(l => { const vis = new Map(); for (const x of l) if (!vis.has(x.s) || x.e.includes(" ")) vis.set(x.s, x); return [...vis.values()]; });
+}
+
 // Motivo de cada ficha en la última búsqueda: id → [{q, w, campo, tipo}]
 let MOTIVOS = new Map();
 function buscar(q) {
   MOTIVOS = new Map();
-  const toks = palabras(q).filter(t => !VACIAS.has(t));
+  const todas = palabras(q);
+  // un número que es una hora, una edad o una cantidad no es un artículo: «a las 4», «15 años», «3 de la mañana»
+  const noArt = k => /^\d+$/.test(todas[k]) && (["las", "la", "sobre", "hasta", "desde"].includes(todas[k - 1]) ||
+    ["h", "horas", "hora", "anos", "años", "minutos", "personas", "euros", "metros", "km"].includes(todas[k + 1]) ||
+    (todas[k + 1] === "de" && ["manana", "madrugada", "noche", "tarde"].includes(todas[k + 3])));
+  const pos = todas.map((t, k) => k).filter(k => !VACIAS.has(todas[k]) && !noArt(k));
+  const toks = pos.map(k => todas[k]);
   if (!toks.length) return null;
+  const sits = situacionesDe(todas);
   const res = new Map();   // n.º de ficha → { score, hits, motivos }
-  for (const t of toks) {
+  for (const [x, t] of toks.entries()) {
     const mejor = new Map();   // mejor coincidencia de esta palabra en cada ficha
     // por ficha: la mejor coincidencia de la palabra, y cuántos de sus sentidos (palabra y sinónimos) coinciden
     const anota = (n, puntos, motivo, alt = 0) => {
@@ -409,6 +463,9 @@ function buscar(q) {
         }
       });
     }
+    // situaciones de calle: la ficha más habitual puntúa más que la de título (4)
+    for (const { s, e } of sits[pos[x]]) s._n.forEach((n, k) =>
+      anota(n, Math.max(4.6 - .15 * k, 3.6), { q: e, w: s.nombre, campo: "situación", tipo: "situación" }, "sit:" + s.nombre));
     for (const [n, a] of mejor) {
       const r = res.get(n) || { score: 0, hits: 0, motivos: [] };
       r.score += a.puntos + .5 * Math.min(a.alts.size - 1, 2); r.hits++; r.motivos.push(a.motivo); res.set(n, r);
@@ -427,10 +484,10 @@ function buscar(q) {
 function motivoDe(id) {
   const m = MOTIVOS.get(id);
   if (!m) return "";
-  return "Coincide: " + m.map(x => {
+  return "Coincide: " + [...new Set(m.map(x => {
     const w = x.tipo && x.w && x.w !== x.q ? `${x.q} → ${x.w}` : x.q;
     return `${w} (${x.tipo === "corregida" ? "corregida, " : x.tipo === "sinónimo" ? "sinónimo, " : ""}${x.campo})`;
-  }).join(" · ");
+  }))].join(" · ");
 }
 
 // ---------- filtros ----------

@@ -1,0 +1,191 @@
+hombre amenazando con un bate | SC-36-10, SC-37-2
+tio con un palo amenazando | SC-36-10, SC-37-2
+amenasando con una navaja | SC-36-10, SC-37-2
+botellon | SC-37-17
+botelon | SC-37-17
+perros sin correa | ANI-42-2-l
+perro sin bozal | PPP-13-2d
+perro muerde | ANI-42-3-bb
+patinete por la acera | MOV-VMP-01
+bici por la acera | MOV-BIC-01
+musica alta de madrugada | ACU-71M1
+ruido de moto | ACU-71H1, ACU-71G, ACU-72J
+conductor borracho | EST-VMP-PRA, DGT-CIR-20*, DGT-LSV-14*
+movil conduciendo | DGT-CIR-18-2-5B
+aparcado en carga y descarga | DGT-CIR-91-2-5G, MOV-123-3
+pelea en la calle | SC-36-1, SC-36-3, EP-51-21, BOU-99-13
+grafiti en pared | SC-37-13
+pintadas | SC-37-13
+vendedor ambulante | SC-37-7-VEN, SC-37-7
+mantero | SC-37-7-VEN, SC-37-7
+okupas en un piso | OCU-245-1, OCU-245-2, OCU-202-1
+cinturom | DGT-CIR-117-1-5E
+semaforo en rojo | DGT-CIR-143*
+casco moto | DGT-CIR-118*
+no se identifica | SC-36-6-ID
+insultar a los agentes | SC-37-4
+fumando porros en el parque | SC-36-16
+gorrilla | MOV-124-1
+dron sobre la gente | DRO-45T-C1-CONC
+taxi pirata | TX-31-a
+menor bebiendo alcohol en bar | EP-51-12
+sin seguro | DGT-*
+art. 94 | DGT-CIR-94*
+orinando en la calle
+tirar basura al suelo
+dos tios peleandose | SC-36-3
+dos tios pegandose en la calle | SC-36-3
+se estan pegando a la salida del bar | SC-36-3, EP-51-21
+reyerta multitudinaria | SC-36-3
+se lian a hostias en la plaza | SC-36-3
+tangana entre aficionados en el campo | SC-36-1
+bronca dentro de la discoteca | EP-51-21
+pelea durante los bous al carrer | BOU-99-13, SC-36-1
+le saca una navaja | SC-36-10, SC-37-2
+va armado con un cuchillo | SC-36-10, SC-37-2
+amenaza con una botella rota | SC-36-10, SC-37-2
+lleva una navaja dentro del pub | EP-51-24
+quemando contenedores | SC-36-3
+cortan la calle con contenedores | SC-36-3
+tiran piedras a la policia | SC-36-3
+se niega a dar el dni | SC-36-6-ID
+no quiere identificarse | SC-36-6-ID
+da un nombre falso | SC-36-6-ID
+no hace caso a los agentes | SC-36-6-DES, SC-36-6
+empuja al agente y se resiste | SC-36-6-DES, SC-36-6
+nos insulta | SC-37-4
+llama hijos de puta a los policias | SC-37-4
+nos graba y lo sube a instagram | SC-36-23
+fumandose un porro | SC-36-16
+pillado con una bolsita de coca | SC-36-16
+pasando droga en el parque | SC-36-16, SC-36-19
+bebiendo cerveza en la calle | SC-37-17
+haciendo botellon en la plaza | SC-37-17
+pintando una pared con spray | SC-37-13
+rompiendo una papelera | SC-37-13
+arrancando una señal | SC-37-13
+subido a una estatua | SC-37-14
+un tio en pelotas en la calle | SC-37-5
+se esta masturbando en el parque | SC-37-5
+top manta en la playa | SC-37-7-VEN
+lateros vendiendo cerveza | SC-37-7-VEN
+gorrilla pidiendo dinero por aparcar | MOV-124-1
+okupas han entrado en un piso | OCU-245-2, OCU-245-1, OCU-202-1
+han entrado en una casa con gente dentro | OCU-202-1
+enganchados a la luz | OCU-255
+vecino con musica a todo volumen | ACU-71M1
+fiesta en un piso a las 4 de la mañana | ACU-71M1
+gritando de madrugada en la calle | ACU-71M2
+moto haciendo ruido con el escape | ACU-72J, ACU-71G, ACU-71H1
+coche con la musica a tope y las puertas abiertas | ACU-71J
+tirando petardos a las 3 de la madrugada | ACU-71C
+perro ladrando toda la noche | ACU-ANI
+bar con la musica alta y las puertas abiertas | ACU-72A, ACU-72H
+no recoge la caca del perro | ANI-42-2-b
+perro suelto en el parque | ANI-42-2-l
+pitbull sin bozal | PPP-13-2d
+perro encerrado en el coche al sol | ANI-42-2-r, ANI-42-3-r
+le pega patadas al perro | ANI-42-3-d
+un perro ha mordido a un niño | ANI-42-3-bb
+servir alcohol a menores | EP-51-12
+chavales de 15 años bebiendo en un pub | EP-51-12, EP-51-14
+el bar sigue abierto a las 5 | EP-51-18
+local hasta arriba de gente | EP-51-6, EP-52-4
+el portero no deja entrar a un chico por ser negro | EP-51-9
+salida de emergencia cerrada con candado | EP-52-8
+va pedo conduciendo | DGT-CIR-20*, EST-VMP-ALC, EST-BIC-ALC
+no quiere soplar | DGT-CIR-21*, EST-VMP-PRA, EST-BIC-PRA
+hablando por el movil mientras conduce | DGT-CIR-18-2-5B
+se salta el semaforo en rojo | DGT-CIR-143-1-B-5A
+patinete con dos personas | MOV-VMP-07
+patinete por la acera | MOV-VMP-01
+coche aparcado en la acera | DGT-CIR-94-2-E-5X
+aparcado en plaza de minusvalidos | DGT-CIR-94-2-A-5Q, TMR-*
+usa la tarjeta de discapacidad de su madre fallecida | TMR-19-3-f
+carreras de coches de noche | DGT-CIR-55-2-5A
+coche haciendo trompos | DGT-CIR-3-1-5A, ACU-71H1
+taxi pirata en el aeropuerto | TX-31-a
+uber esperando clientes en la estacion | VTC-12-d, VTC-11-h
+el cliente se va sin pagar el taxi | TX-33-e
+dron volando sobre la gente | DRO-45T-C1-CONC
+dron sobre la playa llena | DRO-45T-C1-CONC
+dos chavales a puñetazos en la puerta del pub | EP-51-21, SC-36-3
+pelea multitudinaria en la playa | SC-36-3
+se pegan dos vecinos | SC-36-3
+un hombre le da una paliza a otro | SC-36-3
+grupo de ultras lanzando bengalas | SC-36-1
+individuo esgrime un destornillador | SC-36-10, SC-37-2
+tio con un machete por la calle | SC-36-10, SC-37-2
+nos amenaza con un palo | SC-36-10, SC-37-2
+se niega a identificarse y nos insulta | SC-36-6-ID, SC-37-4
+no tiene documentacion y no da su nombre | SC-36-6-ID
+se encara con nosotros y no se va | SC-36-6-DES, SC-36-6
+nos escupe | SC-37-4
+nos llama maderos | SC-37-4
+porro en la mano | SC-36-16
+oliendo a maria en el parque | SC-36-16
+metiendose una raya en el baño del bar | EP-52-1, SC-36-19, SC-36-16
+un camello en la plaza | SC-36-16, SC-36-19
+grupo de jovenes bebiendo litronas | SC-37-17
+botellon con musica alta | SC-37-17, ACU-71B, ACU-71M1
+pintando grafitis en el metro | SC-37-13
+rompen las papeleras | SC-37-13
+rayando coches con una llave | SC-37-13
+señora en bolas en la playa | SC-37-5
+manteros en el puerto | SC-37-7-VEN
+vende latas de cerveza en la playa | SC-37-7-VEN
+han reventado la puerta de un piso vacio | OCU-245-2
+han entrado a vivir en una casa del banco | OCU-245-2, OCU-245-1
+piso con la luz pinchada | OCU-255
+fiesta en la terraza hasta las 5 | ACU-71M1
+musica a tope en la plaza | ACU-71B, ACU-71M1
+grupo gritando a las 3 de la mañana | ACU-71M2
+moto con el tubo de escape trucado | ACU-72J, ACU-71G
+coche pitando sin parar | ACU-71H2
+tiran tracas a las 2 | ACU-71C
+el perro del vecino ladra todo el dia | ACU-ANI
+discoteca llena hasta la bandera | EP-51-6, EP-52-4
+bar abierto a las 4 de la madrugada | EP-51-18
+dan copas a crios | EP-51-12
+dueño de perro no recoge sus heces | ANI-42-2-b
+pitbul suelto | PPP-13-2a, PPP-13-2d, ANI-42-2-l
+perro muerde a una señora | ANI-42-3-bb
+le da patadas a su perro | ANI-42-3-d
+perro atado todo el dia en el balcon | ANI-42-3-f
+gatos abandonados en una caja | ANI-42-3-e
+borracho al volante | DGT-CIR-20*
+se niega a hacer la prueba de alcoholemia | DGT-CIR-21-1-5F
+conduce mirando el whatsapp | DGT-CIR-18-2-5B
+pasa el semaforo en rojo | DGT-CIR-143-1-B-5A
+patinete con un crio detras | MOV-VMP-07
+conduce sin carnet | DGT-CON-1-1-5A
+moto sin seguro | DGT-SOA-2-1-5F, DGT-SOA-2-1-5G
+coche en el vado | DGT-CIR-91-2-5C
+furgoneta aparcada en el paso de cebra | DGT-CIR-94-2-A-5R
+aparcado en sitio de minusvalidos con la tarjeta de su abuela | TMR-19-3-e, DGT-CIR-94-2-A-5Q
+taxista que le cobra de mas a un turista | TX-31-l
+cabify parado esperando en la puerta de un hotel | VTC-12-d
+dron encima de la mascleta | DRO-45T-C1-CONC
+borracho corriendo delante del toro | BOU-99-15
+orinando en la calle
+tirar basura al suelo
+bici sin luces de noche | MOV-BIC-09
+no respeta el stop | DGT-CIR-145-2-A-5B
+estacionado en carga y descarga | DGT-CIR-91-2-5G, MOV-123-3
+mudanza en doble fila | MOV-123-4I
+exceso de velocidad | DGT-*
+patinete sin casco | MOV-VMP-05, DGT-CIR-118-3-5D
+casco de la bici | DGT-CIR-118-2-5A
+camion en zona prohibida | MOV-CAM-01
+acceso a ciutat vella sin autorizacion | MOV-APR-01
+pelea en mestalla | SC-36-1
+perro sin chip | ANI-42-3-mm, ANI-42-3-w, PPP-13-2b
+local sin hojas de reclamaciones | EP-50-3
+taxi sin taximetro | TX-31-n
+art. 36.6 | SC-36-6*
+36.16 | SC-36-16
+dron a mas de 120 metros | DRO-45T-C1-ALT
+moto atada a una farola | MOV-123-4E
+autocaravana con toldo | MOV-123-4B
+el conductor huye despues del accidente
+patinete de alquiler sin permiso | MOV-113-3
