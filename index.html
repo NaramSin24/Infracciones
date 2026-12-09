@@ -212,7 +212,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
       <div class="actions"><button class="btn full" id="tema2">Cambiar entre modo claro y oscuro</button></div>
       <h2>Sobre la app</h2>
       <p class="note">App no oficial de consulta. Los textos están redactados a partir de las normas oficiales enlazadas, pero ante cualquier duda manda el texto publicado en el BOE, el DOGV o el BOP. Datos revisados el <span id="fecha-act"></span>.</p>
-      <div class="actions"><button class="btn full" id="borrar">Borrar favoritos y recientes</button></div>
+      <div class="actions"><button class="btn full" id="borrar">Borrar favoritos</button></div>
     </section>
   </main>
 </div>
@@ -488,7 +488,7 @@ function pintaTemas() {
   const info = (MODULOS[fMod].info || []).map((x, n) =>
     `<button class="tema info" data-info="${n}"><b>${esc(x.titulo)}</b><span>${esc(x.sub || "Consulta")}</span></button>`).join("");
   const temas = gruposDe(fMod).map(g =>
-    `<button class="tema" data-gsel="${esc(g)}"><b>${esc(g)}</b><span>${items.filter(i => i.grupo === g).length} fichas</span></button>`).join("");
+    `<button class="tema" data-gsel="${esc(g)}"><b>${esc(g)}</b><span>${((n) => n + (n === 1 ? " ficha" : " fichas"))(items.filter(i => i.grupo === g).length)}</span></button>`).join("");
   $("#res-title").textContent = MODULOS[fMod].nombre;
   $("#res").innerHTML = `<div class="temas">${info}${items.length ? `<button class="tema todas" data-gsel="*"><b>Ver todas</b><span>${items.length} fichas</span></button>` : ""}${temas}</div>`;
 }
@@ -497,9 +497,7 @@ function pintaRapido(q) {
   let html = "";
   if (mostrarRapido) {
     const f = favs.map(id => INFRACCIONES.find(i => i.id === id)).filter(Boolean);
-    const r = recientes.map(id => INFRACCIONES.find(i => i.id === id)).filter(Boolean).filter(i => !favs.includes(i.id)).slice(0, 5);
     if (f.length) html += `<h2>★ Favoritas</h2><div class="list">${f.map(tarjeta).join("")}</div>`;
-    if (r.length) html += `<h2>Consultadas hace poco</h2><div class="list">${r.map(tarjeta).join("")}</div>`;
   }
   $("#quick").innerHTML = html;
 }
