@@ -4144,8 +4144,8 @@ GLOSARIO.push(
 // =====================================================================
 MODULOS.TRA.nombre = "Tráfico";
 MODULOS.SEC.nombre = "Seguridad ciudadana";
-MODULOS.ACU.nombre = "Contaminación acústica (Ordenanza València)";
-MODULOS.MOV.nombre = "Movilidad (Ordenanza València)";
+MODULOS.ACU.nombre = "Contaminación acústica"; MODULOS.ACU.sub = "(Ordenanza València)";
+MODULOS.MOV.nombre = "Movilidad"; MODULOS.MOV.sub = "(Ordenanza València)";
 MODULOS.EEP.nombre = "Establecimientos públicos";
 MODULOS.ANI.nombre = "PPP y animales";
 MODULOS.OCU.nombre = "Ocupación";
