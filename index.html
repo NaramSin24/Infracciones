@@ -68,6 +68,7 @@ h2{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6p
 .card .body{flex:1;min-width:0}
 .card .t{font-weight:600}
 .card .s{color:var(--muted);font-size:14px;margin-top:3px}
+.card .m{color:var(--acc);font-size:12px;margin-top:4px;line-height:1.35}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .b{font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:3px 8px;border-radius:6px;
   border:1px solid currentColor;text-transform:uppercase}
@@ -180,9 +181,9 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
     </div>
     <div id="search-wrap">
       <div class="search">
-        <input id="q" type="search" placeholder="Describe lo que ves: «patinete por la acera»" autocomplete="off" enterkeyhint="search">
+        <input id="q" type="search" placeholder="Palabras clave: bate, perro sin correa, art. 94" autocomplete="off" enterkeyhint="search">
       </div>
-      <p class="hint">Busca por situación, artículo o palabra. Admite dictado por voz del teclado.</p>
+      <p class="hint">Busca por palabras sueltas, artículo o materia. Tolera tildes, plurales y faltas pequeñas.</p>
       <div class="chips" id="f-mod"></div>
       <div class="chips" id="f-grupo"></div>
       <div class="chips" id="f-extra"></div>
@@ -238,6 +239,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 
 <script src="dgt.js"></script>
 <script src="datos.js"></script>
+<script src="claves.js"></script>
 <script>
 "use strict";
 // ---------- utilidades ----------
@@ -277,64 +279,158 @@ $("#tema").onclick = () => aplicarTema(document.documentElement.dataset.tema ===
 // ---------- vigencia ----------
 const estadoVig = i => (i.desde && i.desde > HOY) ? "pendiente" : (i.hasta && i.hasta < HOY) ? "derogada" : "vigente";
 
-// ---------- buscador por situación ----------
+// ---------- buscador por palabras (sin IA, sin conexión) ----------
+// 1) Quita tildes, mayúsculas y palabras vacías. 2) Reduce cada palabra a su raíz
+// (plurales, género, verbos). 3) Busca la raíz en un índice de título, palabras clave
+// y texto; si no está, prueba la palabra más parecida (faltas pequeñas).
+// 4) Puntúa, ordena y guarda en MOTIVOS por qué ha salido cada ficha.
+
+// Palabras que no aportan nada a la búsqueda
+const VACIAS = new Set(("a al algo alguien ante bajo cabe como con contra de del desde donde durante e el ella ellas ellos en entre era es esa ese eso esta este esto estan estaba esta " +
+  "ha han hace hacia hasta hay la las le les lo los mas me mi muy no nos o os otra otro para pero poco por porque que quien se ser si sin so sobre son su sus tal tambien te tiene tienen " +
+  "tras tu un una unas uno unos va van y ya yo art art. articulo apartado " +
+  "hombre hombres mujer mujeres persona personas senor senora chico chica tio tia individuo sujeto tipo alguno alguna " +
+  "calle via publica sitio lugar zona momento ahora mismo muy mucho mucha esta estaba lleva llevando yendo circulando circula va").split(/\s+/));
+
+// Sinónimos de la calle que no están en los textos: cada palabra suma estas alternativas
 const SINONIMOS = {
-  minusvalido:["discapacidad","movilidad reducida","pmr","minusvalido"], minusvalidos:["discapacidad","movilidad reducida","pmr"], pmr:["pmr","discapacidad","movilidad reducida"], tmr:["tarjeta","pmr","movilidad reducida"],
-  patinete:["vmp","patinete"], patin:["vmp","patinete","patines"], patines:["patines","monopatin"],
-  vmp:["vmp","patinete"], electrico:["vmp","patinete","electrico"], skate:["monopatin","skate"],
-  bici:["bici","bicicleta","ciclista"], bicicleta:["bici","bicicleta"], ciclista:["bici","ciclista"],
-  borracho:["alcohol"], bebido:["alcohol"], copas:["alcohol"], alcoholemia:["alcohol"],
-  porro:["drogas"], fumado:["drogas"], droga:["drogas"],
-  cascos:["auriculares","casco"], musica:["auriculares"], auricular:["auriculares"],
-  telefono:["movil"], whatsapp:["movil"], mensaje:["movil"],
-  nino:["menor","nino"], niño:["menor","nino"], crio:["menor"], chaval:["menor"], hijo:["menor"],
-  gorrilla:["gorrilla","aparcacoches"], aparcacoches:["gorrilla","aparcacoches"],
-  caravana:["caravana","autocaravana"], camper:["autocaravana"],
-  ora:["ora","zona azul"], azul:["zona azul","ora"], parquimetro:["ora","ticket"],
-  rojo:["rojo"], semaforo:["semaforo"], calle:["calle"], peatonal:["peatonal"],
-  dos:["dos personas","pasajero"], pasajero:["pasajero","dos personas"],
-  moto:["moto","motocicleta","ciclomotor"], camion:["camion"], furgo:["furgoneta"], furgoneta:["furgoneta"],
-  coche:["coche","vehiculo","automovil","turismo"], carro:["vehiculo"], conduciendo:["conducir"], conduce:["conducir"],
-  carnet:["carnet","permiso de conduc","autorizacion administrativa"], itv:["itv","inspeccion tecnica"], cinturon:["cinturon"],
-  aparcado:["aparcado","estacionar"], aparcar:["estacionar"], mal:[],
-  identifica:["identificarse","dni"], identificarse:["identificarse","dni"], identificar:["identificarse","dni"], no:[], se:[], le:[],
-  sin:[], por:[], la:[], el:[], los:[], las:[], de:[], del:[], en:[], un:[], una:[], con:[], que:[], y:[], o:[], a:[], al:[], se:[], esta:[], va:[], hay:[], lleva:[], circulando:[], circula:[], yendo:[]
+  minusvalido:"discapacidad pmr", minusvalidos:"discapacidad pmr", tmr:"tarjeta pmr",
+  patin:"patinete patines", skate:"monopatin", electrico:"vmp patinete",
+  bici:"bicicleta ciclista", bicicleta:"bici", ciclista:"bici",
+  borracho:"alcohol", bebido:"alcohol", ebrio:"alcohol", copas:"alcohol", alcoholemia:"alcohol",
+  porro:"drogas", fumado:"drogas", droga:"drogas", colocado:"drogas",
+  telefono:"movil", whatsapp:"movil", mensaje:"movil", cascos:"auriculares casco",
+  nino:"menor", crio:"menor", chaval:"menor", hijo:"menor", adolescente:"menor",
+  aparcacoches:"gorrilla", camper:"autocaravana", parquimetro:"ora ticket",
+  furgo:"furgoneta", coche:"vehiculo turismo", carro:"vehiculo", auto:"vehiculo",
+  conduciendo:"conducir", conduce:"conducir", carnet:"permiso",
+  aparcado:"estacionar", aparcar:"estacionar", aparca:"estacionar",
+  identifica:"identificarse dni", identificar:"identificarse dni",
+  pintada:"grafiti", graffiti:"grafiti", okupa:"usurpacion ocupacion", okupas:"usurpacion ocupacion",
+  pelea:"reyerta altercado desordenes", peleando:"reyerta altercado desordenes", reyerta:"pelea altercado",
+  mantero:"venta ambulante", vendedor:"venta vender", vendiendo:"venta vender", amenazando:"intimidar intimidatorio", amenaza:"intimidar intimidatorio", amenazar:"intimidar intimidatorio"
 };
-const indice = INFRACCIONES.map(i => ({
-  i,
-  tit: norm(i.tit),
-  claves: norm(i.claves),
-  arts: norm(i.infr + " " + i.sanc),
-  resto: norm([i.hechos, i.grupo, i.nota, ...(i.textos || [])].join(" "))
-}));
-function buscar(q) {
-  const toks = norm(q).split(/\s+/).filter(Boolean);
-  if (!toks.length) return null;
-  const grupos = toks.map(t => {
-    if (/\d/.test(t)) return [t];
-    const syn = SINONIMOS[t];
-    if (syn && !syn.length) return null;           // palabra vacía
-    return syn ? [t, ...syn.map(norm)] : [t];
-  }).filter(Boolean);
-  if (!grupos.length) return null;
-  const res = [];
-  for (const x of indice) {
-    let score = 0, hits = 0;
-    for (const g of grupos) {
-      let best = 0;
-      for (const w of g) {
-        const raiz = w.length > 4 && !/\d/.test(w) ? w.replace(/(es|s|a|o|e)$/, "") : w; // tolera plurales y género
-        const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
-        if (re.test(x.tit)) best = Math.max(best, 4); else if (re.test(x.claves)) best = Math.max(best, 3.5);
-        if (x.tit.includes(raiz) || (/\d/.test(raiz) && x.arts.includes(raiz))) best = Math.max(best, 3);
-        else if (x.claves.includes(raiz)) best = Math.max(best, 2.5);
-        else if (x.resto.includes(raiz)) best = Math.max(best, 1);
-      }
-      if (best) { hits++; score += best; }
-    }
-    if (hits) res.push({ i: x.i, score: score + (hits === grupos.length ? 5 : 0) });
+
+// Raíz de una palabra ya normalizada: «perros» → «perr», «amenazando» → «amenaz»
+const SUFIJOS = ["amientos","imientos","amiento","imiento","aciones","iciones","acion","icion","ciones","cion",
+  "ando","iendo","ados","adas","idos","idas","ado","ada","ido","ida","ar","er","ir"];
+function raiz(w) {
+  if (w.length < 4 || /\d/.test(w)) return w;
+  w = w.replace(/(ar|er|ir)(se|lo|la|le|los|las|les)$/, "$1");   // identificarse → identificar
+  for (const s of SUFIJOS) if (w.endsWith(s) && w.length - s.length >= 3) return w.slice(0, -s.length);
+  let r = w;
+  if (r.length > 5 && /[^aeiou]es$/.test(r)) r = r.slice(0, -2);
+  else if (r.length > 4 && r.endsWith("s")) r = r.slice(0, -1);
+  if (r.length > 4 && /[aeo]$/.test(r)) r = r.slice(0, -1);
+  return r;
+}
+const palabras = s => norm(s).split(/\s+/).map(w => w.replace(/^\.+|\.+$/g, "")).filter(Boolean);
+
+// Índice: raíz → (n.º de ficha → mejor campo). Campos: título 4, palabra clave 3, texto 1.5
+const CAMPO = { 4: "título", 3: "palabra clave", 1.5: "texto" };
+const POST = new Map(), SUPERF = new Map();
+const clavesExtra = i => [
+  typeof CLAVES_FICHA !== "undefined" ? CLAVES_FICHA[i.id] : "",
+  typeof CLAVES_MATERIA !== "undefined" && i.id.startsWith("DGT-") ?
+    (Object.entries(CLAVES_MATERIA).find(([k]) => norm(k).trim() === norm(i.grupo).trim()) || [])[1] : ""
+].filter(Boolean).join(" ");
+const indice = INFRACCIONES.map((i, n) => {
+  const campos = [[i.tit, 4], [i.claves + " " + clavesExtra(i), 3], [[i.hechos, i.grupo, i.nota, ...(i.textos || [])].join(" "), 1.5]];
+  for (const [txt, peso] of campos) for (const w of palabras(txt)) {
+    if (VACIAS.has(w) || w.length < 2) continue;
+    const r = raiz(w);
+    if (!POST.has(r)) POST.set(r, new Map());
+    const m = POST.get(r);
+    if ((m.get(n) || 0) < peso) m.set(n, peso);
+    if (!SUPERF.has(r) || peso > 1.5) SUPERF.set(r, w);   // forma legible de la raíz para explicar coincidencias
   }
-  return res.sort((a, b) => b.score - a.score).map(r => r.i);
+  return { i, arts: norm(i.infr + " " + i.sanc) };
+});
+const VOCAB = [...POST.keys()];
+
+// Distancia entre dos palabras (letras cambiadas, de más, de menos o intercambiadas), con tope
+function distancia(a, b, tope) {
+  if (Math.abs(a.length - b.length) > tope) return tope + 1;
+  let prev2 = null, prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let min = i;
+    for (let j = 1; j <= b.length; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur.push(v); if (v < min) min = v;
+    }
+    if (min > tope) return tope + 1;
+    prev2 = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+// Raíces del índice que corresponden a una raíz buscada: exacta, por prefijo o, si no hay ninguna, la más parecida
+function candidatas(r) {
+  const out = [];
+  if (POST.has(r)) out.push({ r, f: 1 });
+  else if (r.length >= 5) for (const v of VOCAB) if (v.startsWith(r)) out.push({ r: v, f: .85 });   // prefijo solo si no hay exacta
+  if (out.length || r.length < 5) return { out, corregida: false };
+  const tope = r.length >= 8 ? 2 : 1;
+  let mejor = tope + 1, cerca = [];
+  for (const v of VOCAB) {
+    if (Math.abs(v.length - r.length) > tope) continue;
+    const d = distancia(r, v, tope);
+    if (d < mejor) { mejor = d; cerca = [v]; } else if (d === mejor) cerca.push(v);
+  }
+  return { out: mejor <= tope ? cerca.map(v => ({ r: v, f: .7 })) : [], corregida: true };
+}
+
+// Motivo de cada ficha en la última búsqueda: id → [{q, w, campo, tipo}]
+let MOTIVOS = new Map();
+function buscar(q) {
+  MOTIVOS = new Map();
+  const toks = palabras(q).filter(t => !VACIAS.has(t));
+  if (!toks.length) return null;
+  const res = new Map();   // n.º de ficha → { score, hits, motivos }
+  for (const t of toks) {
+    const mejor = new Map();   // mejor coincidencia de esta palabra en cada ficha
+    // por ficha: la mejor coincidencia de la palabra, y cuántos de sus sentidos (palabra y sinónimos) coinciden
+    const anota = (n, puntos, motivo, alt = 0) => {
+      const a = mejor.get(n) || { puntos: 0, alts: new Set() };
+      if (puntos > a.puntos) { a.puntos = puntos; a.motivo = motivo; }
+      a.alts.add(alt); mejor.set(n, a);
+    };
+    if (/\d/.test(t)) {        // número: artículo o apartado
+      const re = new RegExp("(^|[^0-9a-z])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^0-9a-z])");
+      indice.forEach((x, n) => { if (re.test(x.arts)) anota(n, 3.5, { q: t, w: t, campo: "artículo", tipo: "" }); });
+    } else {
+      const alts = [{ r: raiz(t), tipo: "" }, ...(SINONIMOS[t] || "").split(" ").filter(Boolean).map(s => ({ r: raiz(s), w: s, tipo: "sinónimo" }))];
+      alts.forEach((alt, k) => {
+        const { out, corregida } = candidatas(alt.r);
+        for (const c of out) for (const [n, peso] of POST.get(c.r)) {
+          const f = c.f * (alt.tipo ? .8 : 1);
+          anota(n, peso * f, { q: t, w: alt.w || SUPERF.get(c.r), campo: CAMPO[peso], tipo: corregida ? "corregida" : alt.tipo }, k);
+        }
+      });
+    }
+    for (const [n, a] of mejor) {
+      const r = res.get(n) || { score: 0, hits: 0, motivos: [] };
+      r.score += a.puntos + .5 * Math.min(a.alts.size - 1, 2); r.hits++; r.motivos.push(a.motivo); res.set(n, r);
+    }
+  }
+  if (!res.size) return [];
+  // Extra si coinciden todas las palabras; luego se descartan las que se quedan muy por debajo
+  const lista = [...res].map(([n, r]) => ({ i: indice[n].i, ...r, score: r.score + (r.hits === toks.length && toks.length > 1 ? 5 : 0) }));
+  lista.sort((a, b) => b.score - a.score || b.hits - a.hits);
+  const maxHits = Math.max(...lista.map(r => r.hits)), top = lista[0].score;
+  const final = lista.filter(r => r.hits === maxHits || r.score >= top * .4);
+  for (const r of final) MOTIVOS.set(r.i.id, r.motivos);
+  return final.map(r => r.i);
+}
+// Texto «Coincide: …» de una ficha en la última búsqueda
+function motivoDe(id) {
+  const m = MOTIVOS.get(id);
+  if (!m) return "";
+  return "Coincide: " + m.map(x => {
+    const w = x.tipo && x.w && x.w !== x.q ? `${x.q} → ${x.w}` : x.q;
+    return `${w} (${x.tipo === "corregida" ? "corregida, " : x.tipo === "sinónimo" ? "sinónimo, " : ""}${x.campo})`;
+  }).join(" · ");
 }
 
 // ---------- filtros ----------
@@ -446,7 +542,7 @@ function badges(i) {
 function tarjeta(i) {
   const fav = favs.includes(i.id);
   return `<div class="card" data-id="${i.id}">
-    <div class="body">${badges(i)}<div class="t">${esc(i.tit)}</div><div class="s">${esc(i.mod === "TRA" ? i.infr : i.sanc)} · ${esc(i.importe.split(/\. |\(/)[0].trim())}${i.puntos ? ` · ${i.puntos} puntos` : ""}</div></div>
+    <div class="body">${badges(i)}<div class="t">${esc(i.tit)}</div><div class="s">${esc(i.mod === "TRA" ? i.infr : i.sanc)} · ${esc(i.importe.split(/\. |\(/)[0].trim())}${i.puntos ? ` · ${i.puntos} puntos` : ""}</div>${MOTIVOS.has(i.id) ? `<div class="m">${esc(motivoDe(i.id))}</div>` : ""}</div>
     <button class="star ${fav ? "on" : ""}" data-fav="${i.id}" aria-label="Favorito">${fav ? "★" : "☆"}</button>
   </div>`;
 }
@@ -473,7 +569,7 @@ function pintaLista() {
   $("#res-title").textContent = porBusqueda ? `Resultados (${lista.length})` : (fGrupo && fGrupo !== "*" ? fGrupo : MODULOS[fMod].nombre) + ` (${lista.length})`;
   let fichasInfo = ""; const infoHits = [];
   if (porBusqueda) {
-    const toks = norm(q).split(/\s+/).filter(w => w.length > 2);
+    const toks = palabras(q).filter(w => w.length > 2 && !VACIAS.has(w));
     for (const [k, m] of Object.entries(MODULOS)) (m.info || []).forEach((x, n) => {
       const txt = norm(x.titulo + " " + (x.sub || "") + " " + JSON.stringify(x.bloques));
       const r = w => w.length > 4 ? w.slice(0, -1) : w, tt = norm(x.titulo);
