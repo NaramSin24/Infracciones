@@ -2668,6 +2668,120 @@ GLOSARIO.push(
   ["Aforo", "Número máximo de personas autorizado. Figura en la licencia o en la DR y determina el capital mínimo del seguro."]
 );
 
+// =====================================================================
+//  MÓDULO OCUPACIÓN DE INMUEBLES — Código Penal y LECrim (textos consolidados BOE)
+//  Tipos: texto literal de los arts. 202, 203, 245, 255 y 172 CP.
+// =====================================================================
+NORMAS.CP = {
+  nombre: "Código Penal (LO 10/1995)",
+  ambito: "EST",
+  detalle: "Allanamiento de morada (art. 202), de domicilio de persona jurídica o local (art. 203), usurpación (art. 245), defraudación de fluidos (art. 255, modificado por la LO 1/2026) y coacciones (art. 172). La reforma antiokupación que se tramita en el Congreso (2026) no está aprobada.",
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"
+};
+NORMAS.LECRIM = {
+  nombre: "Ley de Enjuiciamiento Criminal",
+  ambito: "EST",
+  detalle: "Detención (arts. 490, 492 y 495), entrada y registro (arts. 545 a 554) y juicio rápido (art. 795). Desde el 03/04/2025 el allanamiento y la usurpación pueden ir por juicio rápido (LO 1/2025).",
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036"
+};
+FUENTES.CP = "Texto literal del Código Penal (BOE, texto consolidado)";
+MODULOS.OCU = { nombre: "Ocupación de inmuebles (Código Penal)", listo: true };
+(function () {
+const PROC = "Atestado al Juzgado de guardia. Puede tramitarse por juicio rápido (art. 795 LECrim) si hay detenido o persona citada ante el Juzgado de guardia y la instrucción es sencilla.";
+const DET_MG = "Delito menos grave. En flagrancia es obligado detener (arts. 490.2 y 492.1 LECrim) y se puede entrar en el lugar para hacerlo sin orden judicial, dando cuenta inmediata al juez (art. 553 LECrim).";
+const DET_L = "Delito leve: no se detiene, salvo que la persona no tenga domicilio conocido ni dé fianza bastante (art. 495 LECrim). Identificar y citar ante el Juzgado de guardia.";
+const ROWS = [
+{ id:"OCU-202-1", grupo:"Allanamiento de morada", tit:"Allanamiento de morada: entrar o quedarse en una vivienda ajena habitada",
+  hechos:"El particular que, sin habitar en ella, entrare en morada ajena o se mantuviere en la misma contra la voluntad de su morador.",
+  infr:"Art. 202.1 CP", sanc:"Art. 202.1 CP", grav:"DELITO MENOS GRAVE", importe:"Prisión de 6 meses a 2 años.",
+  resp:"Quien entra o se mantiene en la morada.", medidas:DET_MG, prot:"OCU_ENTRADA",
+  claves:"okupa okupas ocupacion ocupada allanamiento morada vivienda casa piso entrar segunda residencia vacaciones",
+  nota:"Morada es el lugar donde su titular desarrolla su vida privada, aunque sea de forma ocasional: también la segunda residencia, la vivienda de vacaciones, una caravana o una habitación de hotel mientras está ocupada (STC 10/2002; STS 852/2014). Cuenta que haya vida privada (enseres, intención de volver), no cuánto tiempo lleva fuera el titular.\nEl delito se sigue cometiendo mientras los ocupantes permanecen dentro." },
+{ id:"OCU-202-2", grupo:"Allanamiento de morada", tit:"Allanamiento de morada con violencia o intimidación",
+  hechos:"Si el hecho se ejecutare con violencia o intimidación la pena será de prisión de uno a cuatro años y multa de seis a doce meses.",
+  infr:"Art. 202.2 CP", sanc:"Art. 202.2 CP", grav:"DELITO MENOS GRAVE", importe:"Prisión de 1 a 4 años y multa de 6 a 12 meses.",
+  resp:"Quien entra o se mantiene en la morada.", medidas:DET_MG, prot:"OCU_ENTRADA",
+  claves:"okupa allanamiento morada violencia intimidacion amenazas fuerza vivienda" },
+{ id:"OCU-203-1", grupo:"Allanamiento de local o domicilio de empresa", tit:"Entrar en oficina, despacho, sede de empresa o local fuera de horario",
+  hechos:"El que entrare contra la voluntad de su titular en el domicilio de una persona jurídica pública o privada, despacho profesional u oficina, o en establecimiento mercantil o local abierto al público fuera de las horas de apertura.",
+  infr:"Art. 203.1 CP", sanc:"Art. 203.1 CP", grav:"DELITO MENOS GRAVE", importe:"Prisión de 6 meses a 1 año y multa de 6 a 10 meses.",
+  resp:"Quien entra contra la voluntad del titular.", medidas:DET_MG, prot:"OCUPACION",
+  claves:"local comercio tienda oficina despacho empresa entrar cerrado fuera de horario ocupacion" },
+{ id:"OCU-203-2", grupo:"Allanamiento de local o domicilio de empresa", tit:"Quedarse en oficina, despacho, sede de empresa o local fuera de horario",
+  hechos:"El que se mantuviere contra la voluntad de su titular, fuera de las horas de apertura, en el domicilio de una persona jurídica pública o privada, despacho profesional u oficina, o en establecimiento mercantil o local abierto al público.",
+  infr:"Art. 203.2 CP", sanc:"Art. 203.2 CP", grav:"DELITO LEVE", importe:"Multa de 1 a 3 meses.",
+  resp:"Quien se mantiene contra la voluntad del titular.", medidas:DET_L, prot:"OCUPACION",
+  claves:"local comercio tienda oficina quedarse permanecer cierre no quiere salir" },
+{ id:"OCU-203-3", grupo:"Allanamiento de local o domicilio de empresa", tit:"Entrar o quedarse con violencia en oficina, despacho, empresa o local",
+  hechos:"El que con violencia o intimidación entrare o se mantuviere contra la voluntad de su titular en el domicilio de una persona jurídica pública o privada, despacho profesional u oficina, o en establecimiento mercantil o local abierto al público.",
+  infr:"Art. 203.3 CP", sanc:"Art. 203.3 CP", grav:"DELITO MENOS GRAVE", importe:"Prisión de 6 meses a 3 años.",
+  resp:"Quien entra o se mantiene con violencia o intimidación.", medidas:DET_MG, prot:"OCUPACION",
+  claves:"local oficina empresa violencia intimidacion entrar" },
+{ id:"OCU-245-1", grupo:"Usurpación de inmuebles", tit:"Usurpación con violencia o intimidación",
+  hechos:"Al que con violencia o intimidación en las personas ocupare una cosa inmueble o usurpare un derecho real inmobiliario de pertenencia ajena.",
+  infr:"Art. 245.1 CP", sanc:"Art. 245.1 CP", grav:"DELITO MENOS GRAVE", importe:"Prisión de 1 a 2 años, según la utilidad obtenida y el daño causado, además de las penas por las violencias.",
+  resp:"Quien ocupa el inmueble.", medidas:DET_MG, prot:"OCUPACION",
+  claves:"okupa okupas usurpacion ocupacion violencia intimidacion inmueble vivienda vacia" },
+{ id:"OCU-245-2", grupo:"Usurpación de inmuebles", tit:"Usurpación pacífica de vivienda o inmueble vacío (no morada)",
+  hechos:"El que ocupare, sin autorización debida, un inmueble, vivienda o edificio ajenos que no constituyan morada, o se mantuviere en ellos contra la voluntad de su titular.",
+  infr:"Art. 245.2 CP", sanc:"Art. 245.2 CP", grav:"DELITO LEVE", importe:"Multa de 3 a 6 meses.",
+  resp:"Quien ocupa o se mantiene en el inmueble.", medidas:DET_L, prot:"OCUPACION",
+  claves:"okupa okupas okupada usurpacion ocupacion pacifica vivienda vacia piso banco edificio nave solar",
+  nota:"Delito leve por la pena (art. 13.4 CP).\nPara que sea delito, el Tribunal Supremo exige (STS 800/2014): ocupación con cierta vocación de permanencia, sin ningún título (si se le autorizó, aunque fuera temporalmente, es vía civil), voluntad contraria del titular (antes o después de ocupar) y que el ocupante sepa que el inmueble es ajeno.\nSi falta alguno de estos elementos: infracción leve del art. 37.7 LO 4/2015 (pestaña Seguridad ciudadana)." },
+{ id:"OCU-255", grupo:"Otros delitos frecuentes", tit:"Enganche ilegal a la luz, el agua o el gas (defraudación de fluidos)",
+  hechos:"El que cometiere defraudación utilizando energía eléctrica, gas, agua, telecomunicaciones u otro elemento, energía o fluido ajenos, valiéndose de mecanismos instalados para realizar la defraudación, alterando maliciosamente las indicaciones o aparatos contadores, o empleando cualesquiera otros medios clandestinos.",
+  infr:"Art. 255 CP", sanc:"Art. 255 CP", grav:"DELITO MENOS GRAVE / DELITO LEVE", importe:"Multa de 3 a 12 meses. Si lo defraudado no pasa de 400 €: multa de 1 a 3 meses. Para abastecer un cultivo o laboratorio de droga: prisión de 6 a 18 meses o multa de 12 a 24 meses (art. 255.3, LO 1/2026).",
+  resp:"Quien se beneficia del enganche o lo instala.", prot:"OCUPACION",
+  claves:"enganche enganchado luz electricidad agua gas contador pinchar fraude suministro marihuana cultivo",
+  nota:"Pedir a la compañía suministradora que compruebe la instalación y valore lo defraudado." },
+{ id:"OCU-172", grupo:"Otros delitos frecuentes", tit:"Coacciones para impedir el disfrute de la vivienda",
+  hechos:"El que, sin estar legítimamente autorizado, impidiere a otro con violencia hacer lo que la ley no prohíbe, o le compeliere a efectuar lo que no quiere, sea justo o injusto, cuando la coacción ejercida tuviera por objeto impedir el legítimo disfrute de la vivienda.",
+  infr:"Art. 172.1 CP (párrafo tercero)", sanc:"Art. 172.1 CP", grav:"DELITO MENOS GRAVE", importe:"Prisión de 6 meses a 3 años o multa de 12 a 24 meses, en su mitad superior.",
+  resp:"Quien coacciona (también puede ser el propietario o una empresa de desalojos).", medidas:DET_MG, prot:"OCUPACION",
+  claves:"coacciones desokupa empresa desalojo echar inquilino cambiar cerradura cortar luz agua propietario acoso inmobiliario",
+  nota:"Puede cometerlo el propietario que, en vez de acudir al juez, cambia la cerradura, corta los suministros o echa por la fuerza a quien vive en la vivienda, o la empresa que contrata para ello." }
+];
+  for (const r of ROWS) INFRACCIONES.push(Object.assign({ mod:"OCU", ambito:"EST", norma:"CP", fuente:"CP", proc:PROC, penal:true }, r));
+})();
+
+PROTOCOLOS.OCUPACION = [
+  "Lo primero: ¿es MORADA? Es decir, ¿vive alguien allí o desarrolla allí su vida privada, aunque sea una segunda residencia? Preguntar al requirente y a los vecinos, y buscar enseres, suministros o empadronamiento.",
+  "Si es morada y los ocupantes siguen dentro: allanamiento (art. 202 CP) flagrante. Es obligado detener y se puede entrar para hacerlo sin orden judicial (arts. 492 y 553 LECrim).",
+  "Si no es morada (vivienda vacía, de un banco, en venta): usurpación (art. 245 CP). Comprobar los requisitos de la ficha (permanencia, sin título, oposición del titular, sabe que es ajena).",
+  "Pedir al requirente la documentación de titularidad (escritura, nota simple, contrato de alquiler) y a los ocupantes cualquier título que aleguen (contrato, recibos). Describirlo en el atestado sin valorar si es válido: eso lo decide el juez.",
+  "Identificar a todos los ocupantes (art. 16 LO 4/2015). Si hay menores o personas vulnerables, comunicarlo a servicios sociales.",
+  "Usurpación sin violencia: no se detiene salvo que falte domicilio conocido y fianza (art. 495 LECrim). Atestado y citación ante el Juzgado de guardia para juicio rápido (art. 795 LECrim).",
+  "Fuera de flagrancia, sin consentimiento ni orden judicial no se entra: la vivienda puede ser también domicilio de quien vive en ella. Una entrada ilegal es delito (art. 534 CP) y anula las pruebas.",
+  "Valorar otros delitos: daños en puerta o cerradura (art. 263 CP), enganche a suministros (art. 255), amenazas o coacciones.",
+  "Si no es delito: denuncia por la infracción leve del art. 37.7 LO 4/2015 e informar al titular de la vía civil (desahucio por precario o recuperación de la posesión, art. 250.1 LEC).",
+  "No permitir desalojos por la fuerza por parte del propietario o de empresas: pueden ser coacciones (art. 172 CP)."
+];
+PROTOCOLOS.OCU_ENTRADA = [
+  "Confirmar que es morada: alguien vive o desarrolla allí su vida privada, aunque sea una segunda residencia (enseres, suministros, empadronamiento, vecinos).",
+  "Si los ocupantes siguen dentro, el allanamiento es flagrante: es obligado detener (art. 492 LECrim).",
+  "Solo se entra en un domicilio con consentimiento del titular, con resolución judicial o en flagrante delito (art. 18.2 CE). También para evitar daños inminentes y graves en catástrofe, ruina o casos de extrema urgencia (art. 15.2 LO 4/2015).",
+  "Consentimiento: de quien vive allí, libre, expreso y antes de entrar. Con varios moradores basta uno si los demás no se oponen. Si quien consiente está detenido, la jurisprudencia exige asistencia de abogado.",
+  "Flagrancia: el delito se está cometiendo o se acaba de cometer, el autor está allí con pruebas de su participación y la intervención es urgente.",
+  "Identificar a todos los ocupantes y, si hay menores o personas vulnerables, avisar a servicios sociales.",
+  "Tras entrar por flagrancia, dar cuenta inmediata al juez de los motivos, el resultado y las personas detenidas (art. 553 LECrim).",
+  "Si se entra por necesidad (art. 15.2 LO 4/2015), remitir el acta o atestado al juez sin dilación (art. 15.4)."
+];
+
+HORARIOS.push(
+  { tema:"Ocupación de inmuebles: plazos", items:[
+    ["Desalojo civil exprés (Ley 5/2018)", "Admitida la demanda, los ocupantes tienen 5 días para aportar un título. Si no lo hacen, el juez ordena la entrega inmediata de la vivienda (art. 441.1 bis LEC)."],
+    ["Juicio rápido (LO 1/2025)", "Allanamiento (art. 202) y usurpación (art. 245) pueden tramitarse por juicio rápido desde el 03/04/2025 (art. 795 LECrim)."]
+  ]}
+);
+
+GLOSARIO.push(
+  ["Morada / domicilio", "Lugar donde una persona desarrolla su vida privada, aunque sea de forma ocasional: vivienda habitual, segunda residencia, caravana o habitación de hotel ocupada. No lo es el vehículo como medio de transporte."],
+  ["Allanamiento / usurpación", "Allanamiento (art. 202 CP): la vivienda es morada de alguien, y se protege su intimidad. Usurpación (art. 245 CP): inmueble que no es morada de nadie, y se protege la propiedad."],
+  ["Delito flagrante", "Se está cometiendo o se acaba de cometer y el autor es sorprendido en el acto, o perseguido o hallado justo después con efectos o vestigios del delito (art. 795.1.1.ª LECrim)."],
+  ["Juicio rápido", "Procedimiento del art. 795 LECrim para delitos con atestado y persona detenida o citada ante el Juzgado de guardia. Incluye allanamiento y usurpación desde abril de 2025."],
+  ["Desahucio por precario", "Vía civil para recuperar una vivienda ocupada sin título ni renta (art. 250.1.2.º LEC). La Ley 5/2018 añadió una vía rápida para personas físicas, entidades sin ánimo de lucro y vivienda social (art. 250.1.4.º LEC)."]
+);
+
 // Ordenar los módulos: primero los que ya están listos
 (function () {
   const e = Object.entries(MODULOS).sort((a, b) => (b[1].listo ? 1 : 0) - (a[1].listo ? 1 : 0));

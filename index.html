@@ -71,7 +71,7 @@ h2{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6p
   border:1px solid currentColor;text-transform:uppercase}
 .b.LEVE{color:var(--leve)} .b.GRAVE{color:var(--grave)} .b.MUY{color:var(--mgrave)}
 .b.MUN{color:var(--mun)} .b.AUT{color:var(--aut)} .b.EST{color:var(--est)}
-.b.N{color:var(--muted)} .b.PEND{color:var(--grave);border-style:dashed}
+.b.DEL{color:#fff;background:var(--mgrave);border-color:var(--mgrave)} .b.N{color:var(--muted)} .b.PEND{color:var(--grave);border-style:dashed}
 .star{font-size:22px;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 2px}
 .star.on{color:#f6c744}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
@@ -304,7 +304,7 @@ function pintaChips() {
   $("#f-grupo").innerHTML = `<select id="sel-grupo" class="sel"><option value="">Todos los temas (${INFRACCIONES.filter(i => i.mod === fMod).length})</option>` +
     grupos.map(g => `<option value="${esc(g)}" ${fGrupo === g ? "selected" : ""}>${esc(g)}</option>`).join("") + `</select>`;
   $("#sel-grupo").onchange = e => { fGrupo = e.target.value; pintaLista(); };
-  const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"]];
+  const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
   $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
 }
 document.addEventListener("click", e => {
@@ -322,6 +322,7 @@ document.addEventListener("click", e => {
 function pasaFiltros(i) {
   if (fExtra === "FAV" && !favs.includes(i.id)) return false;
   if (["MUN","AUT","EST"].includes(fExtra) && i.ambito !== fExtra) return false;
+  if (fExtra === "DELITO" && !i.penal) return false;
   if (["LEVE","GRAVE","MUY GRAVE"].includes(fExtra) && !i.grav.split(" / ").includes(fExtra)) return false;
   return true;
 }
@@ -329,7 +330,7 @@ function pasaFiltros(i) {
 // ---------- tarjetas ----------
 function badgeGrav(g) {
   return g.split(" / ").map(x => {
-    const cls = x === "LEVE" ? "LEVE" : x === "GRAVE" ? "GRAVE" : x === "MUY GRAVE" ? "MUY" : "N";
+    const cls = x.startsWith("DELITO") ? "DEL" : x === "LEVE" ? "LEVE" : x === "GRAVE" ? "GRAVE" : x === "MUY GRAVE" ? "MUY" : "N";
     return `<span class="b ${cls}">${esc(x === "—" ? "Sin calificar" : x)}</span>`;
   }).join("");
 }
@@ -383,11 +384,11 @@ function textoFicha(i) {
   return [
     i.tit.toUpperCase(),
     `Ámbito: ${AMB[i.ambito]} · ${NORMAS[i.norma].nombre}`,
-    `Hecho denunciado: ${i.hechos}`,
-    `Precepto infringido: ${i.infr}`,
-    `Precepto sancionador: ${i.sanc}`,
+    `${i.penal ? "Tipo penal" : "Hecho denunciado"}: ${i.hechos}`,
+    i.penal ? `Artículo: ${i.infr}` : `Precepto infringido: ${i.infr}`,
+    i.penal ? "" : `Precepto sancionador: ${i.sanc}`,
     `Calificación: ${i.grav}`,
-    `Sanción: ${i.importe}` + (i.puntos ? ` · ${i.puntos} puntos` : ""),
+    `${i.penal ? "Pena" : "Sanción"}: ${i.importe}` + (i.puntos ? ` · ${i.puntos} puntos` : ""),
     i.medidas ? `Medidas: ${i.medidas}` : "",
     i.nota ? `Nota: ${i.nota}` : ""
   ].filter(Boolean).join("\n");
@@ -404,20 +405,20 @@ function abrir(id, sinRecientes) {
       ${badges(i)}
       <h3>${esc(i.tit)}</h3>
       ${v === "pendiente" ? `<div class="box note" style="border-color:var(--grave)"><b>Aún no en vigor.</b> Aplicable desde el ${fmtFecha(i.desde)}. La app la mostrará como vigente automáticamente a partir de esa fecha.</div>` : ""}
-      <div class="box hechos"><div class="lbl">Hecho denunciado</div>${esc(i.hechos)}<div style="color:var(--muted);font-size:12.5px;margin-top:8px">Texto: ${esc(FUENTES[i.fuente || "PROPIA"])}</div></div>
-      <div class="grid2">
+      <div class="box hechos"><div class="lbl">${i.penal ? "Tipo penal (texto del Código)" : "Hecho denunciado"}</div>${esc(i.hechos)}<div style="color:var(--muted);font-size:12.5px;margin-top:8px">Texto: ${esc(FUENTES[i.fuente || "PROPIA"])}</div></div>
+      ${i.penal ? `<div class="box"><div class="lbl">Artículo</div>${esc(i.infr)}</div>` : `<div class="grid2">
         <div class="box"><div class="lbl">Precepto infringido</div>${esc(i.infr)}</div>
         <div class="box"><div class="lbl">Precepto sancionador</div>${esc(i.sanc)}</div>
-      </div>
-      <div class="box"><div class="lbl">Sanción</div><b>${esc(i.importe)}</b>${i.puntos ? `<div style="margin-top:4px">Detracción de <b>${i.puntos} puntos</b></div>` : ""}${i.resp ? `<div style="color:var(--muted);font-size:14px;margin-top:4px">Responsable: ${esc(i.resp)}</div>` : ""}</div>
-      ${i.medidas ? `<div class="box"><div class="lbl">Medidas provisionales</div>${esc(i.medidas)}</div>` : ""}
+      </div>`}
+      <div class="box"><div class="lbl">${i.penal ? "Pena" : "Sanción"}</div><b>${esc(i.importe)}</b>${i.puntos ? `<div style="margin-top:4px">Detracción de <b>${i.puntos} puntos</b></div>` : ""}${i.resp ? `<div style="color:var(--muted);font-size:14px;margin-top:4px">Responsable: ${esc(i.resp)}</div>` : ""}</div>
+      ${i.medidas ? `<div class="box"><div class="lbl">${i.penal ? "Detención y procedimiento" : "Medidas provisionales"}</div>${esc(i.medidas)}</div>` : ""}
       ${i.nota ? `<div class="box"><div class="lbl">A tener en cuenta</div><div class="pre">${esc(i.nota)}</div></div>` : ""}
       ${prot.length ? `<div class="box"><div class="lbl">Protocolo de actuación (orientativo)</div><ol class="steps">${prot.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>` : ""}
       <div class="box"><div class="lbl">Norma · ${AMB[n.ambito]}</div>${esc(n.nombre)}<div class="s" style="color:var(--muted);font-size:14px;margin-top:4px">${esc(n.detalle)}</div>
         <div style="margin-top:6px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver texto oficial ↗</a></div>
         <div style="color:var(--muted);font-size:13px;margin-top:6px">Tramitación: ${esc(i.proc)}</div></div>
       <div class="actions">
-        <button class="btn pri full" data-gen="${i.id}">Texto para la denuncia</button>
+        ${i.penal ? `<p class="hint" style="width:100%;margin:0 0 6px">Es un delito: se instruye atestado o diligencias, no boletín de denuncia.</p>` : `<button class="btn pri full" data-gen="${i.id}">Texto para la denuncia</button>`}
         <button class="btn" data-copia="${i.id}">Copiar ficha</button>
         <button class="btn" data-comparte="${i.id}">Compartir</button>
       </div>
