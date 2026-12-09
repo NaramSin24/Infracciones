@@ -3768,13 +3768,14 @@ const ROWS = [
 "hechos": "Si las lesiones producidas no requiriesen tratamiento veterinario o se hubiere maltratado gravemente al animal sin causarle lesiones.",
 "infr": "Art. 340 bis.4 CP",
 "sanc": "Art. 340 bis.4 CP",
-"grav": "DELITO",
+"grav": "DELITO LEVE",
 "importe": "Multa de 1 a 2 meses o trabajos en beneficio de la comunidad de 1 a 30 días, e inhabilitación especial de 3 meses a 1 año.",
 "resp": "Autor del hecho.",
 "prot": "MALTRATO",
 "claves": "maltrato animal delito maltrato grave sin lesiones patada golpe",
-"nota": "Tipo de menor gravedad: comprobar con la guardia si se tramita como delito leve."
-},
+"nota": "Delito leve: todas sus penas son leves según el art. 33.4 CP (multa de hasta 3 meses, trabajos en beneficio de la comunidad de 1 a 30 días e inhabilitación para animales de 3 meses a 1 año)."
+,
+"medidas": "Delito leve: no se detiene, salvo que la persona no tenga domicilio conocido ni dé fianza bastante (art. 495 LECrim). Identificar, citar ante el juzgado y, si hay urgencia, decomisar el animal (art. 46.2 Ley 2/2023)."},
 {
 "id": "CP-340TER",
 "mod": "ANI",
@@ -3788,13 +3789,14 @@ const ROWS = [
 "hechos": "Quien abandone a un animal vertebrado que se encuentre bajo su responsabilidad en condiciones en que pueda peligrar su vida o integridad.",
 "infr": "Art. 340 ter CP",
 "sanc": "Art. 340 ter CP",
-"grav": "DELITO",
+"grav": "DELITO MENOS GRAVE",
 "importe": "Multa de 1 a 6 meses o trabajos en beneficio de la comunidad de 31 a 90 días, e inhabilitación especial de 1 a 3 años.",
 "resp": "Autor del hecho.",
 "prot": "MALTRATO",
 "claves": "maltrato animal delito abandono abandonar carretera atado contenedor",
-"nota": "Sustituye al antiguo art. 337 bis CP. Si el abandono no pone en peligro su vida o integridad: infracción administrativa (art. 42.3 e Ley 2/2023 o art. 13.1 a Ley 50/1999)."
-}
+"nota": "Delito menos grave: la pena alternativa de trabajos en beneficio de la comunidad de 31 a 90 días es menos grave (art. 33.3 l CP) y la inhabilitación de 1 a 3 años supera la leve (máximo 1 año, art. 33.4 c). Con penas alternativas se califica por la más grave.\nSustituye al antiguo art. 337 bis CP. Si el abandono no pone en peligro su vida o integridad: infracción administrativa (art. 42.3 e Ley 2/2023 o art. 13.1 a Ley 50/1999)."
+,
+"medidas": "Delito menos grave: en flagrancia, detención (arts. 490 y 492 LECrim). Poner a salvo al animal (decomiso, art. 46.2 Ley 2/2023)."}
 ];
 const PROC50 = "Sanciona el Ayuntamiento (art. 13.7 Ley 50/1999 y art. 10 Decreto 145/2000). Si puede ser delito, se puede incautar el animal hasta que decida el juez, con traslado inmediato al juzgado (art. 13.10).";
 const PROC23 = "Sanciona el Ayuntamiento donde se cometen los hechos (art. 51.1 Ley 2/2023). Si los hechos pueden ser delito, se pasan al juzgado o a la fiscalía y se suspende el expediente (art. 49.5).";
