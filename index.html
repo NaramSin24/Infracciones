@@ -118,6 +118,12 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--panel2
 .ht{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
 .ht h4{margin:0;padding:11px 14px;background:var(--panel2);font-size:16px}
 .row{padding:10px 14px;border-top:1px solid var(--line)}
+.cfg{display:flex;align-items:center;gap:6px}
+.cfg .nm{flex:1;font-weight:600;color:var(--txt)}
+.cfg.off .nm{opacity:.45;text-decoration:line-through}
+.cfg button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;min-width:40px;height:36px;font:inherit;font-size:15px;cursor:pointer}
+.cfg button:disabled{opacity:.3}
+.cfg button.vis{min-width:78px;font-size:13px}
 .row b{display:block}
 .row span{color:var(--muted);font-size:15px}
 /* Navegación inferior */
@@ -188,10 +194,11 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
     </section>
 
     <section id="v-normas" class="hidden">
+      <h2>Mis secciones</h2>
+      <p class="hint" style="margin:0 2px 8px">Cambia el orden u oculta las secciones que no uses. Se guarda solo en este móvil.</p>
+      <div id="modulos"></div>
       <h2>Normas incluidas</h2>
       <div id="normas"></div>
-      <h2>Módulos</h2>
-      <div id="modulos"></div>
       <h2>Sobre la app</h2>
       <p class="note">App no oficial de consulta. Los textos están redactados a partir de las normas oficiales enlazadas, pero ante cualquier duda manda el texto publicado en el BOE, el DOGV o el BOP. Datos revisados el <span id="fecha-act"></span>.</p>
       <div class="actions"><button class="btn full" id="borrar">Borrar favoritos y recientes</button></div>
@@ -310,10 +317,15 @@ function buscar(q) {
 }
 
 // ---------- filtros ----------
-let fMod = Object.keys(MODULOS)[0], fGrupo = "", fExtra = "";
+const BASE_MODS = Object.keys(MODULOS);
+let ordenUser = store.get("orden", []), ocultas = store.get("ocultas", []);
+function ordenMods() { return [...ordenUser.filter(k => MODULOS[k]), ...BASE_MODS.filter(k => !ordenUser.includes(k))]; }
+function modsVisibles() { const v = ordenMods().filter(k => !ocultas.includes(k)); return v.length ? v : ordenMods(); }
+let fMod = modsVisibles()[0], fGrupo = "", fExtra = "";
 function pintaChips() {
-  $("#f-mod").innerHTML = Object.entries(MODULOS).map(([k, m]) =>
-    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("");
+  if (!modsVisibles().includes(fMod)) { fMod = modsVisibles()[0]; fGrupo = ""; }
+  $("#f-mod").innerHTML = modsVisibles().map(k => [k, MODULOS[k]]).map(([k, m]) =>
+    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("") + `<button class="chip" data-cfg="1" aria-label="Ordenar secciones">⚙ Ordenar</button>`;
   $("#f-grupo").innerHTML = "";
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
   $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
@@ -532,11 +544,38 @@ function pintaGlosario() {
 }
 $("#gq").addEventListener("input", pintaGlosario);
 $("#normas").innerHTML = `<div class="ht">${Object.values(NORMAS).map(n => `<div class="row"><b><span class="b ${n.ambito}" style="margin-right:6px">${AMB[n.ambito]}</span>${esc(n.nombre)}</b><span>${esc(n.detalle)} <a href="${esc(n.url)}" target="_blank" rel="noopener">Texto ↗</a></span></div>`).join("")}</div>`;
-$("#modulos").innerHTML = `<div class="ht">${Object.values(MODULOS).map(m => `<div class="row"><b>${esc(m.nombre)}</b><span>${m.listo ? "Disponible" : "En preparación"}</span></div>`).join("")}</div>`;
+function pintaConfig() {
+  const o = ordenMods();
+  $("#modulos").innerHTML = `<div class="ht">${o.map((k, n) => { const off = ocultas.includes(k);
+    return `<div class="row cfg ${off ? "off" : ""}"><span class="nm">${esc(MODULOS[k].nombre)}</span>
+      <button data-mv="${k}" data-d="-1" ${n === 0 ? "disabled" : ""} aria-label="Subir">▲</button>
+      <button data-mv="${k}" data-d="1" ${n === o.length - 1 ? "disabled" : ""} aria-label="Bajar">▼</button>
+      <button class="vis" data-vis="${k}">${off ? "Mostrar" : "Ocultar"}</button></div>`; }).join("")}</div>
+    <div class="actions"><button class="btn full" id="restablecer">Restablecer orden original</button></div>`;
+}
+document.addEventListener("click", e => {
+  const mv = e.target.closest("[data-mv]");
+  if (mv) { const o = ordenMods(), i = o.indexOf(mv.dataset.mv), j = i + (+mv.dataset.d);
+    if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; ordenUser = o; store.set("orden", o);
+    pintaConfig(); pintaChips(); pintaLista(); return; }
+  const vis = e.target.closest("[data-vis]");
+  if (vis) { const k = vis.dataset.vis;
+    if (ocultas.includes(k)) ocultas = ocultas.filter(x => x !== k);
+    else { if (modsVisibles().length <= 1) { toast("Tiene que quedar al menos una sección"); return; } ocultas = [...ocultas, k]; }
+    store.set("ocultas", ocultas); pintaConfig(); pintaChips(); pintaLista(); return; }
+  if (e.target.closest("#restablecer")) { ordenUser = []; ocultas = []; store.set("orden", []); store.set("ocultas", []);
+    pintaConfig(); pintaChips(); pintaLista(); toast("Orden original restablecido"); }
+});
+pintaConfig();
 $("#fecha-act").textContent = fmtFecha(ACTUALIZADO);
 $("#borrar").onclick = () => { favs = []; recientes = []; store.set("favs", favs); store.set("recientes", recientes); pintaLista(); toast("Borrado"); };
 
 // ---------- pestañas ----------
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-cfg]")) return;
+  document.querySelector('nav.tabs button[data-v="normas"]').click();
+  setTimeout(() => $("#modulos").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+});
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
   ["buscar","horarios","glosario","normas"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
