@@ -4188,9 +4188,78 @@ MODULOS.ANI.info = [{
   ]
 }];
 
+// =====================================================================
+//  GUÍA PROCESAL (sin infracciones: fichas de consulta). Fuente: LECrim, LO 6/1984 y Ley 4/2015 (BOE).
+// =====================================================================
+NORMAS.LECRIM.detalle = "Denuncia (arts. 259-269), atestado (arts. 284 y 292-297), detención y derechos del detenido (arts. 490-496 y 520), entrada y registro (arts. 545-554), juicio rápido (arts. 795-803) y juicio por delito leve (arts. 962-966). Desde el 03/04/2025 el allanamiento y la usurpación pueden ir por juicio rápido (LO 1/2025).";
+NORMAS.HC = { nombre: "Ley Orgánica 6/1984, reguladora del procedimiento de «Habeas Corpus»", ambito: "EST",
+  detalle: "Permite a cualquier persona detenida ilegalmente ser llevada de inmediato ante el juez. Resolución en 24 horas.", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1984-11620" };
+NORMAS.EVD = { nombre: "Ley 4/2015, del Estatuto de la víctima del delito", ambito: "EST",
+  detalle: "Derechos de toda víctima desde el primer contacto con las autoridades: entender y ser entendida, información, protección y participación en el proceso.", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-4606" };
+MODULOS.PRO = { nombre: "Guía procesal", listo: true, info: [
+ { titulo: "Detención y derechos del detenido", sub: "Art. 520 LECrim", bloques: [
+   { t: "Plazos", l: ["Solo el tiempo estrictamente necesario para averiguar los hechos; como máximo 72 horas hasta la libertad o la puesta a disposición judicial (art. 520.1).",
+      "En el atestado: lugar y hora de la detención y de la puesta a disposición judicial o en libertad.",
+      "Delito leve: no se detiene, salvo que la persona no tenga domicilio conocido ni dé fianza bastante (art. 495)."] },
+   { t: "Información de derechos (art. 520.2)", p: "Por escrito, de inmediato, en lenguaje sencillo y en una lengua que comprenda: hechos que se le atribuyen, motivos de la detención y estos derechos:",
+     l: ["Guardar silencio, no contestar a alguna pregunta o declarar solo ante el juez.", "No declarar contra sí mismo ni confesarse culpable.",
+         "Designar abogado y ser asistido sin demora (si no lo designa, de oficio).", "Acceder a lo esencial de las actuaciones para impugnar la detención.",
+         "Que se comunique a un familiar o persona que elija la detención y el lugar de custodia (extranjeros: también al consulado).",
+         "Llamar por teléfono a un tercero, en presencia de un agente.", "Visita y comunicación con las autoridades consulares.",
+         "Intérprete gratuito (extranjeros, personas sordas o con dificultades del lenguaje).", "Reconocimiento por el médico forense.", "Solicitar asistencia jurídica gratuita."],
+     n: "También se le informa del plazo máximo de detención y de cómo impugnarla (habeas corpus). Puede conservar la hoja de derechos todo el tiempo de la detención." },
+   { t: "Abogado (art. 520.5 a 520.8)", l: ["Ningún agente puede recomendarle un abogado concreto.", "Se comunica de inmediato al Colegio de Abogados. El abogado debe llegar en un máximo de 3 horas desde el encargo.",
+      "Puede entrevistarse en privado con el detenido antes de la declaración.", "Solo se puede renunciar al abogado si la detención es exclusivamente por delitos contra la seguridad del tráfico; la renuncia se puede revocar."] },
+   { t: "Casos especiales", l: ["Menores: a disposición de la Sección de Menores de la Fiscalía y aviso a padres o tutores (art. 520.4).",
+      "Personas con capacidad modificada judicialmente: información a su tutor o guardador y al Ministerio Fiscal.", "Extranjeros: comunicación al cónsul (art. 520.3)."] } ] },
+ { titulo: "Habeas corpus", sub: "LO 6/1984", bloques: [
+   { p: "Procedimiento para que una persona detenida ilegalmente sea llevada de inmediato ante el juez: detención sin causa legal o sin formalidades, por más tiempo del permitido o sin respetar sus derechos (art. 1)." },
+   { t: "Quién puede pedirlo (art. 3)", l: ["La persona detenida, su cónyuge o pareja, descendientes, ascendientes o hermanos, y los representantes legales de menores.", "Su abogado.", "El Ministerio Fiscal y el Defensor del Pueblo.", "El juez, de oficio."] },
+   { t: "Qué hacer si lo pide un detenido", l: ["Comunicarlo de inmediato al juez de guardia, sin valorar si procede o no (art. 5). No hacerlo puede acarrear responsabilidad penal y disciplinaria.",
+      "La petición puede ser por escrito o de palabra y no necesita abogado (art. 4).", "Si el juez lo admite, hay que presentar al detenido ante él sin demora (art. 7). El juez resuelve en 24 horas."] } ] },
+ { titulo: "Atestado", sub: "Arts. 284 y 292-297 LECrim", bloques: [
+   { t: "Contenido (art. 292)", l: ["Los hechos averiguados, con la mayor exactitud.", "Las declaraciones e informes recibidos.", "Todas las circunstancias observadas que puedan ser prueba o indicio del delito.", "Informe de detenciones anteriores y requisitorias que consten en las bases de datos."] },
+   { t: "Formalidades", l: ["Lo firma quien lo extiende; los testigos, peritos y presentes firman su parte o se hace constar por qué no (art. 293).",
+      "No pueden pasar más de 24 horas sin dar conocimiento al juez o al fiscal de las diligencias practicadas (art. 295)."] },
+   { t: "Autor desconocido (art. 284.2)", p: "El atestado se conserva a disposición del fiscal y del juez, sin enviarlo, salvo que:",
+     l: ["Sean delitos contra la vida, la integridad física, la libertad o indemnidad sexuales, o relacionados con la corrupción.", "Se practique alguna diligencia pasadas 72 horas y tenga resultado.", "El fiscal o el juez pidan que se remita."],
+     n: "Hay que informar al denunciante de que, si en 72 horas no se identifica al autor, no se remitirá al juzgado, aunque puede volver a denunciar ante la fiscalía o el juzgado." },
+   { t: "Valor (art. 297)", p: "El atestado vale como denuncia. Las declaraciones firmadas de los agentes valen como testificales sobre hechos de conocimiento propio. Para que sirva de prueba hay que ratificarlo en el juicio, salvo los datos objetivos (planos, fotografías) y las pruebas técnicas como la alcoholemia." } ] },
+ { titulo: "Juicio rápido", sub: "Arts. 795-796 LECrim", bloques: [
+   { t: "Requisitos (art. 795.1)", l: ["Delito con prisión de hasta 5 años u otras penas de hasta 10 años.", "Atestado policial con la persona detenida y puesta a disposición del juzgado de guardia, o citada ante él.",
+      "Y además: delito flagrante, o uno de estos delitos (violencia contra la pareja o familiares del art. 173.2 CP, hurto, robo, hurto y robo de uso de vehículos, seguridad vial, daños del art. 263, tráfico de drogas de menor gravedad del art. 368, propiedad intelectual flagrante, allanamiento de morada y usurpación), o un hecho de instrucción sencilla."] },
+   { t: "Diligencias de la policía (art. 796.1)", l: ["Pedir el parte de asistencia médica del ofendido.", "Informar al denunciado de su derecho a comparecer con abogado (si no lo elige, se pide uno de oficio).",
+      "Citar al denunciado no detenido ante el juzgado de guardia, con apercibimiento de las consecuencias de no ir.", "Citar a los testigos (los agentes que constan en el atestado no hace falta citarlos).",
+      "Citar a la aseguradora o responsable civil si se conoce.", "Remitir al laboratorio las sustancias intervenidas.", "Alcoholemia y drogas según la normativa de seguridad vial.", "Pedir perito si un objeto no se puede llevar al juzgado para tasarlo."] },
+   { t: "Citaciones", l: ["Día y hora coordinados con el juzgado de guardia (art. 796.2). Si es urgente, por cualquier medio, incluso verbal, dejando constancia (art. 796.3).",
+      "Si el autor no está detenido pero se le puede identificar pronto, el atestado se envía en cuanto se le detenga o cite y, como máximo, en 5 días (art. 796.4)."] } ] },
+ { titulo: "Juicio por delito leve", sub: "Arts. 962-966 LECrim", bloques: [
+   { t: "Lesiones o maltrato de obra, hurto flagrante, amenazas, coacciones o injurias leves (art. 962)", l: ["Citar de inmediato ante el juzgado de guardia a ofendido, denunciante, denunciado y testigos, en la hora coordinada con el juzgado.",
+      "Advertirles de que el juicio puede celebrarse en ese momento aunque no vayan y de que deben llevar sus pruebas.", "Pedirles correo electrónico y teléfono para las notificaciones.",
+      "Al denunciado: informarle por escrito de los hechos y de su derecho a ir con abogado.", "Entregar el atestado al juzgado de guardia con las citaciones hechas."] },
+   { t: "Otros delitos leves (art. 964)", p: "Atestado inmediato y envío sin demora al juzgado de guardia (salvo autor desconocido, art. 284.2), con el ofrecimiento de acciones al perjudicado y sus datos de contacto." },
+   { t: "Recuerda", l: ["No hay detención por delito leve, salvo sin domicilio conocido ni fianza (art. 495).", "El juez puede archivar si es de muy escasa gravedad y no hay interés público; en los patrimoniales, si se reparó el daño y no hay denuncia (art. 963).",
+      "Si no se celebra en la guardia, se señala en un máximo de 7 días (art. 965)."] } ] },
+ { titulo: "Denuncia", sub: "Arts. 259-269 y 297 LECrim", bloques: [
+   { l: ["Quien presencia un delito público debe denunciarlo de inmediato (art. 259).", "Quien conoce un delito por su cargo u oficio también está obligado (art. 262); en los empleados públicos, la omisión se comunica además a su superior.",
+      "No están obligados: menores sin juicio suficiente o quien no goza de pleno uso de razón (art. 260), el cónyuge o pareja y los parientes cercanos del autor (art. 261), y abogados o religiosos por lo que conocen en su ejercicio (art. 263). Los familiares sí deben denunciar los delitos graves contra la vida, lesiones graves, maltrato habitual, delitos sexuales o trata cuando la víctima es menor o persona con discapacidad necesitada de especial protección (art. 261).",
+      "El denunciante no tiene que probar los hechos ni querellarse (art. 264).", "La denuncia puede ser verbal o escrita y debe identificar al denunciante y narrar el hecho con detalle; si se conocen, también a los autores y testigos (art. 265).", "El atestado policial tiene valor de denuncia (art. 297)."] } ] },
+ { titulo: "El policía como testigo", sub: "Arts. 410, 420 y 437 LECrim", bloques: [
+   { l: ["Obligación de comparecer y declarar lo que se sepa cuando se cita en forma (art. 410).",
+      "No ir sin causa o negarse a declarar: multa de 200 a 5.000 €; si persiste, conducción ante el juez y delito de obstrucción a la justicia o desobediencia grave (art. 420).",
+      "Obligación de decir la verdad: faltar a ella es falso testimonio (art. 458 CP).",
+      "No se puede leer la declaración, pero sí consultar algún apunte con datos difíciles de recordar (art. 437).",
+      "La declaración por videoconferencia la acuerda el juez; el testigo no puede pedirla (art. 325)."] },
+   { t: "Consejos prácticos (curso de referencia)", l: ["Si no puedes ir, avisa al juzgado con antelación y aporta justificante.", "No repases el atestado en la puerta de la sala; si no recuerdas un dato, dilo.", "Cuida la imagen y evita efusividades en los pasillos: la víctima o el acusado pueden estar cerca."] } ] },
+ { titulo: "Derechos de la víctima", sub: "Ley 4/2015, Estatuto de la víctima", bloques: [
+   { l: ["Derecho a entender y ser entendida: lenguaje claro y acompañamiento de una persona de su elección desde el primer contacto (art. 4).",
+      "Información desde el primer contacto: asistencia y apoyo, cómo denunciar, asistencia jurídica, protección, indemnización, intérprete, y notificación de resoluciones si da un correo o dirección (art. 5).",
+      "Si denuncia, se le entrega copia de la denuncia (art. 6).", "Puede ejercer la acción penal y civil.", "Derecho a protección de su vida, integridad, libertad, intimidad y dignidad, sobre todo al declarar."] } ] }
+] };
+
 // Orden de las secciones: el que se muestra en la app
 (function () {
-  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR"];
+  const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "PRO"];
   const e = Object.entries(MODULOS).sort((a, b) => {
     const ia = orden.indexOf(a[0]), ib = orden.indexOf(b[0]);
     return (ia < 0 ? 99 + (a[1].listo ? 0 : 50) : ia) - (ib < 0 ? 99 + (b[1].listo ? 0 : 50) : ib);

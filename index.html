@@ -332,7 +332,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-gsel]");
   if (t) { fGrupo = t.dataset.gsel; pintaLista(); window.scrollTo({ top: 0 }); return; }
   const inf = e.target.closest("[data-info]");
-  if (inf) abrirInfo(fMod, +inf.dataset.info);
+  if (inf) abrirInfo(inf.dataset.infomod || fMod, +inf.dataset.info);
 });
 function abrirInfo(mod, n) {
   const x = MODULOS[mod].info[n];
@@ -389,7 +389,19 @@ function pintaLista() {
   let lista = (porBusqueda || delMod).filter(pasaFiltros);
   const volver = !porBusqueda && fGrupo ? `<button class="volver-temas" data-gsel="">← Temas de ${esc(MODULOS[fMod].nombre)}</button>` : "";
   $("#res-title").textContent = porBusqueda ? `Resultados (${lista.length})` : (fGrupo && fGrupo !== "*" ? fGrupo : MODULOS[fMod].nombre) + ` (${lista.length})`;
-  $("#res").innerHTML = volver + (lista.length ? lista.map(tarjeta).join("") :
+  let fichasInfo = ""; const infoHits = [];
+  if (porBusqueda) {
+    const toks = norm(q).split(/\s+/).filter(w => w.length > 2);
+    for (const [k, m] of Object.entries(MODULOS)) (m.info || []).forEach((x, n) => {
+      const txt = norm(x.titulo + " " + (x.sub || "") + " " + JSON.stringify(x.bloques));
+      const r = w => w.length > 4 ? w.slice(0, -1) : w, tt = norm(x.titulo);
+      if (toks.length && toks.every(w => txt.includes(r(w))))
+        infoHits.push({ p: toks.every(w => tt.includes(r(w))) ? 0 : 1, h: `<button class="tema info" data-info="${n}" data-infomod="${k}"><b>${esc(x.titulo)}</b><span>${esc(m.nombre)} · ${esc(x.sub || "")}</span></button>` });
+    });
+    fichasInfo = infoHits.sort((a, b) => a.p - b.p).map(h => h.h).join("");
+    if (fichasInfo) fichasInfo = `<div class="temas" style="margin-bottom:8px">${fichasInfo}</div>`;
+  }
+  $("#res").innerHTML = volver + fichasInfo + (lista.length ? lista.map(tarjeta).join("") :
     fExtra === "AUT" ? `<div class="empty">No hay fichas que cumplan este filtro en esta sección.</div>` : `<div class="empty">Sin resultados. Prueba con otras palabras (p. ej. «bici acera», «mudanza doble fila», «zona azul»).</div>`);
   pintaRapido(q);
 }
@@ -405,7 +417,7 @@ function pintaTemas() {
   const temas = gruposDe(fMod).map(g =>
     `<button class="tema" data-gsel="${esc(g)}"><b>${esc(g)}</b><span>${items.filter(i => i.grupo === g).length} fichas</span></button>`).join("");
   $("#res-title").textContent = MODULOS[fMod].nombre;
-  $("#res").innerHTML = `<div class="temas">${info}<button class="tema todas" data-gsel="*"><b>Ver todas</b><span>${items.length} fichas</span></button>${temas}</div>`;
+  $("#res").innerHTML = `<div class="temas">${info}${items.length ? `<button class="tema todas" data-gsel="*"><b>Ver todas</b><span>${items.length} fichas</span></button>` : ""}${temas}</div>`;
 }
 function pintaRapido(q) {
   const mostrarRapido = !q && !fGrupo && !fExtra;
