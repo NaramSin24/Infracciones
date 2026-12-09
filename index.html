@@ -254,6 +254,7 @@ const SINONIMOS = {
   coche:["coche","vehiculo","automovil","turismo"], carro:["vehiculo"], conduciendo:["conducir"], conduce:["conducir"],
   carnet:["carnet","permiso de conduc","autorizacion administrativa"], itv:["itv","inspeccion tecnica"], cinturon:["cinturon"],
   aparcado:["aparcado","estacionar"], aparcar:["estacionar"], mal:[],
+  identifica:["identificarse","dni"], identificarse:["identificarse","dni"], identificar:["identificarse","dni"], no:[], se:[], le:[],
   sin:[], por:[], la:[], el:[], los:[], las:[], de:[], del:[], en:[], un:[], una:[], con:[], que:[], y:[], o:[], a:[], al:[], se:[], esta:[], va:[], hay:[], lleva:[], circulando:[], circula:[], yendo:[]
 };
 const indice = INFRACCIONES.map(i => ({
@@ -280,7 +281,8 @@ function buscar(q) {
       let best = 0;
       for (const w of g) {
         const raiz = w.length > 4 && !/\d/.test(w) ? w.replace(/(es|s|a|o|e)$/, "") : w; // tolera plurales y género
-        if (new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(x.tit + " " + x.claves)) best = Math.max(best, 3.5);
+        const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+        if (re.test(x.tit)) best = Math.max(best, 4); else if (re.test(x.claves)) best = Math.max(best, 3.5);
         if (x.tit.includes(raiz) || (/\d/.test(raiz) && x.arts.includes(raiz))) best = Math.max(best, 3);
         else if (x.claves.includes(raiz)) best = Math.max(best, 2.5);
         else if (x.resto.includes(raiz)) best = Math.max(best, 1);
