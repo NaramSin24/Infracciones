@@ -160,6 +160,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 .b{border:0;background:var(--panel2)}
 .box{border:0;box-shadow:var(--sombra)}
 [data-tema="oscuro"] .card,[data-tema="oscuro"] .box{border:1px solid var(--line)}
+  h2.fav-mod { margin: 14px 0 6px; }
 </style>
 </head>
 <body>
@@ -380,7 +381,7 @@ function pintaChips() {
   if (!modsVisibles().includes(fMod)) { fMod = modsVisibles()[0]; fGrupo = ""; }
   $("#f-mod").classList.toggle("editando", editandoChips);
   $("#f-mod").innerHTML = modsVisibles().map(k => [k, MODULOS[k]]).map(([k, m]) =>
-    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}" data-k="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("") +
+    `<button class="chip ${fMod === k && fExtra !== "FAV" ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}" data-k="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("") +
     (editandoChips ? `<button class="chip hecho" data-hecho="1">✓ Hecho</button>` : "");
   $("#f-grupo").innerHTML = "";
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
@@ -394,7 +395,7 @@ document.addEventListener("click", e => {
   if (c.dataset.mod) {
     const m = c.dataset.mod;
     if (!MODULOS[m].listo) { toast(`${MODULOS[m].nombre}: módulo en preparación`); return; }
-    fMod = m; fGrupo = "";
+    fMod = m; fGrupo = ""; if (fExtra === "FAV") fExtra = "";
   } else if ("grupo" in c.dataset) fGrupo = c.dataset.grupo;
   else if (c.dataset.extra) fExtra = fExtra === c.dataset.extra ? "" : c.dataset.extra;
   else return;
@@ -458,6 +459,7 @@ function pintaLista() {
   const q = $("#q").value.trim();
   const porBusqueda = buscar(q);
   if (!porBusqueda && !fGrupo && !fExtra) { pintaTemas(); pintaRapido(q); return; }
+  if (!porBusqueda && fExtra === "FAV") { pintaFavoritos(); pintaRapido(q); return; }
   const delMod = INFRACCIONES.filter(i => i.mod === fMod && (!fGrupo || fGrupo === "*" || i.grupo === fGrupo));
   let lista = (porBusqueda || delMod).filter(pasaFiltros);
   const volver = !porBusqueda && fGrupo ? `<button class="volver-temas" data-gsel="">← Temas de ${esc(MODULOS[fMod].nombre)}</button>` : "";
@@ -477,6 +479,17 @@ function pintaLista() {
   $("#res").innerHTML = volver + fichasInfo + (lista.length ? lista.map(tarjeta).join("") :
     fExtra === "AUT" ? `<div class="empty">No hay fichas que cumplan este filtro en esta sección.</div>` : `<div class="empty">Sin resultados. Prueba con otras palabras (p. ej. «bici acera», «mudanza doble fila», «zona azul»).</div>`);
   pintaRapido(q);
+}
+// Favoritos de todas las materias, agrupados por materia
+function pintaFavoritos() {
+  const f = favs.map(id => INFRACCIONES.find(i => i.id === id)).filter(Boolean);
+  $("#res-title").textContent = `★ Favoritos (${f.length})`;
+  if (!f.length) { $("#res").innerHTML = `<div class="empty">Aún no tienes favoritos. Abre cualquier ficha y pulsa ☆ para guardarla aquí.</div>`; return; }
+  const mods = [...new Set(f.map(i => i.mod))];
+  $("#res").innerHTML = mods.map(m => {
+    const de = f.filter(i => i.mod === m);
+    return (mods.length > 1 ? `<h2 class="fav-mod">${esc(MODULOS[m] ? MODULOS[m].nombre : m)} (${de.length})</h2>` : "") + de.map(tarjeta).join("");
+  }).join("");
 }
 function gruposDe(mod) {
   const g = [...new Set(INFRACCIONES.filter(i => i.mod === mod).map(i => i.grupo))];
