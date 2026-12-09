@@ -4636,6 +4636,204 @@ MODULOS.SEC.sub = "LO 4/2015";
 MODULOS.EEP.sub = "Ley 14/2010";
 MODULOS.DRO.sub = "Ley 21/2003";
 
+// =====================================================================
+//  SEGURIDAD CIUDADANA — textos de denuncia por conducta (redacción propia, estilo codificado).
+//  Cada apartado de los arts. 35-37 LO 4/2015 se desglosa en las conductas más habituales.
+//  Revisado frente a la STC 172/2020 (36.23 sin el inciso «no autorizado») y la Ley 2/2023 GV.
+// =====================================================================
+(function () {
+const T = {
+"SC-35-1": [
+  "Realizar una reunión o manifestación no comunicada en una infraestructura o instalación que presta servicios básicos a la comunidad, o en sus inmediaciones, generando un riesgo para la vida o la integridad física de las personas.",
+  "Realizar una reunión o manifestación prohibida en una infraestructura o instalación que presta servicios básicos a la comunidad, o en sus inmediaciones, generando un riesgo para la vida o la integridad física de las personas.",
+  "Introducirse en el recinto de una infraestructura o instalación que presta servicios básicos a la comunidad, generando un riesgo para la vida o la integridad física de las personas.",
+  "Sobrevolar una infraestructura o instalación que presta servicios básicos a la comunidad, generando un riesgo para la vida o la integridad física de las personas."],
+"SC-35-2": [
+  "Utilizar artículos pirotécnicos incumpliendo la normativa de aplicación, causando perjuicios muy graves.",
+  "Utilizar artículos pirotécnicos sin adoptar las medidas de seguridad o precauciones obligatorias, causando perjuicios muy graves.",
+  "Vender o distribuir artículos pirotécnicos careciendo de la autorización requerida, causando perjuicios muy graves.",
+  "Almacenar artículos pirotécnicos o cartuchería incumpliendo la normativa de aplicación, causando perjuicios muy graves.",
+  "Transportar armas reglamentarias, explosivos o cartuchería incumpliendo la normativa de aplicación, causando perjuicios muy graves.",
+  "Utilizar armas reglamentarias excediendo los límites de la autorización concedida, causando perjuicios muy graves."],
+"SC-35-3": [
+  "Celebrar un espectáculo público pese a la prohibición acordada por la autoridad competente por razones de seguridad pública.",
+  "Celebrar un espectáculo público pese a la suspensión acordada por la autoridad competente por razones de seguridad pública.",
+  "Celebrar una actividad recreativa pese a la prohibición acordada por la autoridad competente por razones de seguridad pública.",
+  "Celebrar una actividad recreativa pese a la suspensión acordada por la autoridad competente por razones de seguridad pública."],
+"SC-35-4": [
+  "Proyectar un haz de luz con un dispositivo sobre el conductor de un medio de transporte, pudiendo deslumbrarle.",
+  "Proyectar un haz de luz con un dispositivo sobre el conductor de un medio de transporte, pudiendo distraer su atención.",
+  "Proyectar un haz de luz con un dispositivo sobre el conductor o piloto de un medio de transporte, con riesgo de provocar un accidente."],
+"SC-36-1": [
+  "Perturbar gravemente la seguridad ciudadana durante un acto público.",
+  "Perturbar gravemente la seguridad ciudadana durante un espectáculo deportivo.",
+  "Perturbar gravemente la seguridad ciudadana durante un espectáculo cultural.",
+  "Perturbar gravemente la seguridad ciudadana durante una solemnidad u oficio religioso.",
+  "Perturbar gravemente la seguridad ciudadana durante una reunión a la que asisten numerosas personas."],
+"SC-36-2": [
+  "Perturbar gravemente la seguridad ciudadana con ocasión de una reunión o manifestación frente a la sede del Congreso de los Diputados o del Senado.",
+  "Perturbar gravemente la seguridad ciudadana con ocasión de una reunión o manifestación frente a la sede de Les Corts Valencianes."],
+"SC-36-3": [
+  "Causar desórdenes en la vía o espacio público, alterando gravemente la seguridad ciudadana.",
+  "Causar desórdenes en un establecimiento público, alterando gravemente la seguridad ciudadana.",
+  "Obstaculizar la vía pública con contenedores, alterando gravemente la seguridad ciudadana.",
+  "Obstaculizar la vía pública con mobiliario urbano, alterando gravemente la seguridad ciudadana.",
+  "Obstaculizar la vía pública con vehículos, alterando gravemente la seguridad ciudadana.",
+  "Obstaculizar la vía pública con neumáticos u otros objetos, alterando gravemente la seguridad ciudadana."],
+"SC-36-4": [
+  "Realizar actos de obstrucción para impedir a una autoridad el ejercicio legítimo de sus funciones.",
+  "Realizar actos de obstrucción para impedir a un empleado público el ejercicio legítimo de sus funciones.",
+  "Realizar actos de obstrucción para impedir el cumplimiento o la ejecución de un acuerdo o resolución administrativa o judicial."],
+"SC-36-5": [
+  "Obstaculizar el funcionamiento de los servicios de emergencia, provocando o incrementando un riesgo para la vida o la integridad de las personas.",
+  "Impedir el funcionamiento de los servicios de emergencia, provocando o incrementando un riesgo para la vida o la integridad de las personas.",
+  "Obstaculizar el funcionamiento de los servicios de emergencia, provocando o incrementando el riesgo de daños en los bienes.",
+  "Obstaculizar el funcionamiento de los servicios de emergencia, agravando las consecuencias del suceso."],
+"SC-36-6-DES": [
+  "Desobedecer a los agentes de la autoridad en el ejercicio de sus funciones.",
+  "Resistirse a los agentes de la autoridad en el ejercicio de sus funciones.",
+  "Desobedecer a la autoridad en el ejercicio de sus funciones.",
+  "Resistirse a la autoridad en el ejercicio de sus funciones."],
+"SC-36-6-ID": [
+  "Negarse a identificarse a requerimiento de los agentes de la autoridad.",
+  "Facilitar datos falsos a los agentes de la autoridad ante un requerimiento de identificación.",
+  "Facilitar datos inexactos a los agentes de la autoridad ante un requerimiento de identificación."],
+"SC-36-7": [
+  "Negarse a disolver una reunión en lugar de tránsito público ordenada por la autoridad competente, concurriendo los supuestos del artículo 5 de la Ley Orgánica 9/1983.",
+  "Negarse a disolver una manifestación ordenada por la autoridad competente, concurriendo los supuestos del artículo 5 de la Ley Orgánica 9/1983."],
+"SC-36-8": [
+  "Perturbar el desarrollo de una reunión lícita.",
+  "Perturbar el desarrollo de una manifestación lícita."],
+"SC-36-9": [
+  "Introducirse en una infraestructura o instalación que presta servicios básicos a la comunidad, produciendo una interferencia grave en su funcionamiento.",
+  "Sobrevolar una infraestructura o instalación que presta servicios básicos a la comunidad, produciendo una interferencia grave en su funcionamiento."],
+"SC-36-10": [
+  "Portar armas prohibidas.",
+  "Exhibir armas prohibidas.",
+  "Usar armas prohibidas.",
+  "Portar o exhibir armas de modo negligente, temerario o intimidatorio.",
+  "Usar armas de modo negligente, temerario o intimidatorio.",
+  "Portar, exhibir o usar armas, aun con licencia, fuera de los lugares habilitados para su uso."],
+"SC-36-11": [
+  "Solicitar servicios sexuales retribuidos en zona de tránsito público próxima a un centro educativo.",
+  "Solicitar servicios sexuales retribuidos en zona de tránsito público próxima a un parque infantil o espacio de ocio accesible a menores.",
+  "Aceptar servicios sexuales retribuidos en zona de tránsito público próxima a un centro educativo.",
+  "Aceptar servicios sexuales retribuidos en zona de tránsito público próxima a un parque infantil o espacio de ocio accesible a menores.",
+  "Solicitar o aceptar servicios sexuales retribuidos en zona de tránsito público, generando un riesgo para la seguridad vial."],
+"SC-36-12": [
+  "Utilizar artículos pirotécnicos incumpliendo la normativa de aplicación.",
+  "Utilizar artículos pirotécnicos sin adoptar las medidas de seguridad o precauciones obligatorias.",
+  "Vender artículos pirotécnicos careciendo de la autorización requerida.",
+  "Adquirir o utilizar artículos pirotécnicos de una categoría no permitida por su edad o sin la habilitación requerida.",
+  "Portar un arma reglamentaria careciendo de la licencia o de la guía de pertenencia.",
+  "Transportar armas, explosivos o cartuchería incumpliendo la normativa de aplicación.",
+  "Almacenar armas, explosivos, cartuchería o artículos pirotécnicos sin las medidas de seguridad obligatorias."],
+"SC-36-13": [
+  "Negar el acceso de los agentes de la autoridad a un establecimiento público con motivo de una inspección o control reglamentario.",
+  "Negar el acceso de los agentes de la autoridad a un local o fábrica con motivo de una inspección o control reglamentario.",
+  "Obstruir deliberadamente la actuación de los agentes de la autoridad durante una inspección o control reglamentario."],
+"SC-36-14": [
+  "Usar públicamente y de forma indebida uniformes de los cuerpos policiales o de los servicios de emergencia, pudiendo generar engaño sobre la condición de quien los usa.",
+  "Usar públicamente y de forma indebida insignias o condecoraciones oficiales, o réplicas de ellas, pudiendo generar engaño sobre la condición de quien las usa.",
+  "Usar públicamente y de forma indebida placas, emblemas u otros elementos del equipamiento policial o de emergencias, pudiendo generar engaño sobre la condición de quien los usa."],
+"SC-36-15": [
+  "Negarse a colaborar con las Fuerzas y Cuerpos de Seguridad en la averiguación de delitos, en los supuestos del artículo 7 de la Ley Orgánica 4/2015.",
+  "Negarse a colaborar con las Fuerzas y Cuerpos de Seguridad en la prevención de acciones que puedan poner en riesgo la seguridad ciudadana, en los supuestos del artículo 7 de la Ley Orgánica 4/2015."],
+"SC-36-16": [
+  "Consumir drogas tóxicas, estupefacientes o sustancias psicotrópicas en la vía pública.",
+  "Consumir drogas tóxicas, estupefacientes o sustancias psicotrópicas en un establecimiento público.",
+  "Consumir drogas tóxicas, estupefacientes o sustancias psicotrópicas en un transporte colectivo.",
+  "Tener ilícitamente drogas tóxicas, estupefacientes o sustancias psicotrópicas en la vía pública, no destinadas al tráfico.",
+  "Tener ilícitamente drogas tóxicas, estupefacientes o sustancias psicotrópicas en un establecimiento público o transporte colectivo, no destinadas al tráfico.",
+  "Abandonar en la vía pública, establecimiento público o transporte colectivo instrumentos u otros efectos empleados para el consumo de drogas."],
+"SC-36-17": [
+  "Trasladar en un vehículo a una o varias personas con el fin de facilitarles el acceso a drogas tóxicas, estupefacientes o sustancias psicotrópicas."],
+"SC-36-18": [
+  "Plantar o cultivar ilícitamente drogas tóxicas, estupefacientes o sustancias psicotrópicas en un lugar visible al público."],
+"SC-36-19": [
+  "Tolerar el propietario, administrador o encargado de un local o establecimiento público el consumo ilegal de drogas en el mismo.",
+  "Tolerar el propietario, administrador o encargado de un local o establecimiento público el tráfico de drogas en el mismo.",
+  "No adoptar el propietario, administrador o encargado de un local o establecimiento público las medidas necesarias para impedir el consumo o tráfico de drogas en el mismo."],
+"SC-36-20": [
+  "Carecer de los registros obligatorios para una actividad con trascendencia para la seguridad ciudadana.",
+  "Omitir las comunicaciones obligatorias de una actividad con trascendencia para la seguridad ciudadana."],
+"SC-36-21": [
+  "Alegar datos o circunstancias falsos para obtener la documentación prevista en la Ley Orgánica 4/2015."],
+"SC-36-22": [
+  "Incumplir las restricciones a la navegación impuestas a las embarcaciones de alta velocidad.",
+  "Incumplir las restricciones a la navegación impuestas a las aeronaves ligeras."],
+"SC-36-23": [
+  "Usar imágenes de autoridades o miembros de las Fuerzas y Cuerpos de Seguridad que puedan poner en peligro su seguridad personal o familiar.",
+  "Usar datos personales o profesionales de autoridades o miembros de las Fuerzas y Cuerpos de Seguridad que puedan poner en peligro su seguridad personal o familiar.",
+  "Usar imágenes o datos personales o profesionales de autoridades o miembros de las Fuerzas y Cuerpos de Seguridad que puedan poner en peligro la seguridad de las instalaciones protegidas.",
+  "Usar imágenes o datos personales o profesionales de autoridades o miembros de las Fuerzas y Cuerpos de Seguridad con riesgo para el éxito de una operación."],
+"SC-37-1": [
+  "Celebrar, como organizador o promotor, una reunión en lugar de tránsito público o una manifestación sin la comunicación previa a la autoridad (arts. 8 y 9 Ley Orgánica 9/1983).",
+  "Celebrar, como organizador o promotor, una reunión o manifestación sin respetar las modificaciones o la prohibición acordadas por la autoridad (arts. 10 y 11 Ley Orgánica 9/1983).",
+  "No adoptar el organizador o promotor de una reunión o manifestación las medidas para su buen orden (art. 4.2 Ley Orgánica 9/1983)."],
+"SC-37-2": [
+  "Exhibir con ánimo intimidatorio un objeto peligroso para la vida o la integridad física de las personas."],
+"SC-37-3": [
+  "Incumplir la restricción de paso o de itinerario establecida con ocasión de un acto público, provocando alteraciones menores en su desarrollo.",
+  "Incumplir la restricción de paso o de itinerario establecida con ocasión de una reunión o manifestación, provocando alteraciones menores en su desarrollo."],
+"SC-37-4": [
+  "Faltar al respeto y consideración a un miembro de las Fuerzas y Cuerpos de Seguridad en el ejercicio de sus funciones de protección de la seguridad."],
+"SC-37-5": [
+  "Ejecutar actos de exhibición obscena.",
+  "Realizar actos que atentan contra la libertad e indemnidad sexual.",
+  "Incitar a la realización de actos que atentan contra la libertad e indemnidad sexual."],
+"SC-37-6": [
+  "Proyectar un haz de luz con un dispositivo sobre miembros de las Fuerzas y Cuerpos de Seguridad para impedir o dificultar el ejercicio de sus funciones."],
+"SC-37-7": [
+  "Ocupar un inmueble, vivienda o edificio ajeno contra la voluntad de su propietario, arrendatario o titular de otro derecho sobre él, cuando no constituya delito.",
+  "Permanecer en un inmueble, vivienda o edificio ajeno contra la voluntad de su propietario, arrendatario o titular de otro derecho sobre él, cuando no constituya delito.",
+  "Ocupar la vía pública contra lo dispuesto por la ley o contra la decisión adoptada por la autoridad competente."],
+"SC-37-7-VEN": [
+  "Ocupar la vía pública para la venta ambulante no autorizada."],
+"SC-37-8": [
+  "No denunciar la pérdida de la documentación de un arma.",
+  "No denunciar la sustracción de la documentación de un arma.",
+  "No adoptar las medidas necesarias para la conservación de la documentación de un arma.",
+  "No denunciar la pérdida o sustracción de explosivos, cartuchería o artículos pirotécnicos o de su documentación."],
+"SC-37-9": [
+  "Cumplimentar de forma irregular los registros obligatorios de una actividad con trascendencia para la seguridad ciudadana.",
+  "Anotar datos o circunstancias falsos en los registros obligatorios de una actividad con trascendencia para la seguridad ciudadana.",
+  "Omitir dentro de plazo las comunicaciones obligatorias de una actividad con trascendencia para la seguridad ciudadana."],
+"SC-37-10": [
+  "No obtener la documentación personal legalmente exigida (DNI obligatorio a partir de los 14 años).",
+  "No denunciar la pérdida o extravío de la documentación personal legalmente exigida.",
+  "No denunciar la sustracción de la documentación personal legalmente exigida."],
+"SC-37-11": [
+  "No custodiar ni conservar con la diligencia debida la documentación personal legalmente exigida, al tratarse de la tercera o posterior pérdida o extravío en el plazo de un año."],
+"SC-37-12": [
+  "Negarse a entregar la documentación personal legalmente exigida, habiéndose acordado su retirada o retención."],
+"SC-37-13": [
+  "Causar daños en bienes muebles o inmuebles de uso o servicio público, cuando no constituya infracción penal.",
+  "Deslucir bienes muebles o inmuebles de uso o servicio público.",
+  "Causar daños en bienes muebles o inmuebles privados situados en la vía pública, cuando no constituya infracción penal.",
+  "Deslucir bienes muebles o inmuebles privados situados en la vía pública."],
+"SC-37-14": [
+  "Escalar un edificio sin autorización, con riesgo cierto de causar daños a las personas o a los bienes.",
+  "Escalar un monumento sin autorización, con riesgo cierto de causar daños a las personas o a los bienes."],
+"SC-37-15": [
+  "Retirar las vallas colocadas por las Fuerzas y Cuerpos de Seguridad para delimitar un perímetro de seguridad.",
+  "Retirar el encintado colocado por las Fuerzas y Cuerpos de Seguridad para delimitar un perímetro de seguridad.",
+  "Retirar o mover los elementos fijos o móviles colocados por las Fuerzas y Cuerpos de Seguridad para delimitar un perímetro de seguridad."],
+"SC-37-16": [
+  "Dejar sueltos animales feroces o dañinos.",
+  "Dejar animales feroces o dañinos en condiciones de causar daño.",
+  "Abandonar animales domésticos en condiciones en que pueda peligrar su vida."],
+"SC-37-17": [
+  "Consumir bebidas alcohólicas en la vía o lugar público, perturbando gravemente la tranquilidad ciudadana.",
+  "Consumir bebidas alcohólicas en un transporte público, perturbando gravemente la tranquilidad ciudadana.",
+  "Consumir bebidas alcohólicas en un establecimiento público, perturbando gravemente la tranquilidad ciudadana."]
+};
+T["SC-36-6"] = [...T["SC-36-6-DES"], ...T["SC-36-6-ID"]];
+for (const i of INFRACCIONES) if (T[i.id]) i.textos = T[i.id];
+const n37_16 = INFRACCIONES.find(i => i.id === "SC-37-16");
+if (n37_16 && !/Ley 2\/2023/.test(n37_16.nota || "")) n37_16.nota = (n37_16.nota ? n37_16.nota + "\n" : "") + "Si el abandono no pone en peligro la vida del animal, se denuncia por la Ley 2/2023 GV de protección animal (pestaña PPP y animales), no por la Ley 4/1994, que está derogada.";
+})();
+
 // Quitar las secciones sin contenido
 for (const k of Object.keys(MODULOS)) if (!MODULOS[k].listo) delete MODULOS[k];
 
