@@ -4257,6 +4257,9 @@ MODULOS.PRO = { nombre: "Guía procesal", listo: true, info: [
       "Si denuncia, se le entrega copia de la denuncia (art. 6).", "Puede ejercer la acción penal y civil.", "Derecho a protección de su vida, integridad, libertad, intimidad y dignidad, sobre todo al declarar."] } ] }
 ] };
 
+// Quitar las secciones sin contenido
+for (const k of Object.keys(MODULOS)) if (!MODULOS[k].listo) delete MODULOS[k];
+
 // Orden de las secciones: el que se muestra en la app
 (function () {
   const orden = ["TRA", "SEC", "ACU", "MOV", "EEP", "ANI", "OCU", "PMR", "PRO"];
