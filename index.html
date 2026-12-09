@@ -152,9 +152,12 @@ nav.tabs button.on{color:var(--acc)}
 
 /* Diseño A2: cabecera azul y tarjetas con franja */
 header{background:linear-gradient(135deg,var(--head1),var(--head2));color:var(--headtxt);
-  margin:0 -14px;padding:calc(46px + env(safe-area-inset-top)) 14px 16px!important;border-radius:0 0 22px 22px}
+  margin:0 -14px;padding:calc(40px + env(safe-area-inset-top)) 14px 16px!important;border-radius:0 0 22px 22px}
 header .top h1 small, header .hint{color:var(--headmuted)}
-header{position:relative} header .autor{position:absolute;right:18px;top:calc(24px + env(safe-area-inset-top));font-size:10.5px;color:var(--headmuted);opacity:.85;letter-spacing:.3px}
+header{position:relative}
+header .lado{display:flex;flex-direction:column;align-items:flex-end;gap:5px;align-self:flex-start}
+header .autor{font-size:10.5px;color:var(--headmuted);opacity:.85;letter-spacing:.3px;line-height:1}
+header #tema{width:58px;height:26px;border-radius:13px;font-size:18px;line-height:1}
 header .icon-btn{background:rgba(255,255,255,.15);border-color:transparent;color:#fff}
 header .search input{border:0;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#fff;color:#13233a}
 header .chip{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
@@ -173,7 +176,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
   <header>
     <div class="top">
       <h1>Código de Calle<small id="sub">Infracciones en València · app no oficial</small></h1>
-      <button class="icon-btn" id="tema" aria-label="Cambiar tema">◐</button>
+      <div class="lado"><span class="autor">Ag 21024</span><button class="icon-btn" id="tema" aria-label="Cambiar tema">◐</button></div>
     </div>
     <div id="search-wrap">
       <div class="search">
@@ -184,7 +187,6 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
       <div class="chips" id="f-grupo"></div>
       <div class="chips" id="f-extra"></div>
     </div>
-    <span class="autor">Ag 21024</span>
   </header>
 
   <main>
