@@ -118,7 +118,14 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--panel2
 .ht{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
 .ht h4{margin:0;padding:11px 14px;background:var(--panel2);font-size:16px}
 .row{padding:10px 14px;border-top:1px solid var(--line)}
-.cfg{display:flex;align-items:center;gap:6px}
+.cfg{display:flex;align-items:center;gap:6px;background:var(--panel)}
+.cfg .asa{cursor:grab;touch-action:none;color:var(--muted);font-size:20px;padding:4px 6px 4px 0;user-select:none;-webkit-user-select:none}
+.arrastrando{position:relative;z-index:20;opacity:.9;box-shadow:0 6px 18px rgba(0,0,0,.25)!important;transition:none!important;animation:none!important}
+#f-mod .chip{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#f-mod.editando{flex-wrap:wrap;overflow:visible}
+#f-mod.editando .chip[data-mod]{touch-action:none;cursor:grab;border:1px dashed rgba(255,255,255,.7);animation:temb .25s ease-in-out infinite alternate}
+#f-mod.editando .chip.hecho{background:#f5c542;color:#13233a;font-weight:700}
+@keyframes temb{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 .cfg .nm{flex:1;font-weight:600;color:var(--txt)}
 .cfg.off .nm{opacity:.45;text-decoration:line-through}
 .cfg button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;min-width:40px;height:36px;font:inherit;font-size:15px;cursor:pointer}
@@ -199,7 +206,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
     </section>
     <section id="v-ajustes" class="hidden">
       <h2>Mis secciones</h2>
-      <p class="hint" style="margin:0 2px 8px">Cambia el orden u oculta las secciones que no uses. Se guarda solo en este móvil.</p>
+      <p class="hint" style="margin:0 2px 8px">Arrastra desde ☰ o usa las flechas para cambiar el orden. En la pantalla de Buscar también puedes mantener pulsada una sección y moverla. Se guarda solo en este móvil.</p>
       <div id="modulos"></div>
       <h2>Apariencia</h2>
       <div class="actions"><button class="btn full" id="tema2">Cambiar entre modo claro y oscuro</button></div>
@@ -328,16 +335,62 @@ let ordenUser = store.get("orden", []), ocultas = store.get("ocultas", []);
 function ordenMods() { return [...ordenUser.filter(k => MODULOS[k]), ...BASE_MODS.filter(k => !ordenUser.includes(k))]; }
 function modsVisibles() { const v = ordenMods().filter(k => !ocultas.includes(k)); return v.length ? v : ordenMods(); }
 let fMod = modsVisibles()[0], fGrupo = "", fExtra = "";
+let editandoChips = false, ultimoLargo = 0;
+// ---------- reordenar arrastrando ----------
+function hazOrdenable(cont, sel, opts) {
+  let d = null;
+  cont.addEventListener("pointerdown", e => {
+    const it = e.target.closest(sel); if (!it || !cont.contains(it)) return;
+    if (opts.asa && !e.target.closest(opts.asa)) return;
+    if (opts.activo && !opts.activo()) return;
+    e.preventDefault();
+    d = { it, x0: e.clientX, y0: e.clientY };
+    it.classList.add("arrastrando");
+    try { it.setPointerCapture(e.pointerId); } catch {}
+  });
+  cont.addEventListener("pointermove", e => {
+    if (!d) return;
+    const it = d.it;
+    it.style.transform = `translate(${opts.vertical ? 0 : e.clientX - d.x0}px,${e.clientY - d.y0}px)`;
+    it.style.visibility = "hidden";
+    const bajo = document.elementFromPoint(e.clientX, e.clientY);
+    it.style.visibility = "";
+    const over = bajo && bajo.closest(sel);
+    if (over && over !== it && cont.contains(over)) {
+      const r = over.getBoundingClientRect();
+      const despues = opts.vertical ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2;
+      const a = it.getBoundingClientRect();
+      over.parentNode.insertBefore(it, despues ? over.nextSibling : over);
+      const b = it.getBoundingClientRect();
+      d.x0 += b.left - a.left; d.y0 += b.top - a.top;
+      it.style.transform = `translate(${opts.vertical ? 0 : e.clientX - d.x0}px,${e.clientY - d.y0}px)`;
+    }
+  });
+  const fin = () => {
+    if (!d) return;
+    d.it.style.transform = ""; d.it.classList.remove("arrastrando"); d = null;
+    opts.alSoltar([...cont.querySelectorAll(sel)].map(x => x.dataset.k));
+  };
+  cont.addEventListener("pointerup", fin); cont.addEventListener("pointercancel", fin);
+}
+function guardaOrden(visibles) {
+  ordenUser = [...visibles, ...ordenMods().filter(k => !visibles.includes(k))]; store.set("orden", ordenUser);
+}
 function pintaChips() {
   if (!modsVisibles().includes(fMod)) { fMod = modsVisibles()[0]; fGrupo = ""; }
+  $("#f-mod").classList.toggle("editando", editandoChips);
   $("#f-mod").innerHTML = modsVisibles().map(k => [k, MODULOS[k]]).map(([k, m]) =>
-    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("");
+    `<button class="chip ${fMod === k ? "on" : ""} ${m.listo ? "" : "off"}" data-mod="${k}" data-k="${k}">${esc(m.nombre)}${m.listo ? "" : " · pronto"}</button>`).join("") +
+    (editandoChips ? `<button class="chip hecho" data-hecho="1">✓ Hecho</button>` : "");
   $("#f-grupo").innerHTML = "";
   const extras = [["FAV","★ Favoritos"],["MUN","Municipal"],["AUT","Autonómica"],["EST","Estatal"],["LEVE","Leves"],["GRAVE","Graves"],["MUY GRAVE","Muy graves"],["DELITO","Delitos"]];
   $("#f-extra").innerHTML = extras.map(([k, l]) => `<button class="chip ${fExtra === k ? "on" : ""}" data-extra="${k}">${l}</button>`).join("");
 }
 document.addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (!c) return;
+  if (c.dataset.hecho) { editandoChips = false; pintaChips(); toast("Orden guardado"); return; }
+  if (editandoChips && c.dataset.mod) return;
+  if (Date.now() - ultimoLargo < 600) return;
   if (c.dataset.mod) {
     const m = c.dataset.mod;
     if (!MODULOS[m].listo) { toast(`${MODULOS[m].nombre}: módulo en preparación`); return; }
@@ -553,7 +606,7 @@ $("#normas").innerHTML = `<div class="ht">${Object.values(NORMAS).map(n => `<div
 function pintaConfig() {
   const o = ordenMods();
   $("#modulos").innerHTML = `<div class="ht">${o.map((k, n) => { const off = ocultas.includes(k);
-    return `<div class="row cfg ${off ? "off" : ""}"><span class="nm">${esc(MODULOS[k].nombre)}</span>
+    return `<div class="row cfg ${off ? "off" : ""}" data-k="${k}"><span class="asa" aria-label="Arrastrar">☰</span><span class="nm">${esc(MODULOS[k].nombre)}</span>
       <button data-mv="${k}" data-d="-1" ${n === 0 ? "disabled" : ""} aria-label="Subir">▲</button>
       <button data-mv="${k}" data-d="1" ${n === o.length - 1 ? "disabled" : ""} aria-label="Bajar">▼</button>
       <button class="vis" data-vis="${k}">${off ? "Mostrar" : "Ocultar"}</button></div>`; }).join("")}</div>
@@ -573,6 +626,23 @@ document.addEventListener("click", e => {
     pintaConfig(); pintaChips(); pintaLista(); toast("Orden original restablecido"); }
 });
 pintaConfig();
+hazOrdenable($("#f-mod"), ".chip[data-mod]", { activo: () => editandoChips, alSoltar: v => { guardaOrden(v); pintaConfig(); } });
+hazOrdenable($("#modulos"), ".cfg", { vertical: true, asa: ".asa", alSoltar: v => { ordenUser = v; store.set("orden", v); pintaConfig(); pintaChips(); pintaLista(); } });
+(function () {
+  let t = null, x = 0, y = 0;
+  const cont = $("#f-mod");
+  cont.addEventListener("pointerdown", e => {
+    if (editandoChips || !e.target.closest(".chip[data-mod]")) return;
+    x = e.clientX; y = e.clientY;
+    t = setTimeout(() => { t = null; editandoChips = true; ultimoLargo = Date.now(); pintaChips();
+      if (navigator.vibrate) navigator.vibrate(30);
+      toast("Arrastra las secciones y pulsa «Hecho»"); }, 550);
+  });
+  const cancela = () => { if (t) { clearTimeout(t); t = null; } };
+  cont.addEventListener("pointermove", e => { if (t && (Math.abs(e.clientX - x) > 8 || Math.abs(e.clientY - y) > 8)) cancela(); });
+  cont.addEventListener("pointerup", cancela); cont.addEventListener("pointercancel", cancela);
+  cont.addEventListener("contextmenu", e => e.preventDefault());
+})();
 $("#fecha-act").textContent = fmtFecha(ACTUALIZADO);
 $("#borrar").onclick = () => { favs = []; recientes = []; store.set("favs", favs); store.set("recientes", recientes); pintaLista(); toast("Borrado"); };
 
