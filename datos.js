@@ -3867,6 +3867,278 @@ GLOSARIO.push(
   ["Microchip", "Cápsula del tamaño de un grano de arroz, normalmente en el lado izquierdo del cuello, con un código de 15 dígitos que se lee con lector."]
 );
 
+// =====================================================================
+//  MÓDULO TARJETA PMR — Ordenanza de València (BOP 16/04/2019) y CP
+//  Hechos: texto literal de la Ordenanza TMR (sede.valencia.es) y del Código Penal (BOE).
+// =====================================================================
+NORMAS.ORDTMR = {
+  nombre: "Ordenanza de la tarjeta de estacionamiento para personas con movilidad reducida de València (Ordenanza TMR)",
+  ambito: "MUN",
+  detalle: "Aprobada el 28/03/2019, BOP n.º 74 de 16/04/2019, en vigor desde el 13/05/2019. Desarrolla el RD 1056/2014 y el Decreto 72/2016 del Consell (que sustituyó a la Orden de 2001). Multas: leves hasta 100 €, graves 101-200 €, muy graves 201-500 € (art. 20). Los incumplimientos del titular llevan además suspensión (hasta 3 o 6 meses) o cancelación de la tarjeta (art. 17).",
+  url: "https://sede.valencia.es/sede/descarga/doc/DOCUMENT_1_20190001078166"
+};
+MODULOS.PMR = { nombre: "Tarjeta de estacionamiento PMR", listo: true };
+(function () {
+const PROC = "Sanciona la Junta de Gobierno Local; procedimiento de oficio, 6 meses para notificar (art. 22 Ordenanza TMR). La suspensión o cancelación de la tarjeta va por procedimiento contradictorio aparte (art. 18). Las infracciones de estacionamiento se denuncian por la normativa de tráfico (art. 20.4).";
+const ROWS = [
+{
+"id": "TMR-19-3-e",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Sanciones: infracciones (multa)",
+"tit": "Usar la tarjeta sin llevar a la persona titular",
+"hechos": "Utilización de una tarjeta de estacionamiento sin transportar efectivamente a persona con movilidad reducida titular de la misma.",
+"infr": "Art. 19.3 e) Ordenanza TMR",
+"sanc": "Art. 20.2 Ordenanza TMR",
+"grav": "MUY GRAVE",
+"importe": "Multa de 201 a 500 € (art. 20.2 Ordenanza TMR). Además, cancelación de la tarjeta (art. 17.7).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento sin titular familiar abuelo padre no va prestada uso indebido",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"nota": "Es también incumplimiento muy grave (art. 16.5 c): cancelación.\nSi el vehículo está en una plaza reservada sin la persona titular presente, la Policía Local debe hacer las comprobaciones para ver si el uso es correcto (art. 13.2).",
+"medidas": "Vehículo no autorizado (art. 15.3): denunciar también el estacionamiento en plaza PMR o en zona regulada según corresponda (pestaña Tráfico o Movilidad)."
+},
+{
+"id": "TMR-19-3-b",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Sanciones: infracciones (multa)",
+"tit": "Usar una tarjeta manipulada o falsificada",
+"hechos": "Utilización de una tarjeta de estacionamiento manipulada o falsificada, sin perjuicio de lo establecido en el Código Penal en materia de falsificación de documento público.",
+"infr": "Art. 19.3 b) Ordenanza TMR",
+"sanc": "Art. 20.2 Ordenanza TMR",
+"grav": "MUY GRAVE",
+"importe": "Multa de 201 a 500 € (art. 20.2 Ordenanza TMR). Además, cancelación de la tarjeta (art. 17.7).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento falsa falsificada manipulada alterada fecha",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"nota": "Puede ser delito de falsedad en documento oficial (art. 392 CP): ver la ficha del delito.",
+"medidas": "Retirada inmediata de la tarjeta por la Policía Local como prueba de la infracción (art. 23.1 Ordenanza TMR). Si el vehículo está en plaza PMR, además denuncia por estacionar en plaza reservada (pestaña Tráfico) y posible grúa."
+},
+{
+"id": "TMR-19-3-c",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Sanciones: infracciones (multa)",
+"tit": "Usar una tarjeta anulada por pérdida, robo o destrucción",
+"hechos": "Hacer uso de una tarjeta anulada por haberse declarado previamente como perdida, sustraída o destruida.",
+"infr": "Art. 19.3 c) Ordenanza TMR",
+"sanc": "Art. 20.2 Ordenanza TMR",
+"grav": "MUY GRAVE",
+"importe": "Multa de 201 a 500 € (art. 20.2 Ordenanza TMR). Además, cancelación de la tarjeta (art. 17.7).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento anulada perdida robada sustraida",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"medidas": "Retirada inmediata de la tarjeta por la Policía Local como prueba de la infracción (art. 23.1 Ordenanza TMR). Si el vehículo está en plaza PMR, además denuncia por estacionar en plaza reservada (pestaña Tráfico) y posible grúa."
+},
+{
+"id": "TMR-19-3-d",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Sanciones: infracciones (multa)",
+"tit": "Usar una tarjeta suspendida o cancelada",
+"hechos": "Utilización de tarjetas de estacionamiento mientras se encuentran suspendidas o cancelado su uso por incumplimiento de esta Ordenanza.",
+"infr": "Art. 19.3 d) Ordenanza TMR",
+"sanc": "Art. 20.2 Ordenanza TMR",
+"grav": "MUY GRAVE",
+"importe": "Multa de 201 a 500 € (art. 20.2 Ordenanza TMR). Además, cancelación de la tarjeta (art. 17.7).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento suspendida cancelada",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"medidas": "Retirada inmediata de la tarjeta por la Policía Local como prueba de la infracción (art. 23.1 Ordenanza TMR). Si el vehículo está en plaza PMR, además denuncia por estacionar en plaza reservada (pestaña Tráfico) y posible grúa."
+},
+{
+"id": "TMR-19-3-f",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Sanciones: infracciones (multa)",
+"tit": "Usar la tarjeta de una persona fallecida",
+"hechos": "Utilización de una tarjeta de estacionamiento extinguida por defunción de la persona titular.",
+"infr": "Art. 19.3 f) Ordenanza TMR",
+"sanc": "Art. 20.2 Ordenanza TMR",
+"grav": "MUY GRAVE",
+"importe": "Multa de 201 a 500 € (art. 20.2 Ordenanza TMR). Además, cancelación de la tarjeta (art. 17.7).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento fallecido muerto difunto herederos",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"nota": "Los herederos deben devolverla a la OMAD en el plazo de un mes desde la defunción (art. 13.5).",
+"medidas": "Retirada inmediata de la tarjeta por la Policía Local como prueba de la infracción (art. 23.1 Ordenanza TMR). Si el vehículo está en plaza PMR, además denuncia por estacionar en plaza reservada (pestaña Tráfico) y posible grúa."
+},
+{
+"id": "TMR-19-4-a",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Sanciones: infracciones (multa)",
+"tit": "Usar una tarjeta caducada",
+"hechos": "El uso de una tarjeta de estacionamiento caducada sin que se haya presentado solicitud de renovación o bien si, presentada dicha solicitud, la resolución hubiera sido denegatoria.",
+"infr": "Art. 19.4 a) Ordenanza TMR",
+"sanc": "Art. 20.2 Ordenanza TMR",
+"grav": "GRAVE",
+"importe": "Multa de 101 a 200 € (art. 20.2 Ordenanza TMR). Además, suspensión de la tarjeta hasta 6 meses (art. 17.6).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento caducada vencida fecha validez",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"nota": "Si la renovación se pidió en plazo, la tarjeta sigue siendo válida hasta que se resuelva (art. 10 RD 1056/2014). Preguntar y comprobar antes de denunciar.",
+"medidas": "Retirada inmediata de la tarjeta por la Policía Local como prueba de la infracción (art. 23.1 Ordenanza TMR). Si el vehículo está en plaza PMR, además denuncia por estacionar en plaza reservada (pestaña Tráfico) y posible grúa."
+},
+{
+"id": "TMR-16-3-a",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Incumplimientos (suspensión o cancelación de la tarjeta)",
+"tit": "Tarjeta no visible desde el exterior o no exhibida al agente",
+"hechos": "No situar adecuadamente la tarjeta de estacionamiento para que sea completamente visible y legible desde el exterior tal como se establece en el artículo 15.1.b) así como su no exhibición cuando sea requerido por la autoridad competente.",
+"infr": "Art. 16.3 a) Ordenanza TMR",
+"sanc": "Art. 17.5 Ordenanza TMR",
+"grav": "LEVE",
+"importe": "Suspensión de la tarjeta hasta 3 meses (art. 17.5). Multa de hasta 100 € solo si afecta a los derechos de otros titulares (art. 19.5).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento no visible boca abajo tapada salpicadero",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR)."
+},
+{
+"id": "TMR-16-3-b",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Incumplimientos (suspensión o cancelación de la tarjeta)",
+"tit": "Usar una fotocopia de la tarjeta",
+"hechos": "La utilización de una fotocopia de la tarjeta de estacionamiento, incumpliendo la condición de uso establecida en el artículo 13.1.",
+"infr": "Art. 16.3 b) Ordenanza TMR",
+"sanc": "Art. 17.5 Ordenanza TMR",
+"grav": "LEVE",
+"importe": "Suspensión de la tarjeta hasta 3 meses (art. 17.5). Multa de hasta 100 € solo si afecta a los derechos de otros titulares (art. 19.5).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento fotocopia copia escaneada plastificada color",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"nota": "Si la fotocopia está hecha para pasar por original (en color, plastificada), puede ser delito de falsedad en documento oficial (arts. 392.1 y 390.1.2.º CP; SAP Navarra, Sección 2.ª, 242/2014). Ver la ficha del delito.",
+"medidas": "Retirada inmediata de la tarjeta por la Policía Local como prueba de la infracción (art. 23.1 Ordenanza TMR). Si el vehículo está en plaza PMR, además denuncia por estacionar en plaza reservada (pestaña Tráfico) y posible grúa."
+},
+{
+"id": "TMR-16-4-e",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Incumplimientos (suspensión o cancelación de la tarjeta)",
+"tit": "No colaborar con los agentes o no identificarse con la tarjeta",
+"hechos": "No colaborar o no permitir a los agentes de la autoridad realizar las comprobaciones pertinentes para el control y vigilancia de las tarjetas y de las reservas de estacionamiento, tal y como establece el artículo 15.1.c.",
+"infr": "Art. 16.4 e) Ordenanza TMR",
+"sanc": "Art. 17.6 Ordenanza TMR",
+"grav": "GRAVE",
+"importe": "Suspensión de la tarjeta hasta 6 meses (art. 17.6 Ordenanza TMR).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento no colabora identificarse dni negarse",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR).",
+"nota": "Sin documento de identidad no se puede usar la tarjeta (art. 15.1 c). Los menores de 14 años pueden identificarse con el certificado de discapacidad."
+},
+{
+"id": "TMR-16-4-b",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Incumplimientos (suspensión o cancelación de la tarjeta)",
+"tit": "Usar una tarjeta deteriorada que no permite identificarla",
+"hechos": "Uso de una tarjeta de estacionamiento deteriorada, siempre que impida la identificación de ésta, así como su titularidad, tal como viene establecido en el artículo 13.1.",
+"infr": "Art. 16.4 b) Ordenanza TMR",
+"sanc": "Art. 17.6 Ordenanza TMR",
+"grav": "GRAVE",
+"importe": "Suspensión de la tarjeta hasta 6 meses (art. 17.6 Ordenanza TMR).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento deteriorada rota borrosa ilegible",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR)."
+},
+{
+"id": "TMR-16-5-a",
+"mod": "PMR",
+"ambito": "MUN",
+"norma": "ORDTMR",
+"fuente": "LEY",
+"grupo": "Incumplimientos (suspensión o cancelación de la tarjeta)",
+"tit": "Ceder la tarjeta a otra persona",
+"hechos": "La cesión de la tarjeta de estacionamiento a un tercero, por parte de la persona titular, bien sea de manera gratuita u onerosa, incumpliendo lo previsto en el artículo 15.1.a) al no haber custodiado la tarjeta de estacionamiento, velando por su correcta utilización, conforme a las condiciones de uso previstas en el artículo 13 de esta Ordenanza.",
+"infr": "Art. 16.5 a) Ordenanza TMR",
+"sanc": "Art. 17.7 Ordenanza TMR",
+"grav": "MUY GRAVE",
+"importe": "Cancelación de la tarjeta; podrá pedir otra pasado un año (art. 17.7 Ordenanza TMR).",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr minusvalido discapacidad movilidad reducida estacionamiento ceder prestar vender familiar",
+"resp": "Quien utiliza la tarjeta; si es un incumplimiento de la persona titular, ella (art. 19.1 Ordenanza TMR)."
+},
+{
+"id": "TMR-CP-392",
+"mod": "PMR",
+"ambito": "EST",
+"norma": "CP",
+"fuente": "CP",
+"penal": true,
+"grupo": "Delito de falsedad",
+"tit": "Falsificar o usar como original una tarjeta PMR falsa (fotocopia en color plastificada)",
+"hechos": "El particular que cometiere en documento público, oficial o mercantil, alguna de las falsedades descritas en los tres primeros números del apartado 1 del artículo 390 [entre ellas, simulando un documento en todo o en parte, de manera que induzca a error sobre su autenticidad].",
+"infr": "Arts. 392.1 y 390.1.2.º CP",
+"sanc": "Art. 392.1 CP",
+"grav": "DELITO MENOS GRAVE",
+"importe": "Prisión de 6 meses a 3 años y multa de 6 a 12 meses.",
+"resp": "Quien hace o encarga la falsificación. Quien solo la usa sabiendo que es falsa: art. 393 CP (pena inferior en grado, exige uso para perjudicar a otro).",
+"medidas": "Delito menos grave: en flagrancia, detención (arts. 490 y 492 LECrim). Intervenir la tarjeta como prueba (art. 23 Ordenanza TMR) y enviar copia de lo actuado a la OMAD (art. 23.2).",
+"proc": "Atestado al Juzgado de guardia, con la tarjeta intervenida y, si es posible, una tarjeta original para comparar. Copia a la OMAD.",
+"prot": "TMR",
+"claves": "tarjeta pmr tmr falsa falsificada fotocopia color plastificada falsedad documento oficial minusvalido",
+"nota": "La Audiencia Provincial de Navarra (Sección 2.ª, sentencia 242/2014, de 22/12/2014) confirmó la condena por falsedad en documento oficial (arts. 392.1 y 390.1.2.º CP) a quien usaba una fotocopia en color plastificada de la tarjeta de su abuelo: lo que cuenta es el documento que se simula (oficial), no el medio usado.\nUna fotocopia evidente, que no simula ser el original, es un incumplimiento leve de la Ordenanza (art. 16.3 b)."
+}
+];
+  for (const r of ROWS) INFRACCIONES.push(Object.assign({ proc: PROC }, r));
+})();
+
+// Mejorar la búsqueda de las infracciones de tráfico sobre plazas PMR
+for (const i of INFRACCIONES) if (i.mod === "TRA" && /PERSONAS CON (DISCAPACIDAD|MOVILIDAD REDUCIDA)/i.test(i.hechos)) { i.claves = (i.claves || "") + " plaza plazas minusvalidos pmr reservada movilidad reducida"; i.prot = i.prot || "TMR"; }
+
+PROTOCOLOS.TMR = [
+  "Comprobar que la tarjeta es el original (no fotocopia), que está vigente (fecha de caducidad), que es legible y que está colocada en el salpicadero o el parabrisas, visible desde fuera (arts. 13.1 y 15.1 b).",
+  "Revisar el anverso (símbolo de silla de ruedas, número, caducidad, entidad que la expide) y el reverso (foto, nombre y firma de la persona titular).",
+  "Si la persona titular no está: hacer las comprobaciones (art. 13.2). Preguntar al conductor quién es el titular y dónde está, identificar a ambos y anotar sus manifestaciones. La tarjeta solo vale si la persona titular va en el vehículo o lo conduce.",
+  "Consultar con la central si la tarjeta consta como anulada, suspendida, cancelada o de una persona fallecida.",
+  "Retirar en el acto las tarjetas falsas, fotocopiadas, manipuladas, anuladas, suspendidas, caducadas o de personas fallecidas, levantar acta de intervención y enviarla a la OMAD (art. 23).",
+  "Vehículo no autorizado (art. 15.3) en plaza PMR: denunciar además el estacionamiento en plaza reservada (art. 94.2 A RGC, pestaña Tráfico) y valorar la grúa.",
+  "Fotocopia en color o plastificada que simula el original, o tarjeta falsificada: valorar delito de falsedad (art. 392 CP) y hacer atestado.",
+  "Las tarjetas de otros ayuntamientos, comunidades o países de la UE son válidas en València con los mismos derechos y obligaciones (art. 12)."
+];
+
+HORARIOS.push(
+  { tema:"Tarjeta PMR", items:[
+    ["Plaza PMR en zona regulada (azul, naranja o verde)", "Hasta 8 horas y gratis con la tarjeta (art. 85 OM Movilidad, texto de 2019)."],
+    ["Plaza PMR fuera de zona regulada", "Sin límite de tiempo (art. 85 OM Movilidad)."],
+    ["Pérdida o robo de la tarjeta", "Comunicarlo de inmediato y como máximo en 1 mes; la tarjeta queda anulada (art. 15.2 Ordenanza TMR)."],
+    ["Cambio de circunstancias", "Comunicarlo al Ayuntamiento en 15 días (art. 13.4)."],
+    ["Fallecimiento de la persona titular", "Los herederos la devuelven a la OMAD en 1 mes (art. 13.5)."],
+    ["Renovación en trámite", "Si se pidió en plazo, la tarjeta antigua sigue valiendo hasta que se resuelva (art. 10 RD 1056/2014)."]
+  ]}
+);
+
+GLOSARIO.push(
+  ["Tarjeta PMR (TMR)", "Tarjeta de estacionamiento para personas con movilidad reducida. Es personal e intransferible y solo vale si la persona titular va en el vehículo o lo conduce. Las de entidades de transporte colectivo van vinculadas a una matrícula."],
+  ["Derechos con la tarjeta", "Estacionar en plazas PMR y en zona regulada, parar en cualquier lugar por el tiempo indispensable sin perjudicar a peatones ni al tráfico, y acceder a zonas restringidas a residentes si el destino está dentro (art. 14 Ordenanza TMR)."],
+  ["Lo que la tarjeta no permite", "Estacionar en zonas o pasos peatonales, donde está prohibido parar, delante de vados o salidas de emergencia, en zonas acotadas por seguridad o reduciendo carriles (art. 14.2)."],
+  ["Vehículo no autorizado", "El que no tiene tarjeta, la tiene suspendida o cancelada, usa la de una persona fallecida o hace un uso indebido de ella (art. 15.3 Ordenanza TMR)."],
+  ["OMAD", "Oficina Municipal de Atención a la Diversidad Funcional: gestiona las tarjetas PMR en València."]
+);
+
 // Ordenar los módulos: primero los que ya están listos
 (function () {
   const e = Object.entries(MODULOS).sort((a, b) => (b[1].listo ? 1 : 0) - (a[1].listo ? 1 : 0));
