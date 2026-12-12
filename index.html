@@ -169,6 +169,14 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 .box{border:0;box-shadow:var(--sombra)}
 [data-tema="oscuro"] .card,[data-tema="oscuro"] .box{border:1px solid var(--line)}
   h2.fav-mod { margin: 14px 0 6px; }
+/* Submenús de Ajustes */
+.sub-menu{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.sub-ir{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:0;box-shadow:var(--sombra);border-radius:var(--r);padding:12px 14px;cursor:pointer}
+[data-tema="oscuro"] .sub-ir{border:1px solid var(--line)}
+.sub-ir .i{font-size:22px;width:28px;text-align:center;color:var(--acc)}
+.sub-ir b{display:block}.sub-ir small{display:block;color:var(--muted);font-size:13px}
+.sub-ir span:nth-child(2){flex:1}.sub-ir .fl{color:var(--muted);font-size:22px}
+.sub-volver{margin:4px 0 2px}
 /* Analizar con IA */
 #ia-txt{min-height:120px;resize:vertical;margin-top:10px}
 .ia-p{background:var(--panel);border-radius:var(--r);box-shadow:var(--sombra);padding:12px 14px 12px 18px;margin-bottom:10px;position:relative}
@@ -230,12 +238,14 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
     </section>
 
     <section id="v-glosario" class="hidden">
+      <button class="back sub-volver" data-sub-volver>← Ajustes</button>
       <h2>Glosario</h2>
       <div class="search" style="margin-bottom:10px"><input id="gq" type="search" placeholder="Buscar término"></div>
       <div id="glosario"></div>
     </section>
 
     <section id="v-normas" class="hidden">
+      <button class="back sub-volver" data-sub-volver>← Ajustes</button>
       <h2>Normas incluidas</h2>
       <div id="normas"></div>
     </section>
@@ -250,6 +260,10 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
       <h2>Apariencia</h2>
       <div class="actions"><button class="btn full" id="tema2">Cambiar entre modo claro y oscuro</button></div>
       <h2>Sobre la app</h2>
+      <div class="sub-menu">
+        <button class="sub-ir" data-sub="glosario"><span class="i">≡</span><span><b>Glosario</b><small>Términos y abreviaturas</small></span><span class="fl">›</span></button>
+        <button class="sub-ir" data-sub="normas"><span class="i">§</span><span><b>Normas incluidas</b><small>Leyes y ordenanzas de la app, con su texto oficial</small></span><span class="fl">›</span></button>
+      </div>
       <p class="note">App no oficial de consulta. Los textos están redactados a partir de las normas oficiales enlazadas, pero ante cualquier duda manda el texto publicado en el BOE, el DOGV o el BOP. Datos revisados el <span id="fecha-act"></span>.</p>
       <div class="actions"><button class="btn full" id="borrar">Borrar favoritos</button></div>
     </section>
@@ -260,8 +274,6 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
   <button data-v="buscar" class="on"><span class="i">⌕</span>Buscar</button>
   <button data-v="analizar"><span class="i">✦</span>Analizar</button>
   <button data-v="horarios"><span class="i">◷</span>Horarios</button>
-  <button data-v="glosario"><span class="i">≡</span>Glosario</button>
-  <button data-v="normas"><span class="i">§</span>Normas</button>
   <button data-v="ajustes"><span class="i">⚙︎</span>Ajustes</button>
 </nav>
 
@@ -965,12 +977,21 @@ $("#ia-cod-prueba").onclick = async () => {
 };
 
 // ---------- pestañas ----------
+const VISTAS = ["buscar","analizar","horarios","glosario","normas","ajustes"];
+function verVista(v) {
+  VISTAS.forEach(x => $("#v-" + x).classList.toggle("hidden", x !== v));
+  $("#search-wrap").classList.toggle("hidden", v !== "buscar");
+  window.scrollTo(0, 0);
+}
+// Glosario y Normas se abren desde Ajustes → Sobre la app
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-sub]"); if (s) { verVista(s.dataset.sub); return; }
+  if (e.target.closest("[data-sub-volver]")) verVista("ajustes");
+});
 
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["buscar","analizar","horarios","glosario","normas","ajustes"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
-  $("#search-wrap").classList.toggle("hidden", b.dataset.v !== "buscar");
-  window.scrollTo(0, 0);
+  verVista(b.dataset.v);
 });
 
 // ---------- arranque ----------
