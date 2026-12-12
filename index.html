@@ -903,7 +903,30 @@ async function iaAnalizar() {
     iaPinta({ error: e.name === "AbortError" ? "La IA ha tardado demasiado. Prueba otra vez." : "Sin conexión con el servidor de IA. El buscador normal sigue funcionando sin cobertura." });
   } finally { clearTimeout(to); iaOcupado = false; $("#ia-go").disabled = false; }
 }
+// Lee un JSON aunque llegue cortado (por si el servidor no pudo)
+function iaJSON(t) {
+  const a = t.indexOf('{'); if (a < 0) return null;
+  const z = t.lastIndexOf('}');
+  if (z > a) { try { return JSON.parse(t.slice(a, z + 1)); } catch (e) {} }
+  let s = t.slice(a);
+  for (let intento = 0; intento < 40 && s.length > 1; intento++) {
+    const pila = []; let enTexto = false, esc = false;
+    for (const c of s) {
+      if (enTexto) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') enTexto = false; continue; }
+      if (c === '"') enTexto = true; else if (c === '{' || c === '[') pila.push(c); else if (c === '}' || c === ']') pila.pop();
+    }
+    let cierre = (enTexto ? '"' : '') + pila.reverse().map(c => c === '{' ? '}' : ']').join('');
+    try { return JSON.parse(s.replace(/[,:\s]+$/, '') + cierre); } catch (e) {}
+    // quita el último trozo incompleto (hasta la coma anterior) y vuelve a probar
+    const k = Math.max(s.lastIndexOf(','), s.lastIndexOf('['), s.lastIndexOf('{'));
+    if (k <= 0) break;
+    s = s.slice(0, s[k] === ',' ? k : k + 1);
+  }
+  return null;
+}
+
 function iaPinta(j) {
+  if (j.texto && !j.propuestas) { const o = iaJSON(j.texto); if (o && (o.resumen || o.propuestas)) j = Object.assign({}, j, o, { texto: "" }); }
   if (j.error) { $("#ia-res").innerHTML = `<div class="box note">${esc(j.error)}</div>`; return; }
   if (j.texto && !j.propuestas) { $("#ia-res").innerHTML = `<div class="box"><div class="lbl">Valoración</div><div class="pre">${esc(j.texto)}</div></div>`; return; }
   const CERT = { alta: "Encaja claramente", media: "Puede encajar", baja: "Dudosa" };

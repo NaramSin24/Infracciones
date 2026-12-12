@@ -32,7 +32,7 @@ const ESQUEMA = `Responde SOLO con un objeto JSON válido, sin texto antes ni de
  "pasos":["pasos de actuación en orden, breves"],
  "preguntas":["datos que faltan para decidir"],
  "fuera":"partes del relato que no cubre ninguna ficha, o vacío"}
-Máximo 6 propuestas, de la más a la menos clara.`;
+Máximo 5 propuestas, de la más a la menos clara, sin repetir la misma ficha con la misma conducta. Sé breve: «motivo» y «comprobar» de una frase corta (menos de 20 palabras), como mucho 5 pasos y 3 preguntas.`;
 
 // Datos personales que se borran antes de enviar nada a la IA
 const LIMPIAR = [
@@ -97,12 +97,16 @@ export default {
     let ultimo;
     for (const modelo of MODELOS) {
       try {
-        const r = await env.AI.run(modelo, { messages, max_tokens: 1600, temperature: 0.2 });
+        const r = await env.AI.run(modelo, { messages, max_tokens: 3500, temperature: 0.2 });
         const t = textoDe(r).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (!t) { ultimo = new Error('Respuesta vacía'); continue; }
         const o = sacarJSON(t);
         if (!o) return json({ texto: t, modelo, quedan });
-        o.propuestas = (Array.isArray(o.propuestas) ? o.propuestas : []).filter(p => p && ids.has(String(p.id))).slice(0, 6);
+        const vistas = new Set();
+        o.propuestas = (Array.isArray(o.propuestas) ? o.propuestas : []).filter(p => {
+          if (!p || !ids.has(String(p.id))) return false;
+          const k = p.id + '|' + p.conducta; if (vistas.has(k)) return false; vistas.add(k); return true;
+        }).slice(0, 6);
         for (const k of ['pasos', 'preguntas']) o[k] = (Array.isArray(o[k]) ? o[k] : []).map(String).slice(0, 8);
         for (const k of ['resumen', 'delito', 'fuera']) o[k] = typeof o[k] === 'string' ? o[k] : '';
         return json({ ...o, modelo, quedan });
@@ -126,7 +130,22 @@ function textoDe(r) {
   return '';
 }
 function sacarJSON(t) {
-  const a = t.indexOf('{'), z = t.lastIndexOf('}');
-  if (a < 0 || z <= a) return null;
-  try { return JSON.parse(t.slice(a, z + 1)); } catch (e) { return null; }
+  const a = t.indexOf('{'); if (a < 0) return null;
+  const z = t.lastIndexOf('}');
+  if (z > a) { try { return JSON.parse(t.slice(a, z + 1)); } catch (e) {} }
+  let s = t.slice(a);
+  for (let intento = 0; intento < 40 && s.length > 1; intento++) {
+    const pila = []; let enTexto = false, esc = false;
+    for (const c of s) {
+      if (enTexto) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') enTexto = false; continue; }
+      if (c === '"') enTexto = true; else if (c === '{' || c === '[') pila.push(c); else if (c === '}' || c === ']') pila.pop();
+    }
+    let cierre = (enTexto ? '"' : '') + pila.reverse().map(c => c === '{' ? '}' : ']').join('');
+    try { return JSON.parse(s.replace(/[,:\s]+$/, '') + cierre); } catch (e) {}
+    // quita el último trozo incompleto (hasta la coma anterior) y vuelve a probar
+    const k = Math.max(s.lastIndexOf(','), s.lastIndexOf('['), s.lastIndexOf('{'));
+    if (k <= 0) break;
+    s = s.slice(0, s[k] === ',' ? k : k + 1);
+  }
+  return null;
 }
