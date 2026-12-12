@@ -1,4 +1,4 @@
-// Servidor de IA de «Código de Calle» (Cloudflare Workers AI).
+// Servidor de IA de «Código Calle» (Cloudflare Workers AI).
 // Analiza la descripción de una actuación y propone qué fichas de la app encajan.
 // La IA solo puede elegir entre las fichas que le manda la app (las de su base de datos).
 //
@@ -16,7 +16,7 @@
 const MODELOS = ['@cf/openai/gpt-oss-120b', '@cf/google/gemma-4-26b-a4b-it'];
 const ORIGENES = ['https://naramsin24.github.io'];
 
-const REGLAS = `Eres un asistente de consulta para agentes de la Policía Local de València. Ayudas a encajar una actuación en las infracciones de la app «Código de Calle».
+const REGLAS = `Eres un asistente de consulta para agentes de la Policía Local de València. Ayudas a encajar una actuación en las infracciones de la app «Código Calle».
 Reglas:
 - Solo puedes proponer fichas de la lista FICHAS, usando su id exacto. Nunca inventes artículos, importes ni normas.
 - Si nada de la lista encaja con una parte del relato, dilo en «fuera».

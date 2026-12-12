@@ -1,6 +1,6 @@
 {
-  "name": "Código de Calle · Infracciones en València",
-  "short_name": "Código de Calle",
+  "name": "Código Calle · Infracciones en València",
+  "short_name": "Código Calle",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
