@@ -169,6 +169,23 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 .box{border:0;box-shadow:var(--sombra)}
 [data-tema="oscuro"] .card,[data-tema="oscuro"] .box{border:1px solid var(--line)}
   h2.fav-mod { margin: 14px 0 6px; }
+/* Analizar con IA */
+#ia-txt{min-height:120px;resize:vertical;margin-top:10px}
+.ia-p{background:var(--panel);border-radius:var(--r);box-shadow:var(--sombra);padding:12px 14px 12px 18px;margin-bottom:10px;position:relative}
+[data-tema="oscuro"] .ia-p{border:1px solid var(--line)}
+.ia-p::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--acc)}
+.ia-p.media::before{background:var(--grave)}.ia-p.baja::before{background:var(--muted)}
+.ia-p .t{font-weight:600;margin:4px 0 2px}
+.ia-p .why{font-size:15px}
+.ia-p .chk{font-size:14px;color:var(--muted);margin-top:4px}
+.ia-p .acc{display:flex;gap:8px;margin-top:10px}.ia-p .acc .btn{flex:1;padding:10px;font-size:15px}
+.cert{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--acc)}
+.cert.media{color:var(--grave)}.cert.baja{color:var(--muted)}
+.box.delito{border-left:5px solid var(--mgrave)}
+.ia-cargando{display:flex;align-items:center;gap:10px;color:var(--muted);padding:14px 2px}
+.ia-cargando i{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:iagira .8s linear infinite}
+@keyframes iagira{to{transform:rotate(360deg)}}
+.ia-ir{display:block;width:100%;text-align:left;margin:0 0 10px;padding:11px 14px;border-radius:12px;border:1px dashed var(--acc);background:var(--panel);color:var(--acc);font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -197,6 +214,15 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
       <div class="list" id="res"></div>
     </section>
 
+    <section id="v-analizar" class="hidden">
+      <h2>Analizar una actuación</h2>
+      <div class="note">Describe <b>solo los hechos</b>. No escribas nombres, DNI, matrículas, teléfonos ni direcciones de personas: la app borra los números que reconoce, pero no los nombres.</div>
+      <textarea class="f-in" id="ia-txt" placeholder="Ej.: terraza con más mesas de las autorizadas a la 1:30, música alta y el responsable se niega a identificarse"></textarea>
+      <div class="actions"><button class="btn pri full" id="ia-go">✦ Analizar</button></div>
+      <div id="ia-res"></div>
+      <p class="hint">Orientativo: la IA puede equivocarse y la decisión es tuya. Comprueba siempre la ficha y la norma. El texto se envía sin guardarse a un servidor externo (Cloudflare) y solo puede proponer fichas de esta app.</p>
+    </section>
+
     <section id="v-horarios" class="hidden">
       <h2>Chuleta de horarios</h2>
       <div id="horarios"></div>
@@ -217,6 +243,10 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
       <h2>Mis secciones</h2>
       <p class="hint" style="margin:0 2px 8px">Arrastra desde ☰ o usa las flechas para cambiar el orden. En la pantalla de Buscar también puedes mantener pulsada una sección y moverla. Se guarda solo en este móvil.</p>
       <div id="modulos"></div>
+      <h2>Análisis con IA</h2>
+      <p class="hint" style="margin:0 2px 8px">Para usar la pestaña Analizar necesitas el código de acceso. Pídeselo a quien te pasó la app. Se guarda solo en este móvil.</p>
+      <input class="f-in" id="ia-cod" type="password" autocomplete="off" placeholder="Código de acceso">
+      <div class="actions"><button class="btn" id="ia-cod-ok">Guardar código</button><button class="btn" id="ia-cod-prueba">Comprobar</button></div>
       <h2>Apariencia</h2>
       <div class="actions"><button class="btn full" id="tema2">Cambiar entre modo claro y oscuro</button></div>
       <h2>Sobre la app</h2>
@@ -228,6 +258,7 @@ header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
 
 <nav class="tabs">
   <button data-v="buscar" class="on"><span class="i">⌕</span>Buscar</button>
+  <button data-v="analizar"><span class="i">✦</span>Analizar</button>
   <button data-v="horarios"><span class="i">◷</span>Horarios</button>
   <button data-v="glosario"><span class="i">≡</span>Glosario</button>
   <button data-v="normas"><span class="i">§</span>Normas</button>
@@ -620,6 +651,10 @@ function toggleFav(id) {
 }
 
 // ---------- lista principal ----------
+function iaEnlace() {
+  const q = ($("#q").value || "").trim();
+  return q.split(/\s+/).length >= 5 ? `<button class="ia-ir" data-ia-ir>✦ Analizar esta actuación con IA</button>` : "";
+}
 function pintaLista() {
   const q = $("#q").value.trim();
   const porBusqueda = buscar(q);
@@ -641,7 +676,7 @@ function pintaLista() {
     fichasInfo = infoHits.sort((a, b) => a.p - b.p).map(h => h.h).join("");
     if (fichasInfo) fichasInfo = `<div class="temas" style="margin-bottom:8px">${fichasInfo}</div>`;
   }
-  $("#res").innerHTML = volver + fichasInfo + (lista.length ? lista.map(tarjeta).join("") :
+  $("#res").innerHTML = (porBusqueda ? iaEnlace() : "") + volver + fichasInfo + (lista.length ? lista.map(tarjeta).join("") :
     fExtra === "AUT" ? `<div class="empty">No hay fichas que cumplan este filtro en esta sección.</div>` : `<div class="empty">Sin resultados. Prueba con otras palabras (p. ej. «bici acera», «mudanza doble fila», «zona azul»).</div>`);
   pintaRapido(q);
 }
@@ -827,11 +862,90 @@ hazOrdenable($("#modulos"), ".cfg", { vertical: true, asa: ".asa", alSoltar: v =
 $("#fecha-act").textContent = fmtFecha(ACTUALIZADO);
 $("#borrar").onclick = () => { favs = []; recientes = []; store.set("favs", favs); store.set("recientes", recientes); pintaLista(); toast("Borrado"); };
 
+
+// ---------- analizar una actuación con IA (servidor «calle» de Cloudflare) ----------
+const IA_URL = "https://calle.victormoreno-contacto.workers.dev";
+const iaDisp = (() => { let d = store.get("disp", ""); if (!d) { d = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); store.set("disp", d); } return d; })();
+const IA_LIMPIAR = [
+  [/\b\d{8}\s?-?[A-HJ-NP-TV-Z]\b/gi, "[DNI]"], [/\b[XYZ]\s?-?\d{7}\s?-?[A-Z]\b/gi, "[NIE]"],
+  [/\b\d{4}\s?-?[BCDFGHJKLMNPRSTVWXYZ]{3}\b/gi, "[MATRÍCULA]"], [/\b[A-Z]{1,2}\s?-?\d{4}\s?-?[A-Z]{1,2}\b/g, "[MATRÍCULA]"],
+  [/(?:\+34\s?)?\b[6789]\d{2}[\s.]?\d{3}[\s.]?\d{3}\b/g, "[TELÉFONO]"], [/[\w.+-]+@[\w-]+\.[\w.]+/g, "[CORREO]"]];
+const iaLimpiar = t => IA_LIMPIAR.reduce((s, [re, r]) => s.replace(re, r), t);
+// Fichas candidatas: el buscador de la app con el relato entero y con cada trozo
+function iaCandidatas(t, max = 25) {
+  const partes = [t, ...t.split(/[.;,\n]+|\by\b|\badem[aá]s\b|\bpero\b/i).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 2)];
+  const sc = new Map();
+  partes.forEach((p, k) => (buscar(p) || []).slice(0, k ? 8 : 15).forEach((i, j) => sc.set(i.id, (sc.get(i.id) || 0) + (k ? 1 : 1.5) / (1 + j))));
+  const vig = i => estadoVig(i) !== "derogada";
+  return [...sc].sort((a, b) => b[1] - a[1]).map(([id]) => INFRACCIONES.find(x => x.id === id)).filter(i => i && vig(i)).slice(0, max);
+}
+const iaFicha = i => ({ id: i.id, tit: i.tit, ambito: AMB[i.ambito], norma: (NORMAS[i.norma] || {}).nombre || i.norma, grav: i.grav, penal: !!i.penal,
+  infr: i.infr, hechos: i.hechos, textos: i.textos || null, nota: i.nota ? String(i.nota).slice(0, 200) : "", prot: i.prot && PROTOCOLOS[i.prot] ? PROTOCOLOS[i.prot].join(" / ").slice(0, 300) : "" });
+let iaOcupado = false;
+async function iaAnalizar() {
+  const bruto = $("#ia-txt").value.trim(), cod = store.get("iacod", "");
+  if (bruto.length < 8) { toast("Describe un poco más la actuación"); return; }
+  if (!cod) { iaPinta({ error: "Falta el código de acceso. Ponlo en Ajustes → Análisis con IA." }); return; }
+  if (iaOcupado) return;
+  const texto = iaLimpiar(bruto);
+  if (texto !== bruto) { $("#ia-txt").value = texto; toast("He borrado datos personales del texto"); }
+  iaOcupado = true; $("#ia-go").disabled = true;
+  $("#ia-res").innerHTML = `<div class="ia-cargando"><i></i>Analizando con las fichas de la app…</div>`;
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const fichas = iaCandidatas(texto).map(iaFicha);
+    const r = await fetch(IA_URL + "/analizar", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", "X-Codigo": cod },
+      body: JSON.stringify({ texto, fichas, disp: iaDisp }) });
+    let j = {}; try { j = await r.json(); } catch {}
+    if (!r.ok) j = { error: r.status === 401 ? "El código de acceso no es correcto. Revísalo en Ajustes." : j.error || "El servidor ha respondido con un error " + r.status };
+    iaPinta(j);
+  } catch (e) {
+    iaPinta({ error: e.name === "AbortError" ? "La IA ha tardado demasiado. Prueba otra vez." : "Sin conexión con el servidor de IA. El buscador normal sigue funcionando sin cobertura." });
+  } finally { clearTimeout(to); iaOcupado = false; $("#ia-go").disabled = false; }
+}
+function iaPinta(j) {
+  if (j.error) { $("#ia-res").innerHTML = `<div class="box note">${esc(j.error)}</div>`; return; }
+  if (j.texto && !j.propuestas) { $("#ia-res").innerHTML = `<div class="box"><div class="lbl">Valoración</div><div class="pre">${esc(j.texto)}</div></div>`; return; }
+  const CERT = { alta: "Encaja claramente", media: "Puede encajar", baja: "Dudosa" };
+  const props = (j.propuestas || []).map(p => {
+    const i = INFRACCIONES.find(x => x.id === p.id); if (!i) return "";
+    const c = ["alta", "media", "baja"].includes(p.certeza) ? p.certeza : "media";
+    const n = i.textos && Number.isInteger(p.conducta) && p.conducta >= 0 && p.conducta < i.textos.length ? p.conducta : "";
+    return `<div class="ia-p ${c}"><span class="cert ${c}">${CERT[c]}</span>${badges(i)}<div class="t">${esc(i.tit)}</div>
+      <div class="s" style="color:var(--muted);font-size:14px">${esc(i.infr)} · ${esc(String(i.importe).split(/\. |\(/)[0].trim())}</div>
+      ${p.motivo ? `<div class="why">${esc(p.motivo)}</div>` : ""}${p.comprobar ? `<div class="chk">Comprobar: ${esc(p.comprobar)}</div>` : ""}
+      ${n !== "" ? `<div class="chk">Conducta: ${esc(i.textos[n])}</div>` : ""}
+      <div class="acc"><button class="btn" data-ia-ficha="${i.id}">Ver ficha</button>${i.penal ? "" : `<button class="btn pri" data-ia-gen="${i.id}" data-n="${n}">Texto denuncia</button>`}</div></div>`;
+  }).join("");
+  $("#ia-res").innerHTML = `
+    ${j.resumen ? `<div class="box"><div class="lbl">Valoración</div>${esc(j.resumen)}</div>` : ""}
+    ${j.delito ? `<div class="box delito"><div class="lbl">Posible delito</div>${esc(j.delito)}</div>` : ""}
+    <h2>Infracciones que encajan</h2>${props || `<div class="box note">Ninguna ficha de la app encaja con lo descrito.</div>`}
+    ${j.pasos && j.pasos.length ? `<div class="box"><div class="lbl">Cómo actuar (orientativo)</div><ol class="steps">${j.pasos.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}
+    ${j.preguntas && j.preguntas.length ? `<div class="box"><div class="lbl">Falta saber</div><ul style="margin:4px 0;padding-left:20px">${j.preguntas.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${j.fuera ? `<div class="box note"><b>No está en la app:</b> ${esc(j.fuera)}</div>` : ""}
+    <p class="hint">${j.quedan != null ? `Te quedan ${j.quedan} consultas hoy. ` : ""}Revisa siempre la ficha antes de denunciar.</p>`;
+}
+$("#ia-go").onclick = iaAnalizar;
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-ia-ficha]"); if (f) { abrir(f.dataset.iaFicha); return; }
+  const g = e.target.closest("[data-ia-gen]"); if (g) { abrir(g.dataset.iaGen, true); history.pushState({ ficha: g.dataset.iaGen }, ""); generador(g.dataset.iaGen, g.dataset.n); }
+  const a = e.target.closest("[data-ia-ir]"); if (a) { $("#ia-txt").value = $("#q").value; document.querySelector('nav.tabs button[data-v="analizar"]').click(); }
+});
+$("#ia-cod").value = store.get("iacod", "");
+$("#ia-cod-ok").onclick = () => { store.set("iacod", $("#ia-cod").value.trim()); toast($("#ia-cod").value.trim() ? "Código guardado" : "Código borrado"); };
+$("#ia-cod-prueba").onclick = async () => {
+  store.set("iacod", $("#ia-cod").value.trim());
+  try { const j = await (await fetch(IA_URL + "/ping", { headers: { "X-Codigo": store.get("iacod", "") } })).json();
+    toast(!j.ia ? "El servidor no tiene la IA enlazada" : j.codigoOk ? "✓ Código correcto: ya puedes analizar" : "Código incorrecto"); }
+  catch { toast("No se puede llegar al servidor"); }
+};
+
 // ---------- pestañas ----------
 
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["buscar","horarios","glosario","normas","ajustes"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
+  ["buscar","analizar","horarios","glosario","normas","ajustes"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== b.dataset.v));
   $("#search-wrap").classList.toggle("hidden", b.dataset.v !== "buscar");
   window.scrollTo(0, 0);
 });
