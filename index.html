@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a4a94">
+<meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Código Calle">
@@ -13,20 +13,20 @@
 <title>Código Calle</title>
 <style>
 :root{
-  --bg:#f4f6f9; --panel:#ffffff; --panel2:#e8eef5; --line:#dde4ec;
-  --txt:#13233a; --muted:#5d6f84; --acc:#0a4a94;
-  --head1:#0a4a94; --head2:#073670; --headtxt:#ffffff; --headmuted:#cbdcf1;
-  --leve:#1e8a4c; --grave:#b86e00; --mgrave:#c8312b;
-  --mun:#0a4a94; --aut:#7a3db0; --est:#8a6a00;
-  --sombra:0 1px 4px rgba(20,40,70,.09);
+  --bg:#f3f6fb; --panel:#ffffff; --panel2:#e9eef7; --line:#dde5f0;
+  --txt:#0f172a; --muted:#5b6b82; --acc:#2563eb; --nav:#ffffff;
+  --head1:#f3f6fb; --head2:#f3f6fb; --headtxt:#0f172a; --headmuted:#5b6b82;
+  --leve:#15803d; --grave:#b45309; --mgrave:#dc2626;
+  --mun:#1d4ed8; --aut:#7c3aed; --est:#a16207;
+  --sombra:0 1px 3px rgba(15,23,42,.08);
   --r:14px;
 }
 [data-tema="oscuro"]{
-  --bg:#0c131c; --panel:#152131; --panel2:#1c2b3d; --line:#26384c;
-  --txt:#e6edf5; --muted:#93a6ba; --acc:#5b9be6;
-  --head1:#0a3a75; --head2:#062650; --headtxt:#ffffff; --headmuted:#a9c2e2;
-  --leve:#4cc38a; --grave:#f0a83a; --mgrave:#f0605a;
-  --mun:#6aa8f0; --aut:#c792ea; --est:#f6d365;
+  --bg:#0b1220; --panel:#121b2e; --panel2:#16213a; --line:#1f2c47;
+  --txt:#e7edf7; --muted:#8ea3c4; --acc:#3b82f6; --nav:#0f1729;
+  --head1:#0b1220; --head2:#0b1220; --headtxt:#e7edf7; --headmuted:#8ea3c4;
+  --leve:#6ee7b7; --grave:#fbbf24; --mgrave:#f87171;
+  --mun:#93c5fd; --aut:#c4b5fd; --est:#fcd34d;
   --sombra:none;
 }
 *{box-sizing:border-box}
@@ -151,20 +151,23 @@ nav.tabs button.on{color:var(--acc)}
 .toast.show{opacity:1}
 .hidden{display:none!important}
 
-/* Diseño A2: cabecera azul y tarjetas con franja */
-header{background:linear-gradient(135deg,var(--head1),var(--head2));color:var(--headtxt);
-  margin:0 -14px;padding:calc(40px + env(safe-area-inset-top)) 14px 16px!important;border-radius:0 0 22px 22px}
+/* Diseño «Azul noche»: cabecera del color del fondo, tarjetas con borde fino y acento azul eléctrico */
+header{background:var(--head1);color:var(--headtxt);
+  margin:0 -14px;padding:calc(22px + env(safe-area-inset-top)) 14px 12px!important;border-radius:0;border-bottom:1px solid var(--line)}
+header .top h1{font-size:24px;font-weight:800;letter-spacing:-.4px}
 header .top h1 small, header .hint{color:var(--headmuted)}
 header{position:relative}
 header .lado{display:flex;flex-direction:column;align-items:flex-end;gap:5px;align-self:flex-start}
 header #tema{width:58px;height:26px;border-radius:13px;font-size:18px;line-height:1}
-header .icon-btn{background:rgba(255,255,255,.15);border-color:transparent;color:#fff}
-header .search input{border:0;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#fff;color:#13233a}
-header .chip{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
-header .chip.on{background:#fff;border-color:#fff;color:var(--head1)}
-.card{border:0;box-shadow:var(--sombra);position:relative;padding-left:18px}
-.card::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--acc)}
-.b{border:0;background:var(--panel2)}
+header .icon-btn{background:var(--panel2);border-color:transparent;color:var(--txt)}
+header .search input{border:1px solid var(--line);box-shadow:none;background:var(--panel2);color:var(--txt)}
+header .search input::placeholder{color:var(--muted)}
+header .chip{background:var(--panel2);border-color:transparent;color:var(--txt)}
+header .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{border:1px solid var(--line);box-shadow:var(--sombra);position:relative}
+.b{border:0;background:color-mix(in srgb,currentColor 14%,transparent)}
+nav.tabs{background:var(--nav)!important}
+.btn.pri{box-shadow:0 1px 0 rgba(0,0,0,.1)}
 .box{border:0;box-shadow:var(--sombra)}
 [data-tema="oscuro"] .card,[data-tema="oscuro"] .box{border:1px solid var(--line)}
   h2.fav-mod { margin: 14px 0 6px; }
@@ -314,8 +317,10 @@ async function copiar(texto) {
 
 // ---------- tema ----------
 function aplicarTema(t) { document.documentElement.dataset.tema = t; store.set("tema", t);
-  document.querySelector('meta[name="theme-color"]').content = t === "claro" ? "#0a4a94" : "#0a3a75"; }
-aplicarTema(store.get("tema", "claro"));
+  document.querySelector('meta[name="theme-color"]').content = t === "claro" ? "#f3f6fb" : "#0b1220"; }
+// Diseño «Azul noche» (dic 2026): se estrena en oscuro una vez; luego se respeta lo que elija cada uno
+if (!store.get("azulnoche", false)) { store.set("azulnoche", true); store.set("tema", "oscuro"); }
+aplicarTema(store.get("tema", "oscuro"));
 $("#tema2").onclick = () => $("#tema").click();
 $("#tema").onclick = () => aplicarTema(document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro");
 
